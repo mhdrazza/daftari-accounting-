@@ -100,6 +100,10 @@
       width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--border);
       font-size: 14px; background: #f8fafc; color: var(--ink);
     }
+    .search-inp {
+      background: #ffffff; border: 1.5px dashed #94a3b8; font-size: 13px;
+      padding: 8px 11px; margin-bottom: 5px;
+    }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
     .btn {
@@ -213,7 +217,7 @@
     </div>
 
     <label class="chk-row" style="margin-top:10px;">
-      <input type="checkbox" id="chk-hide-guide" /> عدم إظهار هذا الدليل تلقائياً عند الدخول (يمكنك فتحه دائماً من زر ❓ بالأعلى)
+      <input type="checkbox" id="chk-hide-guide" /> عدم إظهار هذا الدليل تلقائياً عند الدخول (يمكنك فتحه دائماً من الإعدادات)
     </label>
     <button id="btn-close-guide" type="button" class="btn">فهمت، ابدأ العمل الآن</button>
   </div>
@@ -235,36 +239,37 @@
 <div id="scr-login" class="screen active">
   <header>
     <h1>📒 دفتري المحاسبي</h1>
-    <button id="btn-login-guide" type="button" class="hdr-btn">📖 دليل الاستخدام</button>
+    <span></span>
   </header>
   <div class="container">
     <div class="card" style="text-align:center; padding:20px 16px;">
       <div style="width:60px; height:60px; border-radius:18px; background:var(--primary-light); color:var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size:30px; margin-bottom:8px;">📒</div>
-      <h2 style="margin:0 0 4px; color:var(--primary); font-size:20px;">دفتري المحاسبي (v2.4)</h2>
+      <h2 style="margin:0 0 4px; color:var(--primary); font-size:20px;">دفتري المحاسبي (v2.5)</h2>
       <p style="margin:0; font-size:12.5px; color:var(--muted);">نظام محاسبي متكامل بالقيد المزدوج والجرد المستمر</p>
     </div>
 
     <div class="card">
       <label for="login-user">اسم المستخدم</label>
       <input id="login-user" autocomplete="off" placeholder="أدخل اسم المستخدم" />
-      <label for="login-pass">كلمة المرور</label>
-      <input id="login-pass" type="password" placeholder="أدخل كلمة المرور" />
+      <label for="login-pass">رمز الدخول / كلمة المرور</label>
+      <input id="login-pass" type="password" placeholder="أدخل الرمز أو كلمة المرور" />
       <button id="btn-do-login" class="btn" type="button">تسجيل الدخول</button>
 
-      <div id="first-login-hint" style="margin-top:14px; padding:12px; border-radius:12px; background:#fffbeb; border:1px solid #fde68a; font-size:12.5px; color:#92400e; text-align:center;">
-        <b>بيانات الدخول الافتراضية للمدير العام:</b><br>
-        اسم المستخدم: <b>admin</b> &nbsp;|&nbsp; كلمة المرور: <b>1234</b><br>
-        <button id="btn-fill-admin" type="button" class="btn sm secondary" style="margin-top:8px;">⚡ دخول سريع بحساب المدير</button>
+      <div id="create-admin-section" style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
+        <button id="btn-toggle-create-admin" type="button" class="btn secondary">➕ إنشاء حساب مدير (لمرة واحدة)</button>
+        <div id="create-admin-form" style="display:none; margin-top:10px; background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border);">
+          <div style="font-size:12px; color:var(--primary-dark); font-weight:700; margin-bottom:6px;">إنشاء حساب المدير الرئيسي (يُتاح لمرة واحدة فقط):</div>
+          <label for="reg-admin-name">الاسم الكامل</label>
+          <input id="reg-admin-name" placeholder="مثال: المدير العام" />
+          <label for="reg-admin-user">اسم المستخدم للمدير</label>
+          <input id="reg-admin-user" autocomplete="off" placeholder="اختر اسم المستخدم" />
+          <label for="reg-admin-pass">الرمز / كلمة المرور</label>
+          <input id="reg-admin-pass" type="password" placeholder="اختر الرمز أو كلمة المرور" />
+          <label for="reg-admin-pass2">تأكيد الرمز / كلمة المرور</label>
+          <input id="reg-admin-pass2" type="password" placeholder="أعد إدخال الرمز" />
+          <button id="btn-submit-create-admin" type="button" class="btn">حفظ حساب المدير والدخول</button>
+        </div>
       </div>
-    </div>
-
-    <div class="card" style="background:var(--primary-light); border:1px solid #b6dcd4; font-size:12.5px; color:var(--primary-dark);">
-      <b>🧭 خطوات البدء السريع بعد الدخول:</b>
-      <ol style="margin:6px 0 0; padding-right:18px; line-height:1.7;">
-        <li><b>تهيئة الحسابات:</b> تعريف الأصناف والعملاء والموردين.</li>
-        <li><b>الأرصدة الافتتاحية:</b> إدخال الصندوق والمخزون والذمم واعتمادها.</li>
-        <li><b>العمليات والتقارير:</b> تسجيل الفواتير والسندات ومتابعة الأرباح والميزان.</li>
-      </ol>
     </div>
   </div>
 </div>
@@ -278,15 +283,14 @@
   </header>
   <div class="container">
     <div class="card">
-      <p id="cp-msg" style="font-size:13px; color:var(--muted); margin-top:0;">أدخل كلمة المرور الجديدة لحسابك أو تخطَّ هذه الخطوة مؤقتاً.</p>
-      <label>كلمة المرور الحالية</label>
+      <p style="font-size:13px; color:var(--muted); margin-top:0;">أدخل الرمز أو كلمة المرور الحالية ثم الرمز الجديد.</p>
+      <label>كلمة المرور / الرمز الحالي</label>
       <input id="cp-old" type="password" />
-      <label>كلمة المرور الجديدة (4 أحرف/أرقام على الأقل)</label>
+      <label>كلمة المرور / الرمز الجديد (4 خانات على الأقل)</label>
       <input id="cp-new" type="password" />
-      <label>تأكيد كلمة المرور الجديدة</label>
+      <label>تأكيد كلمة المرور / الرمز الجديد</label>
       <input id="cp-confirm" type="password" />
-      <button id="btn-save-pass" type="button" class="btn">حفظ كلمة المرور الجديدة</button>
-      <button id="btn-skip-pass" type="button" class="btn secondary" style="display:none;">تخطي والانتقال للشاشة الرئيسية الآن</button>
+      <button id="btn-save-pass" type="button" class="btn">حفظ التغيير</button>
     </div>
   </div>
 </div>
@@ -296,7 +300,6 @@
   <header>
     <h1>📒 دفتري المحاسبي</h1>
     <div style="display:flex; align-items:center; gap:6px;">
-      <button id="btn-open-guide" type="button" class="hdr-btn" title="دليل الاستخدام">❓</button>
       <span id="hdr-user" style="font-size:11.5px;"></span>
       <button id="btn-logout" type="button" class="hdr-btn">خروج</button>
     </div>
@@ -316,7 +319,6 @@
     <div id="onboarding-banner" class="card" style="display:none; background:#eff6ff; border-color:#93c5fd; padding:11px 12px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <b style="color:#1e40af; font-size:12.5px;">👋 مرحباً بك! قاعدة البيانات فارغة وجاهزة لبياناتك</b>
-        <button id="btn-banner-guide" type="button" class="btn xs" style="background:#1d4ed8;">خطوات البدء</button>
       </div>
       <div style="font-size:12px; color:#1e3a8a; margin-top:4px;">ابدأ بـ (1) تهيئة الحسابات والأصناف، ثم (2) إدخال الأرصدة الافتتاحية، ثم (3) تسجيل العمليات.</div>
     </div>
@@ -397,6 +399,7 @@
     </div>
     <div class="card">
       <div class="card-title">الأصناف المعرّفة</div>
+      <input id="search-items-def" class="search-inp" placeholder="🔍 بحث بالاسم أو الباركود..." />
       <table><thead><tr><th>الباركود</th><th>الصنف</th><th>سعر البيع</th><th>إجراء</th></tr></thead>
       <tbody id="items-def-tbody"></tbody></table>
     </div>
@@ -407,18 +410,28 @@
   <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>العملاء والموردون</h1><span></span></header>
   <div class="container">
     <div class="card">
-      <div class="card-title"><span id="pt-form-title">إضافة عميل / مورد جديد</span><button id="btn-cancel-pt-edit" type="button" class="btn xs secondary" style="display:none;">إلغاء التعديل</button></div>
+      <div class="card-title">
+        <span id="pt-form-title">إضافة عميل / مورد جديد</span>
+        <button id="btn-cancel-pt-edit" type="button" class="btn xs secondary" style="display:none;">إلغاء التعديل</button>
+      </div>
       <input type="hidden" id="pt-edit-id" />
       <label>التصنيف</label>
       <select id="pt-type"><option value="customer">عميل</option><option value="supplier">مورد</option></select>
       <div class="row2">
-        <div><label>الاسم</label><input id="pt-name" placeholder="الاسم الكامل" /></div>
+        <div>
+          <label>الاسم</label>
+          <div style="display:flex; gap:4px;">
+            <input id="pt-name" placeholder="الاسم الكامل" />
+            <button id="btn-pick-contact-pt" type="button" class="btn sm secondary" title="استيراد من سجل الأسماء">📇</button>
+          </div>
+        </div>
         <div><label>رقم الهاتف</label><input id="pt-phone" type="tel" placeholder="77xxxxxxx" /></div>
       </div>
       <button id="btn-save-party" type="button" class="btn">حفظ الحساب الفرعي</button>
     </div>
     <div class="card">
       <div class="card-title">العملاء والموردون المسجلون</div>
+      <input id="search-parties-def" class="search-inp" placeholder="🔍 بحث بالاسم أو رقم الهاتف..." />
       <table><thead><tr><th>التصنيف</th><th>الاسم</th><th>الهاتف</th><th>إجراء</th></tr></thead>
       <tbody id="parties-def-tbody"></tbody></table>
     </div>
@@ -435,7 +448,10 @@
       <input id="et-name" placeholder="كهرباء، إيجار، نقل..." />
       <button id="btn-save-exp-type" type="button" class="btn">حفظ البند</button>
     </div>
-    <div class="card" id="et-list"></div>
+    <div class="card">
+      <input id="search-et-list" class="search-inp" placeholder="🔍 بحث في بنود المصروفات..." />
+      <div id="et-list"></div>
+    </div>
   </div>
 </div>
 
@@ -455,6 +471,8 @@
         <span>2. أرصدة المخزون الافتتاحية</span>
         <button type="button" class="btn xs secondary btn-quick-add" data-qa="item">+ صنف جديد</button>
       </div>
+      <label>بحث عن الصنف (الاسم أو الباركود)</label>
+      <input id="search-ob-item" class="search-inp" placeholder="🔍 اكتب الاسم أو الباركود للتصفية..." />
       <div class="row2">
         <div><label>الصنف</label><select id="ob-item"></select></div>
         <div><label>الكمية الافتتاحية</label><input id="ob-qty" type="number" value="0" /></div>
@@ -469,6 +487,8 @@
         <span>3. أرصدة العملاء والموردين الافتتاحية</span>
         <button type="button" class="btn xs secondary btn-quick-add" data-qa="party">+ عميل / مورد</button>
       </div>
+      <label>بحث عن الحساب (الاسم أو رقم الهاتف)</label>
+      <input id="search-ob-party" class="search-inp" placeholder="🔍 اكتب الاسم أو رقم الهاتف للتصفية..." />
       <div class="row2">
         <div><label>الحساب</label><select id="ob-party"></select></div>
         <div><label>الرصيد الافتتاحي</label><input id="ob-pbal" type="number" value="0" /></div>
@@ -503,13 +523,14 @@
   <div class="container">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <label style="margin:0;">الباركود أو اختر الصنف</label>
+        <label style="margin:0;">الباركود أو بحث واختيار الصنف</label>
         <button type="button" class="btn xs secondary btn-quick-add" data-qa="item">+ إضافة صنف جديد</button>
       </div>
-      <div style="display:flex; gap:6px; margin:6px 0 8px;">
+      <div style="display:flex; gap:6px; margin:6px 0 6px;">
         <input id="inv-barcode" placeholder="رقم الباركود..." />
         <button type="button" class="btn sm accent btn-scan" data-inp="inv-barcode">📷 كاميرا</button>
       </div>
+      <input id="search-inv-item" class="search-inp" placeholder="🔍 بحث عن الصنف بالاسم أو الباركود..." />
       <select id="inv-item"></select>
       <div id="inv-cost-hint" style="font-size:12px; color:var(--primary); margin-top:6px; font-weight:600;"></div>
       <div class="row2">
@@ -533,7 +554,8 @@
           <label style="margin:0;">الطرف (العميل / المورد)</label>
           <button type="button" class="btn xs secondary btn-quick-add" data-qa="party">+ إضافة عميل/مورد</button>
         </div>
-        <select id="inv-party" style="margin-top:4px;"></select>
+        <input id="search-inv-party" class="search-inp" style="margin-top:5px;" placeholder="🔍 بحث بالاسم أو رقم الهاتف..." />
+        <select id="inv-party"></select>
       </div>
       <button id="btn-post-inv" type="button" class="btn">ترحيل وحفظ الفاتورة</button>
     </div>
@@ -548,7 +570,8 @@
         <label style="margin:0;">نوع المصروف</label>
         <button type="button" class="btn xs secondary btn-quick-add" data-qa="exp">+ بند مصروف جديد</button>
       </div>
-      <select id="exp-type" style="margin-top:5px;"></select>
+      <input id="search-exp-type" class="search-inp" style="margin-top:5px;" placeholder="🔍 بحث في بنود المصروفات..." />
+      <select id="exp-type"></select>
       <label>المبلغ</label><input id="exp-amt" type="number" />
       <label>البيان</label><input id="exp-note" placeholder="وصف المصروف..." />
       <label>طريقة الدفع</label><select id="exp-pay"><option value="cash">نقدي من الصندوق</option><option value="credit">آجل (ذمم دائنة)</option></select>
@@ -578,7 +601,8 @@
         <label style="margin:0;">الطرف</label>
         <button type="button" class="btn xs secondary btn-quick-add" data-qa="party">+ إضافة عميل/مورد</button>
       </div>
-      <select id="vch-party" style="margin-top:4px;"></select>
+      <input id="search-vch-party" class="search-inp" style="margin-top:5px;" placeholder="🔍 بحث بالاسم أو رقم الهاتف..." />
+      <select id="vch-party"></select>
       <div id="vch-bal-hint" style="font-size:12px; color:var(--primary); margin-top:4px; font-weight:700;"></div>
       <label>المبلغ</label><input id="vch-amt" type="number" />
       <button id="btn-post-vch" type="button" class="btn">حفظ وترحيل السند</button>
@@ -650,10 +674,10 @@
 <div id="scr-set" class="screen">
   <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>الإعدادات والصلاحيات</h1><span></span></header>
   <div class="container">
-    <button id="btn-open-cp" type="button" class="menu-btn"><span class="m-left">🔑 تغيير كلمة المرور</span><span>‹</span></button>
+    <button id="btn-open-cp" type="button" class="menu-btn"><span class="m-left">🔑 تغيير كلمة المرور / الرمز</span><span>‹</span></button>
     <button type="button" class="menu-btn" data-target="set_users"><span class="m-left">👥 المستخدمون والصلاحيات التفصيلية</span><span>‹</span></button>
     <button type="button" class="menu-btn" data-target="set_backup"><span class="m-left">💾 النسخ الاحتياطي التلقائي واليدوي</span><span>‹</span></button>
-    <button id="btn-set-guide" type="button" class="menu-btn"><span class="m-left">📖 عرض الدليل التعريفي وخطوات الاستخدام</span><span>?</span></button>
+    <button id="btn-set-guide" type="button" class="menu-btn"><span class="m-left">📖 دليل الاستخدام وخطوات العمل</span><span>‹</span></button>
     <button id="btn-reset-db" type="button" class="menu-btn"><span class="m-left">🗑️ تصفير وإعادة تهيئة النظام (فارغ)</span><span>↺</span></button>
   </div>
 </div>
@@ -666,7 +690,7 @@
       <label>الاسم الكامل</label><input id="u-name" />
       <div class="row2">
         <div><label>اسم المستخدم</label><input id="u-user" /></div>
-        <div><label>كلمة المرور</label><input id="u-pass" type="password" /></div>
+        <div><label>كلمة المرور / الرمز</label><input id="u-pass" type="password" /></div>
       </div>
       <label>الصلاحيات على مستوى الشاشات والإجراءات:</label>
       <div class="perm-group">
@@ -742,8 +766,8 @@
 
 <script>
 (function() {
-  const DB_KEY = 'daftari_accounting_v24';
-  const AUTO_BK_KEY = 'daftari_auto_backup_snapshot_v24';
+  const DB_KEY = 'daftari_accounting_v25';
+  const AUTO_BK_KEY = 'daftari_auto_backup_snapshot_v25';
   const ALL_PERMS = [
     'setup_coa','setup_items','setup_parties','setup_exp','setup_edit','opening',
     'ops_sale','ops_buy','ops_ret','ops_expense','ops_draw','ops_voucher','ops_edit',
@@ -759,7 +783,6 @@
   let cameraStream = null;
   let scanInterval = null;
   let lastScanTarget = null;
-  let forcedPasswordChange = false;
   let currentReportText = '';
   let qaType = '';
 
@@ -767,12 +790,10 @@
 
   function defaultDB() {
     return {
-      firstLoginDone: false,
+      adminCreated: false,
       hideGuide: false,
       backupSettings: { freq: 'daily', time: '22:00', lastAutoDate: '' },
-      users: [
-        { name: 'المدير العام', user: 'admin', pass: '1234', mustChangePass: true, perms: ALL_PERMS.slice() }
-      ],
+      users: [],
       items: [],
       parties: [],
       expenseTypes: ['كهرباء ومياه', 'إيجار المحل', 'رواتب وأجور'],
@@ -784,22 +805,66 @@
     try {
       const raw = localStorage.getItem(DB_KEY);
       db = raw ? JSON.parse(raw) : defaultDB();
-      if (!db || !Array.isArray(db.users) || !db.users.length) db = defaultDB();
+      if (!db || !Array.isArray(db.users)) db = defaultDB();
       if (!db.backupSettings) db.backupSettings = { freq: 'daily', time: '22:00', lastAutoDate: '' };
       if (!raw) saveDB();
     } catch (e) {
       db = defaultDB();
     }
-    const hint = document.getElementById('first-login-hint');
-    if (hint) {
-      hint.style.display = (db.users.length === 1 && db.users[0].user === 'admin' && db.users[0].pass === '1234') ? 'block' : 'none';
-    }
+    updateCreateAdminUI();
     document.getElementById('rep-from').value = '2020-01-01';
     document.getElementById('rep-to').value = todayStr();
   }
 
   function saveDB() {
     try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+  }
+
+  function updateCreateAdminUI() {
+    const sec = document.getElementById('create-admin-section');
+    const alreadyHasAdmin = db.adminCreated || db.users.some(u => u.role === 'admin');
+    if (sec) {
+      sec.style.display = alreadyHasAdmin ? 'none' : 'block';
+    }
+  }
+
+  function createFirstAdmin() {
+    const alreadyHasAdmin = db.adminCreated || db.users.some(u => u.role === 'admin');
+    if (alreadyHasAdmin) {
+      updateCreateAdminUI();
+      return toast('تم إنشاء حساب المدير مسبقاً ولا يمكن تكراره');
+    }
+    const name = document.getElementById('reg-admin-name').value.trim();
+    const user = document.getElementById('reg-admin-user').value.trim().toLowerCase();
+    const pass = document.getElementById('reg-admin-pass').value.trim();
+    const pass2 = document.getElementById('reg-admin-pass2').value.trim();
+    if (!name || !user || !pass) return toast('يرجى إدخال الاسم واسم المستخدم والرمز');
+    if (pass.length < 4) return toast('الرمز يجب ألا يقل عن 4 خانات');
+    if (pass !== pass2) return toast('الرمز وتأكيد الرمز غير متطابقين');
+
+    const adminAccount = {
+      name: name,
+      user: user,
+      pass: pass,
+      role: 'admin',
+      mustChangePass: false,
+      perms: ALL_PERMS.slice()
+    };
+    db.users.push(adminAccount);
+    db.adminCreated = true;
+    saveDB();
+    updateCreateAdminUI();
+
+    document.getElementById('reg-admin-name').value = '';
+    document.getElementById('reg-admin-user').value = '';
+    document.getElementById('reg-admin-pass').value = '';
+    document.getElementById('reg-admin-pass2').value = '';
+    document.getElementById('create-admin-form').style.display = 'none';
+
+    currentUser = adminAccount;
+    document.getElementById('hdr-user').textContent = adminAccount.name;
+    toast('✓ تم إنشاء حساب المدير بنجاح');
+    enterHomeScreen();
   }
 
   function runAutoBackup(triggerSource) {
@@ -856,6 +921,7 @@
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     const el = document.getElementById('scr-' + screenId);
     if (el) el.classList.add('active');
+    if (screenId === 'login') updateCreateAdminUI();
     if (screenId === 'home') refreshHome();
     if (screenId === 'opening') refreshOpening();
     if (screenId === 'setup_items') renderItemsDef();
@@ -880,10 +946,6 @@
       return;
     }
     if (current === 'login') return;
-    if (forcedPasswordChange && current === 'change-pass') {
-      enterHomeScreen();
-      return;
-    }
     navStack.pop();
     const prev = navStack[navStack.length - 1] || 'home';
     renderScreen(prev);
@@ -903,7 +965,6 @@
   }
 
   function enterHomeScreen() {
-    forcedPasswordChange = false;
     navStack = ['home'];
     try { history.pushState({ screen: 'home' }, ''); } catch (e) {}
     renderScreen('home');
@@ -915,32 +976,19 @@
     const pEl = document.getElementById('login-pass');
     const u = (uEl.value || '').trim().toLowerCase();
     const p = (pEl.value || '').trim();
-    if (!u || !p) return toast('يرجى إدخال اسم المستخدم وكلمة المرور');
+    if (!u || !p) return toast('يرجى إدخال اسم المستخدم والرمز');
     const found = db.users.find(x => String(x.user).toLowerCase() === u && String(x.pass) === p);
-    if (!found) return toast('اسم المستخدم أو كلمة المرور غير صحيحة');
+    if (!found) return toast('اسم المستخدم أو الرمز غير صحيح');
 
     currentUser = found;
-    db.firstLoginDone = true;
-    saveDB();
     uEl.value = '';
     pEl.value = '';
     document.getElementById('hdr-user').textContent = found.name;
-
-    if (found.mustChangePass) {
-      openPasswordChange(true);
-    } else {
-      enterHomeScreen();
-    }
+    enterHomeScreen();
   }
 
-  function openPasswordChange(isFirstPrompt) {
-    forcedPasswordChange = isFirstPrompt;
-    document.getElementById('cp-back-btn').style.display = 'inline-flex';
-    document.getElementById('btn-skip-pass').style.display = isFirstPrompt ? 'inline-flex' : 'none';
-    document.getElementById('cp-msg').textContent = isFirstPrompt
-      ? 'لحماية حساب المدير، يُنصح بتغيير كلمة المرور الافتراضية (1234) أو يمكنك التخطي والبدء مباشرة.'
-      : 'أدخل كلمة المرور الحالية ثم كلمة المرور الجديدة.';
-    document.getElementById('cp-old').value = isFirstPrompt ? currentUser.pass : '';
+  function openPasswordChange() {
+    document.getElementById('cp-old').value = '';
     document.getElementById('cp-new').value = '';
     document.getElementById('cp-confirm').value = '';
     pushNav('change-pass');
@@ -950,15 +998,13 @@
     const oldP = document.getElementById('cp-old').value;
     const newP = document.getElementById('cp-new').value;
     const confP = document.getElementById('cp-confirm').value;
-    if (oldP !== currentUser.pass) return toast('كلمة المرور الحالية غير صحيحة');
-    if (!newP || newP.length < 4) return toast('كلمة المرور الجديدة يجب ألا تقل عن 4 خانات');
-    if (newP !== confP) return toast('تأكيد كلمة المرور غير متطابق');
+    if (oldP !== currentUser.pass) return toast('الرمز الحالي غير صحيح');
+    if (!newP || newP.length < 4) return toast('الرمز الجديد يجب ألا يقل عن 4 خانات');
+    if (newP !== confP) return toast('تأكيد الرمز غير متطابق');
     currentUser.pass = newP;
-    currentUser.mustChangePass = false;
     saveDB();
-    document.getElementById('first-login-hint').style.display = 'none';
-    toast('✓ تم تحديث كلمة المرور بنجاح');
-    enterHomeScreen();
+    toast('✓ تم تحديث الرمز بنجاح');
+    goBack();
   }
 
   function logout() {
@@ -969,7 +1015,7 @@
 
   function hasPerm(code) {
     if (!currentUser) return false;
-    if (currentUser.user === 'admin') return true;
+    if (currentUser.role === 'admin') return true;
     if (code === 'setup') return ['setup_coa','setup_items','setup_parties','setup_exp'].some(p => currentUser.perms.includes(p));
     if (code === 'ops') return ['ops_sale','ops_buy','ops_ret','ops_expense','ops_draw','ops_voucher','ops_edit'].some(p => currentUser.perms.includes(p));
     if (code === 'rep') return ['rep_tb','rep_is','rep_bs','rep_ledger','rep_aging'].some(p => currentUser.perms.includes(p));
@@ -988,6 +1034,29 @@
     if (target === 'rep_ledger') return showLedger();
     if (target === 'rep_aging') return showAging();
     pushNav(target);
+  }
+
+  async function pickContactIntoFields(nameInputId, phoneInputId) {
+    if ('contacts' in navigator && navigator.contacts && typeof navigator.contacts.select === 'function') {
+      try {
+        const contacts = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+        if (contacts && contacts.length > 0) {
+          const c = contacts[0];
+          const cName = Array.isArray(c.name) ? (c.name[0] || '') : (c.name || '');
+          const cTel = Array.isArray(c.tel) ? (c.tel[0] || '') : (c.tel || '');
+          if (cName && document.getElementById(nameInputId)) {
+            document.getElementById(nameInputId).value = cName.trim();
+          }
+          if (cTel && document.getElementById(phoneInputId)) {
+            document.getElementById(phoneInputId).value = cTel.replace(/\s+/g, '');
+          }
+          toast('✓ تم جلب الاسم والرقم من سجل الأسماء');
+          return;
+        }
+      } catch (err) {
+      }
+    }
+    toast('يمكنك اختيار الاسم والرقم من سجل الأسماء أو إدخالهما مباشرة في الحقول');
   }
 
   async function startScanner(targetInputId) {
@@ -1066,7 +1135,7 @@
       title.textContent = 'إضافة عميل / مورد جديد';
       body.innerHTML =
         '<label>التصنيف</label><select id="qa-pt-type"><option value="customer">عميل</option><option value="supplier">مورد</option></select>' +
-        '<label>الاسم</label><input id="qa-pt-name" placeholder="الاسم الكامل" />' +
+        '<label>الاسم</label><div style="display:flex;gap:4px;"><input id="qa-pt-name" placeholder="الاسم الكامل" /><button id="btn-qa-contact" type="button" class="btn sm secondary" title="من سجل الأسماء">📇</button></div>' +
         '<label>رقم الهاتف</label><input id="qa-pt-phone" type="tel" placeholder="77xxxxxxx" />';
     } else if (type === 'exp') {
       if (!hasPerm('setup_exp')) return toast('⛔ ليس لديك صلاحية إضافة بنود مصروفات');
@@ -1074,6 +1143,8 @@
       body.innerHTML = '<label>اسم بند المصروف</label><input id="qa-et-name" placeholder="مثال: نقل ومواصلات" />';
     }
     document.getElementById('quick-add-modal').style.display = 'flex';
+    const cBtn = document.getElementById('btn-qa-contact');
+    if (cBtn) cBtn.addEventListener('click', () => pickContactIntoFields('qa-pt-name', 'qa-pt-phone'));
   }
 
   function saveQuickAdd() {
@@ -1088,8 +1159,7 @@
       db.items.push({ code, name, unit, qty: 0, avgCost: 0, price, minQty });
       saveDB();
       if (document.getElementById('scr-inv').classList.contains('active')) {
-        document.getElementById('inv-item').innerHTML = db.items.map(i => '<option value="' + i.code + '">' + i.name + ' (' + i.code + ')</option>').join('');
-        document.getElementById('inv-item').value = code;
+        populateInvItemSelect(code);
         fillItemDefaults();
       }
       if (document.getElementById('scr-opening').classList.contains('active')) refreshOpening();
@@ -1266,13 +1336,15 @@
 
   function renderItemsDef() {
     const canEdit = hasPerm('setup_edit');
-    document.getElementById('items-def-tbody').innerHTML = db.items.length
-      ? db.items.map(i =>
+    const q = (document.getElementById('search-items-def').value || '').trim().toLowerCase();
+    const list = db.items.filter(i => !q || i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q));
+    document.getElementById('items-def-tbody').innerHTML = list.length
+      ? list.map(i =>
           '<tr><td>' + i.code + '</td><td>' + i.name + '</td><td class="num">' + fmt(i.price) + '</td><td>' +
           (canEdit ? '<button type="button" class="btn xs secondary" data-edit-it="' + i.code + '">تعديل</button> <button type="button" class="btn xs danger" data-del-it="' + i.code + '">حذف</button>' : '-') +
           '</td></tr>'
         ).join('')
-      : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">لا توجد أصناف معرّفة بعد</td></tr>';
+      : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">لا توجد أصناف مطابقة</td></tr>';
   }
 
   function savePartyDef() {
@@ -1330,13 +1402,15 @@
 
   function renderPartiesDef() {
     const canEdit = hasPerm('setup_edit');
-    document.getElementById('parties-def-tbody').innerHTML = db.parties.length
-      ? db.parties.map(p =>
+    const q = (document.getElementById('search-parties-def').value || '').trim().toLowerCase();
+    const list = db.parties.filter(p => !q || p.name.toLowerCase().includes(q) || (p.phone || '').toLowerCase().includes(q));
+    document.getElementById('parties-def-tbody').innerHTML = list.length
+      ? list.map(p =>
           '<tr><td>' + (p.type === 'customer' ? 'عميل' : 'مورد') + '</td><td>' + p.name + '</td><td>' + p.phone + '</td><td>' +
           (canEdit ? '<button type="button" class="btn xs secondary" data-edit-pt="' + p.id + '">تعديل</button> <button type="button" class="btn xs danger" data-del-pt="' + p.id + '">حذف</button>' : '-') +
           '</td></tr>'
         ).join('')
-      : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">لا يوجد عملاء أو موردون بعد</td></tr>';
+      : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">لا يوجد عملاء أو موردون مطابقون</td></tr>';
   }
 
   function saveExpType() {
@@ -1379,12 +1453,36 @@
 
   function renderExpTypes() {
     const canEdit = hasPerm('setup_edit');
-    document.getElementById('et-list').innerHTML = db.expenseTypes.map((e, idx) =>
-      '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);">' +
-      '<span>• ' + e + '</span>' +
-      (canEdit ? '<div><button type="button" class="btn xs secondary" data-edit-et="' + idx + '">تعديل</button> <button type="button" class="btn xs danger" data-del-et="' + idx + '">حذف</button></div>' : '') +
-      '</div>'
-    ).join('');
+    const q = (document.getElementById('search-et-list').value || '').trim().toLowerCase();
+    const rows = db.expenseTypes.map((e, idx) => ({ name: e, idx })).filter(x => !q || x.name.toLowerCase().includes(q));
+    document.getElementById('et-list').innerHTML = rows.length
+      ? rows.map(x =>
+          '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);">' +
+          '<span>• ' + x.name + '</span>' +
+          (canEdit ? '<div><button type="button" class="btn xs secondary" data-edit-et="' + x.idx + '">تعديل</button> <button type="button" class="btn xs danger" data-del-et="' + x.idx + '">حذف</button></div>' : '') +
+          '</div>'
+        ).join('')
+      : '<div style="color:var(--muted);font-size:12px;">لا توجد بنود مطابقة</div>';
+  }
+
+  function populateObItemSelect(selectedCode) {
+    const q = (document.getElementById('search-ob-item').value || '').trim().toLowerCase();
+    const list = db.items.filter(i => !q || i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q));
+    const sel = document.getElementById('ob-item');
+    sel.innerHTML = list.length
+      ? list.map(i => '<option value="' + i.code + '">' + i.name + ' (' + i.code + ')</option>').join('')
+      : '<option value="">-- لا يوجد صنف مطابق --</option>';
+    if (selectedCode && list.some(i => i.code === selectedCode)) sel.value = selectedCode;
+  }
+
+  function populateObPartySelect(selectedId) {
+    const q = (document.getElementById('search-ob-party').value || '').trim().toLowerCase();
+    const list = db.parties.filter(p => !q || p.name.toLowerCase().includes(q) || (p.phone || '').toLowerCase().includes(q));
+    const sel = document.getElementById('ob-party');
+    sel.innerHTML = list.length
+      ? list.map(p => '<option value="' + p.id + '">' + p.name + (p.phone ? ' - ' + p.phone : '') + ' (' + (p.type === 'customer' ? 'عميل' : 'مورد') + ')</option>').join('')
+      : '<option value="">-- لا يوجد حساب مطابق --</option>';
+    if (selectedId && list.some(p => p.id === selectedId)) sel.value = selectedId;
   }
 
   function refreshOpening() {
@@ -1395,12 +1493,8 @@
       if (cashLine) obCash = cashLine.debit;
     }
     document.getElementById('open-cash').value = obCash;
-    document.getElementById('ob-item').innerHTML = db.items.length
-      ? db.items.map(i => '<option value="' + i.code + '">' + i.name + ' (' + i.code + ')</option>').join('')
-      : '<option value="">-- أضف صنفاً أولاً من زر (+ صنف جديد) --</option>';
-    document.getElementById('ob-party').innerHTML = db.parties.length
-      ? db.parties.map(p => '<option value="' + p.id + '">' + p.name + ' (' + (p.type === 'customer' ? 'عميل' : 'مورد') + ')</option>').join('')
-      : '<option value="">-- أضف عميلاً أو مورداً أولاً --</option>';
+    populateObItemSelect();
+    populateObPartySelect();
     document.getElementById('ob-items-list').innerHTML = db.items.map(i => '• ' + i.name + ': ' + i.qty + ' × ' + fmt(i.avgCost) + ' = <b>' + fmt(i.qty * i.avgCost) + '</b>').join('<br>');
     document.getElementById('ob-parties-list').innerHTML = db.parties.map(p => '• ' + p.name + ': <b>' + fmt(p.balance) + '</b>').join('<br>');
     calcOpeningPreview();
@@ -1466,15 +1560,34 @@
     goBack();
   }
 
+  function populateInvItemSelect(selectedCode) {
+    const q = (document.getElementById('search-inv-item').value || '').trim().toLowerCase();
+    const list = db.items.filter(i => !q || i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q));
+    const sel = document.getElementById('inv-item');
+    sel.innerHTML = list.length
+      ? list.map(i => '<option value="' + i.code + '">' + i.name + ' (' + i.code + ')</option>').join('')
+      : '<option value="">-- لا يوجد صنف مطابق --</option>';
+    if (selectedCode && list.some(i => i.code === selectedCode)) sel.value = selectedCode;
+  }
+
+  function populateInvPartySelect() {
+    const needType = (invMode === 'sale' || invMode === 'sale_ret') ? 'customer' : 'supplier';
+    const q = (document.getElementById('search-inv-party').value || '').trim().toLowerCase();
+    const filtered = db.parties.filter(p => p.type === needType && (!q || p.name.toLowerCase().includes(q) || (p.phone || '').toLowerCase().includes(q)));
+    document.getElementById('inv-party').innerHTML = filtered.length
+      ? filtered.map(p => '<option value="' + p.id + '">' + p.name + (p.phone ? ' - ' + p.phone : '') + '</option>').join('')
+      : '<option value="">-- أضف ' + (needType === 'customer' ? 'عميلاً' : 'مورداً') + ' أولاً --</option>';
+  }
+
   function openInvoice(mode) {
     const permMap = { sale: 'ops_sale', buy: 'ops_buy', sale_ret: 'ops_ret', buy_ret: 'ops_ret' };
     if (!hasPerm(permMap[mode])) return toast('⛔ غير مصرح لك بهذه العملية');
     invMode = mode; invLines = []; payMode = 'cash';
     const titles = { sale: 'فاتورة مبيعات', buy: 'فاتورة مشتريات', sale_ret: 'مردودات مبيعات', buy_ret: 'مردودات مشتريات' };
     document.getElementById('inv-title').textContent = titles[mode];
-    document.getElementById('inv-item').innerHTML = db.items.length
-      ? db.items.map(i => '<option value="' + i.code + '">' + i.name + ' (' + i.code + ')</option>').join('')
-      : '<option value="">-- لا توجد أصناف، اضغط (+ إضافة صنف جديد) --</option>';
+    document.getElementById('search-inv-item').value = '';
+    document.getElementById('search-inv-party').value = '';
+    populateInvItemSelect();
     setPayMode('cash');
     fillItemDefaults();
     renderInvLines();
@@ -1485,7 +1598,8 @@
     const c = document.getElementById('inv-barcode').value.trim();
     const found = db.items.find(i => i.code === c);
     if (!found) return toast('باركود غير معرّف');
-    document.getElementById('inv-item').value = found.code;
+    document.getElementById('search-inv-item').value = '';
+    populateInvItemSelect(found.code);
     fillItemDefaults();
   }
 
@@ -1528,11 +1642,7 @@
     const box = document.getElementById('inv-party-box');
     if (m === 'credit') {
       box.style.display = 'block';
-      const needType = (invMode === 'sale' || invMode === 'sale_ret') ? 'customer' : 'supplier';
-      const filtered = db.parties.filter(p => p.type === needType);
-      document.getElementById('inv-party').innerHTML = filtered.length
-        ? filtered.map(p => '<option value="' + p.id + '">' + p.name + '</option>').join('')
-        : '<option value="">-- أضف ' + (needType === 'customer' ? 'عميلاً' : 'مورداً') + ' أولاً --</option>';
+      populateInvPartySelect();
     } else {
       box.style.display = 'none';
     }
@@ -1600,7 +1710,11 @@
   }
 
   function renderExpenseScreen() {
-    document.getElementById('exp-type').innerHTML = db.expenseTypes.map(e => '<option value="' + e + '">' + e + '</option>').join('');
+    const q = (document.getElementById('search-exp-type').value || '').trim().toLowerCase();
+    const list = db.expenseTypes.filter(e => !q || e.toLowerCase().includes(q));
+    document.getElementById('exp-type').innerHTML = list.length
+      ? list.map(e => '<option value="' + e + '">' + e + '</option>').join('')
+      : '<option value="">-- لا يوجد بند مطابق --</option>';
   }
 
   function postExpense() {
@@ -1608,7 +1722,7 @@
     const amt = parseFloat(document.getElementById('exp-amt').value) || 0;
     const note = document.getElementById('exp-note').value;
     const pay = document.getElementById('exp-pay').value;
-    if (amt <= 0) return toast('أدخل مبلغاً صحيحاً');
+    if (!type || amt <= 0) return toast('اختر البند وأدخل مبلغاً صحيحاً');
     if (pay === 'cash' && computeBalances().cash < amt) return toast('رصيد الصندوق لا يكفي');
     postJournalEntry('مصروف: ' + type + (note ? ' (' + note + ')' : ''), [
       { account: 'expenses', subId: type, debit: amt, credit: 0 },
@@ -1633,9 +1747,10 @@
 
   function renderVoucherParties() {
     const t = document.getElementById('vch-type').value === 'receipt' ? 'customer' : 'supplier';
-    const list = db.parties.filter(p => p.type === t);
+    const q = (document.getElementById('search-vch-party').value || '').trim().toLowerCase();
+    const list = db.parties.filter(p => p.type === t && (!q || p.name.toLowerCase().includes(q) || (p.phone || '').toLowerCase().includes(q)));
     document.getElementById('vch-party').innerHTML = list.length
-      ? list.map(p => '<option value="' + p.id + '">' + p.name + '</option>').join('')
+      ? list.map(p => '<option value="' + p.id + '">' + p.name + (p.phone ? ' - ' + p.phone : '') + '</option>').join('')
       : '<option value="">-- أضف ' + (t === 'customer' ? 'عميلاً' : 'مورداً') + ' أولاً --</option>';
     showPartyBalance();
   }
@@ -1896,7 +2011,7 @@
     if (!name || !user || !pass || !perms.length) return toast('أكمل البيانات واختر صلاحية واحدة على الأقل');
     const ex = db.users.find(u => u.user === user);
     if (ex) { ex.name = name; ex.pass = pass; ex.perms = perms; }
-    else { db.users.push({ name: name, user: user, pass: pass, mustChangePass: false, perms: perms }); }
+    else { db.users.push({ name: name, user: user, pass: pass, role: 'user', mustChangePass: false, perms: perms }); }
     saveDB(); renderUsersList();
     document.getElementById('u-name').value = '';
     document.getElementById('u-user').value = '';
@@ -1908,7 +2023,7 @@
     document.getElementById('users-list').innerHTML = db.users.map(u =>
       '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);">' +
       '<span><b>' + u.name + '</b> (' + u.user + ')</span>' +
-      (u.user !== 'admin' ? '<button type="button" class="btn xs danger" data-del-usr="' + u.user + '">حذف</button>' : '<small style="color:var(--primary);">المدير الأساسي</small>') +
+      (u.role !== 'admin' ? '<button type="button" class="btn xs danger" data-del-usr="' + u.user + '">حذف</button>' : '<small style="color:var(--primary);">المدير الرئيسي</small>') +
       '</div>'
     ).join('');
   }
@@ -1979,26 +2094,18 @@
     document.getElementById('login-pass').addEventListener('keydown', e => {
       if (e.key === 'Enter') doLogin();
     });
-    document.getElementById('btn-fill-admin').addEventListener('click', () => {
-      document.getElementById('login-user').value = 'admin';
-      document.getElementById('login-pass').value = '1234';
-      doLogin();
+    document.getElementById('btn-toggle-create-admin').addEventListener('click', () => {
+      const f = document.getElementById('create-admin-form');
+      f.style.display = f.style.display === 'none' ? 'block' : 'none';
     });
-    document.getElementById('btn-login-guide').addEventListener('click', showGuideModal);
+    document.getElementById('btn-submit-create-admin').addEventListener('click', createFirstAdmin);
 
     document.getElementById('cp-back-btn').addEventListener('click', goBack);
     document.getElementById('btn-save-pass').addEventListener('click', saveNewPassword);
-    document.getElementById('btn-skip-pass').addEventListener('click', () => {
-      currentUser.mustChangePass = false;
-      saveDB();
-      enterHomeScreen();
-    });
 
     document.getElementById('btn-logout').addEventListener('click', logout);
     document.getElementById('de-status-banner').addEventListener('click', () => openSubScreen('rep_tb'));
 
-    document.getElementById('btn-open-guide').addEventListener('click', showGuideModal);
-    document.getElementById('btn-banner-guide').addEventListener('click', showGuideModal);
     document.getElementById('btn-set-guide').addEventListener('click', showGuideModal);
     document.getElementById('btn-close-guide').addEventListener('click', closeGuideModal);
     document.getElementById('btn-close-guide-x').addEventListener('click', closeGuideModal);
@@ -2024,12 +2131,15 @@
     document.getElementById('btn-retry-cam').addEventListener('click', () => { if (lastScanTarget) startScanner(lastScanTarget); });
     document.getElementById('btn-close-scanner').addEventListener('click', stopScanner);
 
+    document.getElementById('btn-pick-contact-pt').addEventListener('click', () => pickContactIntoFields('pt-name', 'pt-phone'));
+
     document.querySelectorAll('.btn-quick-add').forEach(el => {
       el.addEventListener('click', () => openQuickAdd(el.getAttribute('data-qa')));
     });
     document.getElementById('btn-qa-cancel').addEventListener('click', () => { document.getElementById('quick-add-modal').style.display = 'none'; });
     document.getElementById('btn-qa-save').addEventListener('click', saveQuickAdd);
 
+    document.getElementById('search-items-def').addEventListener('input', renderItemsDef);
     document.getElementById('btn-save-item').addEventListener('click', saveItemDef);
     document.getElementById('btn-cancel-it-edit').addEventListener('click', cancelItemEdit);
     document.getElementById('items-def-tbody').addEventListener('click', e => {
@@ -2039,6 +2149,7 @@
       if (dl) deleteItemDef(dl);
     });
 
+    document.getElementById('search-parties-def').addEventListener('input', renderPartiesDef);
     document.getElementById('btn-save-party').addEventListener('click', savePartyDef);
     document.getElementById('btn-cancel-pt-edit').addEventListener('click', cancelPartyEdit);
     document.getElementById('parties-def-tbody').addEventListener('click', e => {
@@ -2048,6 +2159,7 @@
       if (dl) deletePartyDef(dl);
     });
 
+    document.getElementById('search-et-list').addEventListener('input', renderExpTypes);
     document.getElementById('btn-save-exp-type').addEventListener('click', saveExpType);
     document.getElementById('btn-cancel-et-edit').addEventListener('click', cancelExpEdit);
     document.getElementById('et-list').addEventListener('click', e => {
@@ -2058,11 +2170,14 @@
     });
 
     document.getElementById('open-cash').addEventListener('input', calcOpeningPreview);
+    document.getElementById('search-ob-item').addEventListener('input', () => populateObItemSelect());
+    document.getElementById('search-ob-party').addEventListener('input', () => populateObPartySelect());
     document.getElementById('btn-set-item-ob').addEventListener('click', setItemOpening);
     document.getElementById('btn-set-party-ob').addEventListener('click', setPartyOpening);
     document.getElementById('btn-commit-ob').addEventListener('click', commitOpeningBalances);
 
     document.getElementById('inv-barcode').addEventListener('change', pickByBarcode);
+    document.getElementById('search-inv-item').addEventListener('input', () => { populateInvItemSelect(); fillItemDefaults(); });
     document.getElementById('inv-item').addEventListener('change', fillItemDefaults);
     document.getElementById('btn-add-inv-line').addEventListener('click', addInvLine);
     document.getElementById('inv-lines').addEventListener('click', e => {
@@ -2071,11 +2186,14 @@
     });
     document.getElementById('pay-cash').addEventListener('click', () => setPayMode('cash'));
     document.getElementById('pay-credit').addEventListener('click', () => setPayMode('credit'));
+    document.getElementById('search-inv-party').addEventListener('input', populateInvPartySelect);
     document.getElementById('btn-post-inv').addEventListener('click', postInvoice);
 
+    document.getElementById('search-exp-type').addEventListener('input', renderExpenseScreen);
     document.getElementById('btn-post-exp').addEventListener('click', postExpense);
     document.getElementById('btn-post-draw').addEventListener('click', postDraw);
     document.getElementById('vch-type').addEventListener('change', renderVoucherParties);
+    document.getElementById('search-vch-party').addEventListener('input', renderVoucherParties);
     document.getElementById('vch-party').addEventListener('change', showPartyBalance);
     document.getElementById('btn-post-vch').addEventListener('click', postVoucher);
 
@@ -2089,7 +2207,7 @@
     document.getElementById('btn-save-je-edit').addEventListener('click', saveEntryEdit);
 
     document.getElementById('btn-dl-rep').addEventListener('click', downloadCurrentReport);
-    document.getElementById('btn-open-cp').addEventListener('click', () => openPasswordChange(false));
+    document.getElementById('btn-open-cp').addEventListener('click', openPasswordChange);
     document.getElementById('btn-add-user').addEventListener('click', addUser);
     document.getElementById('users-list').addEventListener('click', e => {
       const u = e.target.getAttribute('data-del-usr');
@@ -2106,13 +2224,14 @@
 
     document.getElementById('btn-reset-db').addEventListener('click', () => {
       if (!confirm('تصفير كافة البيانات والبدء من جديد بقاعدة بيانات فارغة؟')) return;
-      const keepAdminPass = currentUser && currentUser.user === 'admin' ? currentUser.pass : '1234';
-      const keepMustChange = currentUser && currentUser.user === 'admin' ? currentUser.mustChangePass : true;
+      const keepAdmin = currentUser && currentUser.role === 'admin' ? Object.assign({}, currentUser) : null;
       db = defaultDB();
-      db.users[0].pass = keepAdminPass;
-      db.users[0].mustChangePass = keepMustChange;
-      db.firstLoginDone = true;
+      if (keepAdmin) {
+        db.users.push(keepAdmin);
+        db.adminCreated = true;
+      }
       saveDB();
+      updateCreateAdminUI();
       toast('✓ تم تصفير قاعدة البيانات بالكامل');
       navStack = ['home']; renderScreen('home');
     });
