@@ -233,24 +233,38 @@
 
 <!-- 1. شاشة تسجيل الدخول -->
 <div id="scr-login" class="screen active">
-  <header><h1>📒 دفتري المحاسبي</h1><span style="font-size:12px;">v2.3</span></header>
+  <header>
+    <h1>📒 دفتري المحاسبي</h1>
+    <button id="btn-login-guide" type="button" class="hdr-btn">📖 دليل الاستخدام</button>
+  </header>
   <div class="container">
-    <div class="card" style="text-align:center; padding:22px 16px;">
+    <div class="card" style="text-align:center; padding:20px 16px;">
       <div style="width:60px; height:60px; border-radius:18px; background:var(--primary-light); color:var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size:30px; margin-bottom:8px;">📒</div>
-      <h2 style="margin:0 0 4px; color:var(--primary); font-size:20px;">دفتري المحاسبي</h2>
+      <h2 style="margin:0 0 4px; color:var(--primary); font-size:20px;">دفتري المحاسبي (v2.4)</h2>
       <p style="margin:0; font-size:12.5px; color:var(--muted);">نظام محاسبي متكامل بالقيد المزدوج والجرد المستمر</p>
     </div>
+
     <div class="card">
       <label for="login-user">اسم المستخدم</label>
       <input id="login-user" autocomplete="off" placeholder="أدخل اسم المستخدم" />
       <label for="login-pass">كلمة المرور</label>
       <input id="login-pass" type="password" placeholder="أدخل كلمة المرور" />
       <button id="btn-do-login" class="btn" type="button">تسجيل الدخول</button>
-      <div id="first-login-hint" style="display:none; margin-top:12px; padding:10px; border-radius:10px; background:#fffbeb; border:1px solid #fde68a; font-size:12px; color:#92400e; text-align:center;">
-        <b>بيانات الدخول الأول للمدير:</b><br>
-        اسم المستخدم: <b>admin</b> | كلمة المرور: <b>1234</b><br>
-        <button id="btn-fill-admin" type="button" class="btn sm secondary" style="margin-top:8px;">تعبئة بيانات المدير والدخول</button>
+
+      <div id="first-login-hint" style="margin-top:14px; padding:12px; border-radius:12px; background:#fffbeb; border:1px solid #fde68a; font-size:12.5px; color:#92400e; text-align:center;">
+        <b>بيانات الدخول الافتراضية للمدير العام:</b><br>
+        اسم المستخدم: <b>admin</b> &nbsp;|&nbsp; كلمة المرور: <b>1234</b><br>
+        <button id="btn-fill-admin" type="button" class="btn sm secondary" style="margin-top:8px;">⚡ دخول سريع بحساب المدير</button>
       </div>
+    </div>
+
+    <div class="card" style="background:var(--primary-light); border:1px solid #b6dcd4; font-size:12.5px; color:var(--primary-dark);">
+      <b>🧭 خطوات البدء السريع بعد الدخول:</b>
+      <ol style="margin:6px 0 0; padding-right:18px; line-height:1.7;">
+        <li><b>تهيئة الحسابات:</b> تعريف الأصناف والعملاء والموردين.</li>
+        <li><b>الأرصدة الافتتاحية:</b> إدخال الصندوق والمخزون والذمم واعتمادها.</li>
+        <li><b>العمليات والتقارير:</b> تسجيل الفواتير والسندات ومتابعة الأرباح والميزان.</li>
+      </ol>
     </div>
   </div>
 </div>
@@ -264,7 +278,7 @@
   </header>
   <div class="container">
     <div class="card">
-      <p id="cp-msg" style="font-size:13px; color:var(--muted); margin-top:0;">أدخل كلمة المرور الجديدة لحسابك.</p>
+      <p id="cp-msg" style="font-size:13px; color:var(--muted); margin-top:0;">أدخل كلمة المرور الجديدة لحسابك أو تخطَّ هذه الخطوة مؤقتاً.</p>
       <label>كلمة المرور الحالية</label>
       <input id="cp-old" type="password" />
       <label>كلمة المرور الجديدة (4 أحرف/أرقام على الأقل)</label>
@@ -272,6 +286,7 @@
       <label>تأكيد كلمة المرور الجديدة</label>
       <input id="cp-confirm" type="password" />
       <button id="btn-save-pass" type="button" class="btn">حفظ كلمة المرور الجديدة</button>
+      <button id="btn-skip-pass" type="button" class="btn secondary" style="display:none;">تخطي والانتقال للشاشة الرئيسية الآن</button>
     </div>
   </div>
 </div>
@@ -727,8 +742,8 @@
 
 <script>
 (function() {
-  const DB_KEY = 'daftari_accounting_v23';
-  const AUTO_BK_KEY = 'daftari_auto_backup_snapshot';
+  const DB_KEY = 'daftari_accounting_v24';
+  const AUTO_BK_KEY = 'daftari_auto_backup_snapshot_v24';
   const ALL_PERMS = [
     'setup_coa','setup_items','setup_parties','setup_exp','setup_edit','opening',
     'ops_sale','ops_buy','ops_ret','ops_expense','ops_draw','ops_voucher','ops_edit',
@@ -769,14 +784,16 @@
     try {
       const raw = localStorage.getItem(DB_KEY);
       db = raw ? JSON.parse(raw) : defaultDB();
-      if (!db || !Array.isArray(db.users)) db = defaultDB();
+      if (!db || !Array.isArray(db.users) || !db.users.length) db = defaultDB();
       if (!db.backupSettings) db.backupSettings = { freq: 'daily', time: '22:00', lastAutoDate: '' };
       if (!raw) saveDB();
     } catch (e) {
       db = defaultDB();
     }
     const hint = document.getElementById('first-login-hint');
-    if (hint) hint.style.display = db.firstLoginDone ? 'none' : 'block';
+    if (hint) {
+      hint.style.display = (db.users.length === 1 && db.users[0].user === 'admin' && db.users[0].pass === '1234') ? 'block' : 'none';
+    }
     document.getElementById('rep-from').value = '2020-01-01';
     document.getElementById('rep-to').value = todayStr();
   }
@@ -864,7 +881,7 @@
     }
     if (current === 'login') return;
     if (forcedPasswordChange && current === 'change-pass') {
-      toast('يجب تغيير كلمة المرور أولاً قبل المتابعة');
+      enterHomeScreen();
       return;
     }
     navStack.pop();
@@ -885,6 +902,14 @@
     document.getElementById('guide-modal').style.display = 'none';
   }
 
+  function enterHomeScreen() {
+    forcedPasswordChange = false;
+    navStack = ['home'];
+    try { history.pushState({ screen: 'home' }, ''); } catch (e) {}
+    renderScreen('home');
+    if (!db.hideGuide) showGuideModal();
+  }
+
   function doLogin() {
     const uEl = document.getElementById('login-user');
     const pEl = document.getElementById('login-pass');
@@ -897,7 +922,6 @@
     currentUser = found;
     db.firstLoginDone = true;
     saveDB();
-    document.getElementById('first-login-hint').style.display = 'none';
     uEl.value = '';
     pEl.value = '';
     document.getElementById('hdr-user').textContent = found.name;
@@ -905,20 +929,18 @@
     if (found.mustChangePass) {
       openPasswordChange(true);
     } else {
-      navStack = ['home'];
-      try { history.pushState({ screen: 'home' }, ''); } catch (e) {}
-      renderScreen('home');
-      if (!db.hideGuide) showGuideModal();
+      enterHomeScreen();
     }
   }
 
-  function openPasswordChange(isForced) {
-    forcedPasswordChange = isForced;
-    document.getElementById('cp-back-btn').style.display = isForced ? 'none' : 'inline-flex';
-    document.getElementById('cp-msg').textContent = isForced
-      ? 'حفاظاً على أمان حساب المدير، يرجى تعيين كلمة مرور جديدة عند الدخول الأول.'
+  function openPasswordChange(isFirstPrompt) {
+    forcedPasswordChange = isFirstPrompt;
+    document.getElementById('cp-back-btn').style.display = 'inline-flex';
+    document.getElementById('btn-skip-pass').style.display = isFirstPrompt ? 'inline-flex' : 'none';
+    document.getElementById('cp-msg').textContent = isFirstPrompt
+      ? 'لحماية حساب المدير، يُنصح بتغيير كلمة المرور الافتراضية (1234) أو يمكنك التخطي والبدء مباشرة.'
       : 'أدخل كلمة المرور الحالية ثم كلمة المرور الجديدة.';
-    document.getElementById('cp-old').value = '';
+    document.getElementById('cp-old').value = isFirstPrompt ? currentUser.pass : '';
     document.getElementById('cp-new').value = '';
     document.getElementById('cp-confirm').value = '';
     pushNav('change-pass');
@@ -934,11 +956,9 @@
     currentUser.pass = newP;
     currentUser.mustChangePass = false;
     saveDB();
-    forcedPasswordChange = false;
-    toast('تم تحديث كلمة المرور بنجاح');
-    navStack = ['home'];
-    renderScreen('home');
-    if (!db.hideGuide) showGuideModal();
+    document.getElementById('first-login-hint').style.display = 'none';
+    toast('✓ تم تحديث كلمة المرور بنجاح');
+    enterHomeScreen();
   }
 
   function logout() {
@@ -970,7 +990,6 @@
     pushNav(target);
   }
 
-  // طلب إذن الكاميرا مباشرة عند النقر مع رسالة واضحة وإعادة المحاولة
   async function startScanner(targetInputId) {
     lastScanTarget = targetInputId;
     const modal = document.getElementById('scanner-modal');
@@ -1027,7 +1046,6 @@
     document.getElementById('scanner-modal').style.display = 'none';
   }
 
-  // الإضافة السريعة من داخل العمليات المحاسبية والأرصدة الافتتاحية
   function openQuickAdd(type) {
     qaType = type;
     const title = document.getElementById('qa-title');
@@ -1110,8 +1128,7 @@
     });
     const diff = Math.abs(totalDebit - totalCredit);
     if (diff > 0.01) {
-      alert('⚠️ تم إيقاف الترحيل!
-القيد غير متوازن بفارق (' + fmt(diff) + '). يجب تساوي المدين مع الدائن في القيد المزدوج.');
+      alert('⚠️ تم إيقاف الترحيل!\nالقيد غير متوازن بفارق (' + fmt(diff) + '). يجب تساوي المدين مع الدائن في القيد المزدوج.');
       return false;
     }
     db.entries.push({
@@ -1187,7 +1204,6 @@
     }
   }
 
-  // تهيئة الأصناف مع التعديل والحذف بصلاحيات
   function saveItemDef() {
     const origCode = document.getElementById('it-edit-orig-code').value;
     const code = document.getElementById('it-code').value.trim();
@@ -1259,7 +1275,6 @@
       : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">لا توجد أصناف معرّفة بعد</td></tr>';
   }
 
-  // العملاء والموردون مع التعديل والحذف
   function savePartyDef() {
     const editId = document.getElementById('pt-edit-id').value;
     const type = document.getElementById('pt-type').value;
@@ -1324,7 +1339,6 @@
       : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">لا يوجد عملاء أو موردون بعد</td></tr>';
   }
 
-  // بنود المصروفات مع التعديل والحذف
   function saveExpType() {
     const idx = document.getElementById('et-edit-idx').value;
     const n = document.getElementById('et-name').value.trim();
@@ -1654,7 +1668,6 @@
     toast('✓ تم ترحيل السند'); goBack();
   }
 
-  // إدارة وتعديل وحذف العمليات المنفذة بصلاحيات
   function renderManageEntries() {
     if (!hasPerm('ops_edit')) {
       document.getElementById('manage-entries-list').innerHTML = '<p style="color:var(--danger);font-size:13px;">⛔ ليس لديك صلاحية تعديل أو حذف العمليات.</p>';
@@ -1729,7 +1742,6 @@
     if (!e) return;
     if (!confirm('حذف العملية "' + e.desc + '" وعكس أثرها على المخزون والأرصدة؟')) return;
 
-    // عكس أثر الفواتير والسندات والأرصدة الافتتاحية
     if (e.id === 'OB-1') {
       db.items.forEach(i => { i.qty = 0; i.avgCost = 0; });
       db.parties.forEach(p => { p.balance = 0; });
@@ -1802,8 +1814,7 @@
       '<tr class="tot"><td>الإجمالي</td><td class="num">' + fmt(totD) + '</td><td class="num">' + fmt(totC) + '</td></tr></tbody></table>' +
       '<div class="de-banner ' + (diff < 0.01 ? 'de-ok' : 'de-err') + '" style="margin-top:10px;">' +
       (diff < 0.01 ? '✓ الميزان متوازن تماماً' : '⚠️ يوجد فارق في القيد المزدوج بقيمة ' + fmt(diff)) + '</div>' + subHtml;
-    currentReportText = 'ميزان المراجعة (' + f.from + ' - ' + f.to + ')
-مدين: ' + totD + ' | دائن: ' + totC;
+    currentReportText = 'ميزان المراجعة (' + f.from + ' - ' + f.to + ')\nمدين: ' + totD + ' | دائن: ' + totC;
     pushNav('report-view');
   }
 
@@ -1822,8 +1833,7 @@
       '<tr class="tot"><td>مجمل الربح</td><td class="num">' + fmt(gross) + '</td></tr>' +
       '<tr><td>(-) المصروفات التشغيلية</td><td class="num">' + fmt(b.expenses) + '</td></tr>' +
       '<tr class="tot"><td>صافي الربح</td><td class="num">' + fmt(netProfit) + '</td></tr></table>';
-    currentReportText = 'قائمة الدخل
-صافي الربح: ' + netProfit;
+    currentReportText = 'قائمة الدخل\nصافي الربح: ' + netProfit;
     pushNav('report-view');
   }
 
@@ -1840,8 +1850,7 @@
       '<tr><td>المخزون</td><td class="num">' + fmt(b.inventory) + '</td></tr>' +
       '<tr class="tot"><td>إجمالي الأصول</td><td class="num">' + fmt(totalAssets) + '</td></tr>' +
       '<tr class="tot"><td>إجمالي الالتزامات وحقوق الملكية</td><td class="num">' + fmt(totalLiabEq) + '</td></tr></table>';
-    currentReportText = 'المركز المالي
-الأصول: ' + totalAssets + ' | الالتزامات وحقوق الملكية: ' + totalLiabEq;
+    currentReportText = 'المركز المالي\nالأصول: ' + totalAssets + ' | الالتزامات وحقوق الملكية: ' + totalLiabEq;
     pushNav('report-view');
   }
 
@@ -1852,8 +1861,7 @@
     document.getElementById('rep-body').innerHTML = filtered.length
       ? filtered.map(e => '<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;"><b>' + e.date + '</b> — ' + e.desc + '</div>').join('')
       : '<p>لا توجد قيود مسجلة بعد.</p>';
-    currentReportText = filtered.map(e => e.date + ' - ' + e.desc).join('
-');
+    currentReportText = filtered.map(e => e.date + ' - ' + e.desc).join('\n');
     pushNav('report-view');
   }
 
@@ -1872,7 +1880,7 @@
 
   function downloadCurrentReport() {
     const title = document.getElementById('rep-title').textContent;
-    const blob = new Blob(['﻿' + currentReportText], { type: 'text/plain;charset=utf-8' });
+    const blob = new Blob(['\uFEFF' + currentReportText], { type: 'text/plain;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = title + '-' + todayStr() + '.txt';
@@ -1968,13 +1976,24 @@
 
   function bindEvents() {
     document.getElementById('btn-do-login').addEventListener('click', doLogin);
+    document.getElementById('login-pass').addEventListener('keydown', e => {
+      if (e.key === 'Enter') doLogin();
+    });
     document.getElementById('btn-fill-admin').addEventListener('click', () => {
       document.getElementById('login-user').value = 'admin';
       document.getElementById('login-pass').value = '1234';
       doLogin();
     });
+    document.getElementById('btn-login-guide').addEventListener('click', showGuideModal);
+
     document.getElementById('cp-back-btn').addEventListener('click', goBack);
     document.getElementById('btn-save-pass').addEventListener('click', saveNewPassword);
+    document.getElementById('btn-skip-pass').addEventListener('click', () => {
+      currentUser.mustChangePass = false;
+      saveDB();
+      enterHomeScreen();
+    });
+
     document.getElementById('btn-logout').addEventListener('click', logout);
     document.getElementById('de-status-banner').addEventListener('click', () => openSubScreen('rep_tb'));
 
