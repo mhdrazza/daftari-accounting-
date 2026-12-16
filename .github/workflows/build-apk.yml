@@ -33,5 +33,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Daftari-Accounting-APK-v2.3
+          name: Daftari-Accounting-APK-v2.4
           path: android/app/build/outputs/apk/debug/app-debug.apk
