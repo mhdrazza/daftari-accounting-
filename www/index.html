@@ -23,7 +23,7 @@
       --shadow: 0 4px 14px rgba(11, 93, 78, 0.08);
       --radius: 16px;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Tahoma, "Noto Naskh Arabic", Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; font-family: Tahoma, "Noto Naskh Arabic", Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; background: var(--bg); color: var(--ink);
       padding-top: env(safe-area-inset-top, 0px);
@@ -43,19 +43,16 @@
       color: #fff; padding: 6px 12px; border-radius: 10px; font-size: 13px;
       font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
-    .hdr-btn:active { background: rgba(255,255,255,0.28); }
     .container { max-width: 540px; margin: 0 auto; padding: 14px; }
-    .screen { display: none; animation: fadeIn 0.18s ease-out; }
+    .screen { display: none; }
     .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
       background: var(--surface); border-radius: var(--radius); padding: 15px;
       margin-bottom: 12px; border: 1px solid var(--border); box-shadow: var(--shadow);
     }
-    .card-title { font-size: 14px; font-weight: 700; color: var(--primary); margin: 0 0 10px; display: flex; align-items: center; gap: 6px; }
+    .card-title { font-size: 14px; font-weight: 700; color: var(--primary); margin: 0 0 10px; }
 
-    /* KPI Strip (Cash, Customers, Daily Profit) */
     .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .kpi {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -66,46 +63,39 @@
     .kpi b { font-size: 14px; color: var(--primary); direction: ltr; display: inline-block; word-break: break-all; }
     .kpi.profit b { color: var(--success); }
 
-    /* Double-Entry Health Banner */
     .de-banner {
       border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
-      font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
     }
     .de-ok { background: var(--success-light); color: var(--success); border: 1px solid #a7f3d0; }
-    .de-err { background: var(--danger-light); color: var(--danger); border: 1px solid #fecaca; animation: pulse 1.5s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.75; } }
+    .de-err { background: var(--danger-light); color: var(--danger); border: 1px solid #fecaca; }
 
-    /* Main Tiles */
     .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
     .tile {
       background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
       padding: 18px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-weight: 700; font-size: 13.5px; color: var(--ink); cursor: pointer; text-align: center;
-      box-shadow: var(--shadow); transition: transform 0.12s, border-color 0.12s;
+      box-shadow: var(--shadow);
     }
-    .tile:active { transform: scale(0.96); border-color: var(--primary); background: var(--primary-light); }
     .tile .t-icon {
       width: 48px; height: 48px; border-radius: 14px; background: var(--primary-light);
       color: var(--primary); display: flex; align-items: center; justify-content: center;
-      margin-bottom: 9px;
+      margin-bottom: 9px; font-size: 24px;
     }
-    .tile svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     .menu-btn {
       width: 100%; background: var(--surface); border: 1px solid var(--border);
       border-radius: 13px; padding: 13px 14px; margin-bottom: 9px;
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer;
     }
-    .menu-btn:active { background: var(--primary-light); border-color: var(--primary); }
     .menu-btn .m-left { display: flex; align-items: center; gap: 10px; }
 
     label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 9px 0 4px; }
     input, select {
       width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--border);
-      font-size: 14px; background: #f8fafc; color: var(--ink); outline: none;
+      font-size: 14px; background: #f8fafc; color: var(--ink);
     }
-    input:focus, select:focus { border-color: var(--primary); background: #fff; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
     .btn {
@@ -113,17 +103,13 @@
       padding: 12px; border-radius: 12px; font-size: 14.5px; font-weight: 700;
       margin-top: 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn:active { opacity: 0.9; transform: scale(0.99); }
     .btn.secondary { background: var(--primary-light); color: var(--primary); border: 1px solid #b6dcd4; }
     .btn.accent { background: var(--accent); color: #fff; }
     .btn.danger { background: var(--danger); color: #fff; }
     .btn.sm { padding: 8px 10px; font-size: 12.5px; margin-top: 0; width: auto; }
 
     .seg { display: flex; border: 1.5px solid var(--primary); border-radius: 11px; overflow: hidden; margin: 8px 0; }
-    .seg button {
-      flex: 1; border: none; padding: 8px; background: #fff; color: var(--primary);
-      font-weight: 700; font-size: 13px; cursor: pointer;
-    }
+    .seg button { flex: 1; border: none; padding: 8px; background: #fff; color: var(--primary); font-weight: 700; font-size: 13px; cursor: pointer; }
     .seg button.on { background: var(--primary); color: #fff; }
 
     table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
@@ -132,27 +118,17 @@
     .num { direction: ltr; text-align: left; font-weight: 700; }
     .tot td { font-weight: 800; background: #f1f5f9; border-top: 2px solid var(--primary); }
 
-    /* Camera Scanner Box */
     #scanner-modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 999;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 999;
       display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px;
     }
     #scanner-video { width: 100%; max-width: 360px; border-radius: 16px; border: 2px solid #10b981; background: #000; }
-    .scan-frame { position: relative; width: 100%; max-width: 360px; }
-    .scan-line {
-      position: absolute; top: 50%; left: 10%; right: 10%; height: 2px;
-      background: #ef4444; box-shadow: 0 0 8px #ef4444;
-    }
 
-    /* Exit Confirm Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 950;
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
-    .modal-card {
-      background: #fff; border-radius: 18px; padding: 20px; width: 100%; max-width: 360px;
-      text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-    }
+    .modal-card { background: #fff; border-radius: 18px; padding: 20px; width: 100%; max-width: 360px; text-align: center; }
 
     .perm-group { border: 1px solid var(--border); border-radius: 11px; padding: 10px; margin-bottom: 8px; background: #f8fafc; }
     .perm-group h5 { margin: 0 0 6px; font-size: 13px; color: var(--primary); }
@@ -163,7 +139,7 @@
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 24px;
       font-size: 13px; font-weight: 600; z-index: 1000; display: none;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.25); max-width: 90%; text-align: center;
+      max-width: 90%; text-align: center;
     }
   </style>
 </head>
@@ -171,58 +147,54 @@
 
 <div id="toast" class="toast"></div>
 
-<!-- نافذة مسح الباركود بالكاميرا -->
 <div id="scanner-modal">
   <h3 style="color:#fff; margin:0 0 10px;">وجّه الكاميرا نحو باركود المنتج</h3>
-  <div class="scan-frame">
-    <video id="scanner-video" autoplay playsinline muted></video>
-    <div class="scan-line"></div>
-  </div>
-  <p id="scanner-status" style="color:#cbd5e1; font-size:12px; margin:10px 0;">جاري تشغيل الكاميرا والتعرف التلقائي...</p>
-  <button class="btn danger" style="max-width:360px;" onclick="stopScanner()">إغلاق الكاميرا</button>
+  <video id="scanner-video" autoplay playsinline muted></video>
+  <p id="scanner-status" style="color:#cbd5e1; font-size:12px; margin:10px 0;">جاري تشغيل الكاميرا...</p>
+  <button id="btn-close-scanner" class="btn danger" style="max-width:360px;">إغلاق الكاميرا</button>
 </div>
 
-<!-- نافذة تأكيد الخروج من التطبيق عند الضغط على زر الرجوع من الرئيسية -->
 <div id="exit-modal" class="modal-backdrop">
   <div class="modal-card">
     <div style="font-size:36px; margin-bottom:8px;">🚪</div>
     <h3 style="margin:0 0 6px;">الخروج من التطبيق</h3>
     <p style="font-size:13px; color:var(--muted); margin:0 0 16px;">هل تريد الاستمرار في العمل أم الخروج من «دفتري المحاسبي»؟</p>
     <div class="row2">
-      <button class="btn secondary" style="margin:0;" onclick="closeExitModal()">الاستمرار</button>
-      <button class="btn danger" style="margin:0;" onclick="exitAppNow()">خروج من التطبيق</button>
+      <button id="btn-stay-app" class="btn secondary" style="margin:0;">الاستمرار</button>
+      <button id="btn-exit-app" class="btn danger" style="margin:0;">خروج من التطبيق</button>
     </div>
   </div>
 </div>
 
 <!-- 1. شاشة تسجيل الدخول -->
 <div id="scr-login" class="screen active">
-  <header><h1>📒 دفتري المحاسبي</h1><span style="font-size:12px;">v2.0</span></header>
+  <header><h1>📒 دفتري المحاسبي</h1><span style="font-size:12px;">v2.1</span></header>
   <div class="container">
-    <div class="card" style="text-align:center; padding:24px 16px;">
-      <div style="width:64px; height:64px; border-radius:20px; background:var(--primary-light); color:var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size:32px; margin-bottom:10px;">📒</div>
+    <div class="card" style="text-align:center; padding:22px 16px;">
+      <div style="width:60px; height:60px; border-radius:18px; background:var(--primary-light); color:var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size:30px; margin-bottom:8px;">📒</div>
       <h2 style="margin:0 0 4px; color:var(--primary); font-size:20px;">دفتري المحاسبي</h2>
       <p style="margin:0; font-size:12.5px; color:var(--muted);">نظام محاسبي متكامل بالقيد المزدوج والجرد المستمر</p>
     </div>
     <div class="card">
-      <label>اسم المستخدم</label>
+      <label for="login-user">اسم المستخدم</label>
       <input id="login-user" autocomplete="off" placeholder="أدخل اسم المستخدم" />
-      <label>كلمة المرور</label>
+      <label for="login-pass">كلمة المرور</label>
       <input id="login-pass" type="password" placeholder="أدخل كلمة المرور" />
-      <button class="btn" onclick="doLogin()">تسجيل الدخول</button>
-      <div id="first-login-hint" style="display:none; margin-top:12px; padding:10px; border-radius:10px; background:#fffbeb; border:1px solid #fde68a; font-size:12px; color:#92400e; text-align:center;">
-        <b>الدخول الأول الافتراضي:</b><br>
-        المدير: <code>admin</code> / كلمة المرور: <code>1234</code><br>
-        <small>(سيُطلب منك تعيين كلمة مرور جديدة فوراً لحماية حسابك)</small>
+      <button id="btn-do-login" class="btn" type="button">تسجيل الدخول</button>
+      <div id="login-diag" style="margin-top:10px; font-size:11.5px; color:var(--muted); text-align:center;"></div>
+      <div id="first-login-hint" style="display:none; margin-top:10px; padding:10px; border-radius:10px; background:#fffbeb; border:1px solid #fde68a; font-size:12px; color:#92400e; text-align:center;">
+        <b>بيانات الدخول الأول الافتراضية:</b><br>
+        المدير: <b>admin</b> / كلمة المرور: <b>1234</b><br>
+        <button id="btn-fill-admin" type="button" class="btn sm secondary" style="margin-top:8px;">تعبئة بيانات المدير (admin / 1234)</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- شاشة تغيير كلمة مرور المدير الإجبارية عند أول دخول أو الاختيارية من الإعدادات -->
+<!-- شاشة تغيير كلمة المرور -->
 <div id="scr-change-pass" class="screen">
   <header>
-    <button id="cp-back-btn" class="hdr-btn" onclick="goBack()">‹ رجوع</button>
+    <button id="cp-back-btn" type="button" class="hdr-btn">‹ رجوع</button>
     <h1>تغيير كلمة المرور</h1>
     <span></span>
   </header>
@@ -235,7 +207,7 @@
       <input id="cp-new" type="password" />
       <label>تأكيد كلمة المرور الجديدة</label>
       <input id="cp-confirm" type="password" />
-      <button class="btn" onclick="saveNewPassword()">حفظ كلمة المرور الجديدة</button>
+      <button id="btn-save-pass" type="button" class="btn">حفظ كلمة المرور الجديدة</button>
     </div>
   </div>
 </div>
@@ -245,85 +217,53 @@
   <header>
     <h1>📒 دفتري المحاسبي</h1>
     <div style="display:flex; align-items:center; gap:6px;">
-      <span id="hdr-user" style="font-size:12px; opacity:0.9;"></span>
-      <button class="hdr-btn" onclick="logout()">خروج</button>
+      <span id="hdr-user" style="font-size:12px;"></span>
+      <button id="btn-logout" type="button" class="hdr-btn">خروج</button>
     </div>
   </header>
   <div class="container">
-    <!-- شريط المؤشرات: الصندوق، العملاء، الربح اليومي -->
     <div class="kpi-grid-3">
-      <div class="kpi">
-        <span class="ico">💵</span>
-        <small>الصندوق</small>
-        <b id="kpi-cash">0</b>
-      </div>
-      <div class="kpi">
-        <span class="ico">👥</span>
-        <small>العملاء</small>
-        <b id="kpi-ar">0</b>
-      </div>
-      <div class="kpi profit">
-        <span class="ico">📈</span>
-        <small>الربح اليومي</small>
-        <b id="kpi-daily-profit">0</b>
-      </div>
+      <div class="kpi"><span class="ico">💵</span><small>الصندوق</small><b id="kpi-cash">0</b></div>
+      <div class="kpi"><span class="ico">👥</span><small>العملاء</small><b id="kpi-ar">0</b></div>
+      <div class="kpi profit"><span class="ico">📈</span><small>الربح اليومي</small><b id="kpi-daily-profit">0</b></div>
     </div>
 
-    <!-- تنبيه حالة القيد المزدوج -->
-    <div id="de-status-banner" class="de-banner de-ok" onclick="openSubScreen('rep_tb')">
-      <span id="de-status-text">✓ القيد المزدوج متوازن (المدين = الدائن)</span>
-      <span style="font-size:11px; text-decoration:underline;">التفاصيل</span>
+    <div id="de-status-banner" class="de-banner de-ok">
+      <span id="de-status-text">✓ القيد المزدوج متوازن</span>
+      <span style="font-size:11px; text-decoration:underline;">الميزان</span>
     </div>
 
-    <!-- تنبيه حد الطلب -->
     <div id="alert-box" class="card" style="display:none; background:#fffbeb; border-color:#f59e0b; padding:10px 12px;">
       <b style="color:#92400e; font-size:12.5px;">⚠️ أصناف وصلت لحد الطلب:</b>
       <div id="alert-list" style="font-size:12px; margin-top:4px; color:#78350f;"></div>
     </div>
 
-    <!-- الأيقونات الرئيسية (5 أيقونات واضحة بما فيها أيقونة مستقلة للأرصدة الافتتاحية) -->
     <div class="main-grid">
-      <div class="tile" onclick="openSubScreen('setup')">
-        <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div>
-        تهيئة الحسابات
-      </div>
-      <div class="tile" onclick="openSubScreen('opening')">
-        <div class="t-icon" style="background:#fef3c7; color:#d97706;"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg></div>
-        الأرصدة الافتتاحية
-      </div>
-      <div class="tile" onclick="openSubScreen('ops')">
-        <div class="t-icon" style="background:#e0f2fe; color:#0284c7;"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-        العمليات المحاسبية
-      </div>
-      <div class="tile" onclick="openSubScreen('rep')">
-        <div class="t-icon" style="background:#ede9fe; color:#7c3aed;"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-        التقارير
-      </div>
-      <div class="tile" style="grid-column: span 2;" onclick="openSubScreen('set')">
-        <div class="t-icon" style="background:#f1f5f9; color:#334155;"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-        الإعدادات والصلاحيات
-      </div>
+      <div class="tile" data-target="setup"><div class="t-icon">⚙️</div>تهيئة الحسابات</div>
+      <div class="tile" data-target="opening"><div class="t-icon" style="background:#fef3c7; color:#d97706;">💰</div>الأرصدة الافتتاحية</div>
+      <div class="tile" data-target="ops"><div class="t-icon" style="background:#e0f2fe; color:#0284c7;">📝</div>العمليات المحاسبية</div>
+      <div class="tile" data-target="rep"><div class="t-icon" style="background:#ede9fe; color:#7c3aed;">📊</div>التقارير</div>
+      <div class="tile" style="grid-column: span 2;" data-target="set"><div class="t-icon" style="background:#f1f5f9; color:#334155;">🔒</div>الإعدادات والصلاحيات</div>
     </div>
   </div>
 </div>
 
-<!-- 3. تهيئة الحسابات (تعريف الحسابات الرئيسية والفرعية وأصناف البضاعة فقط دون عمليات أو أرصدة) -->
+<!-- 3. تهيئة الحسابات -->
 <div id="scr-setup" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>تهيئة الحسابات</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>تهيئة الحسابات</h1><span></span></header>
   <div class="container">
     <div class="card" style="background:var(--primary-light); border:none; font-size:12.5px; color:var(--primary-dark);">
       تُستخدم هذه الشاشة لتعريف الحسابات الرئيسية والفرعية وأصناف البضاعة فقط. لإدخال الأرصدة الافتتاحية انتقل لأيقونة «الأرصدة الافتتاحية».
     </div>
-    <button class="menu-btn" onclick="openSubScreen('setup_coa')"><span class="m-left">🗂️ دليل الحسابات الرئيسية</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('setup_items')"><span class="m-left">📦 تعريف أصناف البضاعة والباركود</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('setup_parties')"><span class="m-left">🤝 تعريف العملاء والموردين</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('setup_exp')"><span class="m-left">🧾 تعريف بنود المصروفات</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="setup_coa"><span class="m-left">🗂️ دليل الحسابات الرئيسية</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="setup_items"><span class="m-left">📦 تعريف أصناف البضاعة والباركود</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="setup_parties"><span class="m-left">🤝 تعريف العملاء والموردين</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="setup_exp"><span class="m-left">🧾 تعريف بنود المصروفات</span><span>‹</span></button>
   </div>
 </div>
 
-<!-- دليل الحسابات الرئيسية -->
 <div id="scr-setup_coa" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>الحسابات الرئيسية</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>الحسابات الرئيسية</h1><span></span></header>
   <div class="container">
     <div class="card">
       <table>
@@ -346,26 +286,25 @@
   </div>
 </div>
 
-<!-- تعريف أصناف البضاعة (بيانات تعريفية فقط: باركود، اسم، وحدة، سعر بيع، حد طلب) -->
 <div id="scr-setup_items" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>تعريف أصناف البضاعة</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>تعريف أصناف البضاعة</h1><span></span></header>
   <div class="container">
     <div class="card">
       <div class="card-title">إضافة / تعديل بطاقة صنف</div>
       <label>الباركود</label>
       <div style="display:flex; gap:6px;">
         <input id="it-code" placeholder="امسح بالكاميرا أو اكتب الرقم" />
-        <button class="btn sm secondary" onclick="startScanner('it-code')">📷 مسح</button>
+        <button type="button" class="btn sm secondary btn-scan" data-inp="it-code">📷 مسح</button>
       </div>
       <div class="row2">
         <div><label>اسم الصنف</label><input id="it-name" placeholder="مثال: أرز بسمتي" /></div>
-        <div><label>وحدة القياس</label><input id="it-unit" value="حبة" placeholder="كيس / كرتون / حبة" /></div>
+        <div><label>وحدة القياس</label><input id="it-unit" value="حبة" /></div>
       </div>
       <div class="row2">
         <div><label>سعر البيع الافتراضي</label><input id="it-price" type="number" value="0" /></div>
         <div><label>حد الطلب للتنبيه</label><input id="it-min" type="number" value="10" /></div>
       </div>
-      <button class="btn" onclick="saveItemDef()">حفظ بطاقة الصنف</button>
+      <button id="btn-save-item" type="button" class="btn">حفظ بطاقة الصنف</button>
     </div>
     <div class="card">
       <div class="card-title">الأصناف المعرّفة</div>
@@ -375,9 +314,8 @@
   </div>
 </div>
 
-<!-- تعريف العملاء والموردين (بيانات تعريفية فقط دون مبالغ عمليات) -->
 <div id="scr-setup_parties" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>العملاء والموردون</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>العملاء والموردون</h1><span></span></header>
   <div class="container">
     <div class="card">
       <div class="card-title">إضافة حساب فرعي</div>
@@ -387,7 +325,7 @@
         <div><label>الاسم</label><input id="pt-name" placeholder="الاسم الكامل" /></div>
         <div><label>رقم الهاتف</label><input id="pt-phone" type="tel" placeholder="77xxxxxxx" /></div>
       </div>
-      <button class="btn" onclick="savePartyDef()">حفظ الحساب الفرعي</button>
+      <button id="btn-save-party" type="button" class="btn">حفظ الحساب الفرعي</button>
     </div>
     <div class="card">
       <table><thead><tr><th>التصنيف</th><th>الاسم</th><th>الهاتف</th></tr></thead>
@@ -396,90 +334,84 @@
   </div>
 </div>
 
-<!-- تعريف أنواع المصروفات -->
 <div id="scr-setup_exp" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>بنود المصروفات</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>بنود المصروفات</h1><span></span></header>
   <div class="container">
     <div class="card">
       <label>اسم بند المصروف</label>
       <input id="et-name" placeholder="كهرباء، إيجار، نقل..." />
-      <button class="btn" onclick="saveExpType()">إضافة البند</button>
+      <button id="btn-save-exp-type" type="button" class="btn">إضافة البند</button>
     </div>
     <div class="card" id="et-list"></div>
   </div>
 </div>
 
-<!-- 4. الأرصدة الافتتاحية (أيقونة مستقلة بالكامل) -->
+<!-- 4. الأرصدة الافتتاحية -->
 <div id="scr-opening" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>الأرصدة الافتتاحية</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>الأرصدة الافتتاحية</h1><span></span></header>
   <div class="container">
     <div class="card">
       <div class="card-title">1. رصيد الصندوق الافتتاحي</div>
-      <input id="open-cash" type="number" oninput="calcOpeningPreview()" />
+      <input id="open-cash" type="number" />
     </div>
-
     <div class="card">
-      <div class="card-title">2. أرصدة المخزون الافتتاحية (كمية وتكلفة)</div>
+      <div class="card-title">2. أرصدة المخزون الافتتاحية</div>
       <div class="row2">
         <div><label>الصنف</label><select id="ob-item"></select></div>
         <div><label>الكمية الافتتاحية</label><input id="ob-qty" type="number" value="0" /></div>
       </div>
       <label>تكلفة الوحدة الافتتاحية</label>
       <input id="ob-cost" type="number" value="0" />
-      <button class="btn secondary" onclick="setItemOpening()">تحديث رصيد الصنف الافتتاحي</button>
+      <button id="btn-set-item-ob" type="button" class="btn secondary">تحديث رصيد الصنف الافتتاحي</button>
       <div id="ob-items-list" style="margin-top:8px; font-size:12px;"></div>
     </div>
-
     <div class="card">
       <div class="card-title">3. أرصدة العملاء والموردين الافتتاحية</div>
       <div class="row2">
-        <div><label>الحساب (عميل / مورد)</label><select id="ob-party"></select></div>
+        <div><label>الحساب</label><select id="ob-party"></select></div>
         <div><label>الرصيد الافتتاحي</label><input id="ob-pbal" type="number" value="0" /></div>
       </div>
-      <button class="btn secondary" onclick="setPartyOpening()">تحديث رصيد الطرف الافتتاحي</button>
+      <button id="btn-set-party-ob" type="button" class="btn secondary">تحديث رصيد الطرف الافتتاحي</button>
       <div id="ob-parties-list" style="margin-top:8px; font-size:12px;"></div>
     </div>
-
     <div class="card" style="background:var(--primary-light); border-color:#99d5c9;">
       <div id="open-summary" style="font-size:13px; line-height:1.9;"></div>
-      <button class="btn" onclick="commitOpeningBalances()">اعتماد الأرصدة الافتتاحية والقيد الافتتاحي</button>
+      <button id="btn-commit-ob" type="button" class="btn">اعتماد الأرصدة الافتتاحية والقيد الافتتاحي</button>
     </div>
   </div>
 </div>
 
 <!-- 5. العمليات المحاسبية -->
 <div id="scr-ops" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>العمليات المحاسبية</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>العمليات المحاسبية</h1><span></span></header>
   <div class="container">
-    <button class="menu-btn" onclick="openInvoice('sale')"><span class="m-left">🛒 فاتورة مبيعات</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openInvoice('buy')"><span class="m-left">📥 فاتورة مشتريات</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openInvoice('sale_ret')"><span class="m-left">↩️ مردودات مبيعات</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openInvoice('buy_ret')"><span class="m-left">↪️ مردودات مشتريات</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('ops_expense')"><span class="m-left">💸 تسجيل مصروف</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('ops_draw')"><span class="m-left">👤 المسحوبات الشخصية</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('ops_voucher')"><span class="m-left">🧾 سندات القبض والصرف</span><span>‹</span></button>
+    <button type="button" class="menu-btn btn-inv" data-mode="sale"><span class="m-left">🛒 فاتورة مبيعات</span><span>‹</span></button>
+    <button type="button" class="menu-btn btn-inv" data-mode="buy"><span class="m-left">📥 فاتورة مشتريات</span><span>‹</span></button>
+    <button type="button" class="menu-btn btn-inv" data-mode="sale_ret"><span class="m-left">↩️ مردودات مبيعات</span><span>‹</span></button>
+    <button type="button" class="menu-btn btn-inv" data-mode="buy_ret"><span class="m-left">↪️ مردودات مشتريات</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="ops_expense"><span class="m-left">💸 تسجيل مصروف</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="ops_draw"><span class="m-left">👤 المسحوبات الشخصية</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="ops_voucher"><span class="m-left">🧾 سندات القبض والصرف</span><span>‹</span></button>
   </div>
 </div>
 
-<!-- شاشة الفواتير -->
 <div id="scr-inv" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1 id="inv-title">فاتورة</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1 id="inv-title">فاتورة</h1><span></span></header>
   <div class="container">
     <div class="card">
       <label>الباركود (كاميرا أو يدوي) أو اختر الصنف</label>
       <div style="display:flex; gap:6px; margin-bottom:8px;">
-        <input id="inv-barcode" placeholder="رقم الباركود..." onchange="pickByBarcode()" />
-        <button class="btn sm accent" onclick="startScanner('inv-barcode')">📷 كاميرا</button>
+        <input id="inv-barcode" placeholder="رقم الباركود..." />
+        <button type="button" class="btn sm accent btn-scan" data-inp="inv-barcode">📷 كاميرا</button>
       </div>
-      <select id="inv-item" onchange="fillItemDefaults()"></select>
+      <select id="inv-item"></select>
       <div id="inv-cost-hint" style="font-size:12px; color:var(--primary); margin-top:6px; font-weight:600;"></div>
       <div class="row2">
         <div><label>الكمية</label><input id="inv-qty" type="number" value="1" /></div>
         <div><label>السعر</label><input id="inv-price" type="number" /></div>
       </div>
-      <button class="btn secondary" onclick="addInvLine()">+ إضافة الصنف للفاتورة</button>
+      <button id="btn-add-inv-line" type="button" class="btn secondary">+ إضافة الصنف للفاتورة</button>
     </div>
-
     <div class="card">
       <table><thead><tr><th>الصنف</th><th>كمية</th><th>سعر</th><th>الإجمالي</th><th></th></tr></thead>
       <tbody id="inv-lines"></tbody></table>
@@ -487,73 +419,59 @@
         <span>الإجمالي الكلي:</span><span id="inv-total" style="color:var(--primary);">0</span>
       </div>
       <div class="seg">
-        <button id="pay-cash" class="on" onclick="setPayMode('cash')">نقدي</button>
-        <button id="pay-credit" onclick="setPayMode('credit')">آجل (على الحساب)</button>
+        <button id="pay-cash" type="button" class="on">نقدي</button>
+        <button id="pay-credit" type="button">آجل (على الحساب)</button>
       </div>
       <div id="inv-party-box" style="display:none;">
         <label>الطرف (العميل / المورد)</label>
         <select id="inv-party"></select>
       </div>
-      <button class="btn" onclick="postInvoice()">ترحيل وحفظ الفاتورة</button>
+      <button id="btn-post-inv" type="button" class="btn">ترحيل وحفظ الفاتورة</button>
     </div>
   </div>
 </div>
 
-<!-- المصروفات -->
 <div id="scr-ops_expense" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>تسجيل مصروف</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>تسجيل مصروف</h1><span></span></header>
   <div class="container">
     <div class="card">
-      <label>نوع المصروف</label>
-      <select id="exp-type"></select>
-      <label>المبلغ</label>
-      <input id="exp-amt" type="number" />
-      <label>البيان</label>
-      <input id="exp-note" placeholder="وصف المصروف..." />
-      <label>طريقة الدفع</label>
-      <select id="exp-pay"><option value="cash">نقدي من الصندوق</option><option value="credit">آجل (ذمم دائنة)</option></select>
-      <button class="btn" onclick="postExpense()">حفظ وترحيل المصروف</button>
+      <label>نوع المصروف</label><select id="exp-type"></select>
+      <label>المبلغ</label><input id="exp-amt" type="number" />
+      <label>البيان</label><input id="exp-note" placeholder="وصف المصروف..." />
+      <label>طريقة الدفع</label><select id="exp-pay"><option value="cash">نقدي من الصندوق</option><option value="credit">آجل (ذمم دائنة)</option></select>
+      <button id="btn-post-exp" type="button" class="btn">حفظ وترحيل المصروف</button>
     </div>
   </div>
 </div>
 
-<!-- المسحوبات -->
 <div id="scr-ops_draw" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>المسحوبات الشخصية</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>المسحوبات الشخصية</h1><span></span></header>
   <div class="container">
     <div class="card">
-      <label>المبلغ المسحوب للمالك</label>
-      <input id="drw-amt" type="number" />
-      <label>ملاحظة</label>
-      <input id="drw-note" placeholder="مسحوبات شخصية" />
-      <button class="btn" onclick="postDraw()">ترحيل المسحوبات</button>
+      <label>المبلغ المسحوب للمالك</label><input id="drw-amt" type="number" />
+      <label>ملاحظة</label><input id="drw-note" placeholder="مسحوبات شخصية" />
+      <button id="btn-post-draw" type="button" class="btn">ترحيل المسحوبات</button>
     </div>
   </div>
 </div>
 
-<!-- سندات القبض والصرف -->
 <div id="scr-ops_voucher" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>سند قبض / صرف</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>سند قبض / صرف</h1><span></span></header>
   <div class="container">
     <div class="card">
       <label>نوع السند</label>
-      <select id="vch-type" onchange="renderVoucherParties()">
-        <option value="receipt">سند قبض (من عميل)</option>
-        <option value="payment">سند صرف (لمورد)</option>
-      </select>
-      <label>الطرف</label>
-      <select id="vch-party" onchange="showPartyBalance()"></select>
+      <select id="vch-type"><option value="receipt">سند قبض (من عميل)</option><option value="payment">سند صرف (لمورد)</option></select>
+      <label>الطرف</label><select id="vch-party"></select>
       <div id="vch-bal-hint" style="font-size:12px; color:var(--primary); margin-top:4px; font-weight:700;"></div>
-      <label>المبلغ</label>
-      <input id="vch-amt" type="number" />
-      <button class="btn" onclick="postVoucher()">حفظ وترحيل السند</button>
+      <label>المبلغ</label><input id="vch-amt" type="number" />
+      <button id="btn-post-vch" type="button" class="btn">حفظ وترحيل السند</button>
     </div>
   </div>
 </div>
 
-<!-- 6. التقارير (مع اختيار الفترة، المستوى الإجمالي/الفرعي، وتنزيل التقرير) -->
+<!-- 6. التقارير -->
 <div id="scr-rep" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>التقارير المالية</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>التقارير المالية</h1><span></span></header>
   <div class="container">
     <div class="card">
       <div class="card-title">تصفية التقرير</div>
@@ -567,40 +485,37 @@
         <option value="sub">إجمالي / تفصيلي على مستوى الحسابات الفرعية</option>
       </select>
     </div>
-    <button class="menu-btn" onclick="openSubScreen('rep_tb')"><span class="m-left">⚖️ ميزان المراجعة وفحص القيد المزدوج</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('rep_is')"><span class="m-left">📈 قائمة الدخل (الأرباح والخسائر)</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('rep_bs')"><span class="m-left">🏛️ قائمة المركز المالي</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('rep_ledger')"><span class="m-left">📑 سجل القيود المزدوجة والحركات</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('rep_aging')"><span class="m-left">⏳ أعمار الديون</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="rep_tb"><span class="m-left">⚖️ ميزان المراجعة وفحص القيد المزدوج</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="rep_is"><span class="m-left">📈 قائمة الدخل (الأرباح والخسائر)</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="rep_bs"><span class="m-left">🏛️ قائمة المركز المالي</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="rep_ledger"><span class="m-left">📑 سجل القيود المزدوجة والحركات</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="rep_aging"><span class="m-left">⏳ أعمار الديون</span><span>‹</span></button>
   </div>
 </div>
 
 <div id="scr-report-view" class="screen">
   <header>
-    <button class="hdr-btn" onclick="goBack()">‹ رجوع</button>
+    <button type="button" class="hdr-btn btn-back">‹ رجوع</button>
     <h1 id="rep-title">تقرير</h1>
-    <button class="hdr-btn" onclick="downloadCurrentReport()">⬇ تنزيل</button>
+    <button id="btn-dl-rep" type="button" class="hdr-btn">⬇ تنزيل</button>
   </header>
-  <div class="container">
-    <div class="card" id="rep-body"></div>
-  </div>
+  <div class="container"><div class="card" id="rep-body"></div></div>
 </div>
 
 <!-- 7. الإعدادات والصلاحيات -->
 <div id="scr-set" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>الإعدادات والصلاحيات</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>الإعدادات والصلاحيات</h1><span></span></header>
   <div class="container">
-    <button class="menu-btn" onclick="openPasswordChange(false)"><span class="m-left">🔑 تغيير كلمة المرور</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('set_users')"><span class="m-left">👥 المستخدمون والصلاحيات التفصيلية</span><span>‹</span></button>
-    <button class="menu-btn" onclick="openSubScreen('set_backup')"><span class="m-left">💾 النسخ الاحتياطي والاسترداد</span><span>‹</span></button>
-    <button class="menu-btn" onclick="simulateUnbalancedEntry()"><span class="m-left">🧪 اختبار تنبيه فارق القيد المزدوج</span><span>!</span></button>
-    <button class="menu-btn" onclick="resetDemoData()"><span class="m-left">↺ إعادة ضبط البيانات الافتراضية</span><span>↺</span></button>
+    <button id="btn-open-cp" type="button" class="menu-btn"><span class="m-left">🔑 تغيير كلمة المرور</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="set_users"><span class="m-left">👥 المستخدمون والصلاحيات التفصيلية</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="set_backup"><span class="m-left">💾 النسخ الاحتياطي والاسترداد</span><span>‹</span></button>
+    <button id="btn-test-diff" type="button" class="menu-btn"><span class="m-left">🧪 اختبار تنبيه فارق القيد المزدوج</span><span>!</span></button>
+    <button id="btn-reset-db" type="button" class="menu-btn"><span class="m-left">↺ إعادة ضبط البيانات الافتراضية</span><span>↺</span></button>
   </div>
 </div>
 
-<!-- إدارة المستخدمين والصلاحيات على مستوى الشاشات الرئيسية والفرعية -->
 <div id="scr-set_users" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>المستخدمون والصلاحيات</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>المستخدمون والصلاحيات</h1><span></span></header>
   <div class="container">
     <div class="card">
       <div class="card-title">إضافة / تعديل مستخدم</div>
@@ -637,7 +552,7 @@
         <label class="chk-row"><input type="checkbox" class="perm-chk" value="set_users" /> إدارة المستخدمين</label>
         <label class="chk-row"><input type="checkbox" class="perm-chk" value="set_backup" /> النسخ الاحتياطي</label>
       </div>
-      <button class="btn" onclick="addUser()">حفظ المستخدم وصلاحياته</button>
+      <button id="btn-add-user" type="button" class="btn">حفظ المستخدم وصلاحياته</button>
     </div>
     <div class="card">
       <div class="card-title">المستخدمون المسجلون</div>
@@ -646,891 +561,883 @@
   </div>
 </div>
 
-<!-- النسخ الاحتياطي -->
 <div id="scr-set_backup" class="screen">
-  <header><button class="hdr-btn" onclick="goBack()">‹ رجوع</button><h1>النسخ الاحتياطي</h1><span></span></header>
+  <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>النسخ الاحتياطي</h1><span></span></header>
   <div class="container">
     <div class="card">
       <p style="font-size:13px; margin-top:0;">تصدير نسخة كاملة من قاعدة البيانات والقيود المزدوجة إلى جهازك أو استعادتها.</p>
-      <button class="btn" onclick="exportBackup()">⬇ تنزيل نسخة احتياطية الآن</button>
+      <button id="btn-export-bk" type="button" class="btn">⬇ تنزيل نسخة احتياطية الآن</button>
       <label style="margin-top:16px;">استرداد من ملف نسخة احتياطية (.json)</label>
-      <input type="file" id="bk-file" accept=".json" onchange="importBackup(event)" />
+      <input type="file" id="bk-file" accept=".json" />
     </div>
   </div>
 </div>
 
 <script>
-const DB_KEY = 'daftari_accounting_v2';
-const ALL_PERMS = [
-  'setup_coa','setup_items','setup_parties','setup_exp','opening',
-  'ops_sale','ops_buy','ops_ret','ops_expense','ops_draw','ops_voucher',
-  'rep_tb','rep_is','rep_bs','rep_ledger','rep_aging','set_users','set_backup'
-];
+(function() {
+  const DB_KEY = 'daftari_accounting_v21';
+  const ALL_PERMS = [
+    'setup_coa','setup_items','setup_parties','setup_exp','opening',
+    'ops_sale','ops_buy','ops_ret','ops_expense','ops_draw','ops_voucher',
+    'rep_tb','rep_is','rep_bs','rep_ledger','rep_aging','set_users','set_backup'
+  ];
 
-let db = null;
-let currentUser = null;
-let navStack = ['login'];
-let invMode = 'sale';
-let payMode = 'cash';
-let invLines = [];
-let cameraStream = null;
-let scanInterval = null;
-let forcedPasswordChange = false;
-let currentReportText = '';
+  let db = null;
+  let currentUser = null;
+  let navStack = ['login'];
+  let invMode = 'sale';
+  let payMode = 'cash';
+  let invLines = [];
+  let cameraStream = null;
+  let scanInterval = null;
+  let forcedPasswordChange = false;
+  let currentReportText = '';
 
-function todayStr() { return new Date().toISOString().slice(0, 10); }
+  function todayStr() { return new Date().toISOString().slice(0, 10); }
 
-function defaultDB() {
-  return {
-    firstLoginDone: false,
-    users: [
-      { name: 'المدير العام', user: 'admin', pass: '1234', mustChangePass: true, perms: [...ALL_PERMS] },
-      { name: 'سعيد (كاشير)', user: 'saeed', pass: '1234', mustChangePass: false, perms: ['ops_sale', 'ops_ret'] }
-    ],
-    items: [
-      { code: '6281001', name: 'أرز بسمتي', unit: 'كيس', qty: 50, avgCost: 4000, price: 4800, minQty: 20 },
-      { code: '6281002', name: 'زيت طبخ', unit: 'عبوة', qty: 100, avgCost: 1500, price: 1800, minQty: 25 }
-    ],
-    parties: [
-      { id: 'c1', type: 'customer', name: 'خالد', phone: '777111222', balance: 40000, lastDate: todayStr() },
-      { id: 's1', type: 'supplier', name: 'شركة التوريد', phone: '777333444', balance: 90000, lastDate: todayStr() }
-    ],
-    expenseTypes: ['كهرباء ومياه', 'إيجار المحل', 'رواتب وأجور'],
-    // Double-entry general ledger entries: { id, date, desc, lines: [{ account, subId, debit, credit }] }
-    entries: [
-      {
-        id: 'OB-1',
-        date: todayStr(),
-        desc: 'قيد الأرصدة الافتتاحية',
-        lines: [
-          { account: 'cash', subId: '', debit: 300000, credit: 0 },
-          { account: 'inventory', subId: '', debit: 350000, credit: 0 },
-          { account: 'customers', subId: 'c1', debit: 40000, credit: 0 },
-          { account: 'suppliers', subId: 's1', debit: 0, credit: 90000 },
-          { account: 'capital', subId: '', debit: 0, credit: 600000 }
-        ]
-      }
-    ]
-  };
-}
-
-function loadDB() {
-  const raw = localStorage.getItem(DB_KEY);
-  db = raw ? JSON.parse(raw) : defaultDB();
-  if (!raw) saveDB();
-  document.getElementById('first-login-hint').style.display = db.firstLoginDone ? 'none' : 'block';
-  document.getElementById('rep-from').value = '2020-01-01';
-  document.getElementById('rep-to').value = todayStr();
-}
-function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
-
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.style.display = 'block';
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.style.display = 'none', 3000);
-}
-function fmt(n) { return Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
-
-/* ====== 1. زر الرجوع الفيزيائي في الجهاز (Hardware Back Button) ====== */
-function pushNav(screenId) {
-  if (navStack[navStack.length - 1] !== screenId) {
-    navStack.push(screenId);
-    history.pushState({ screen: screenId }, '');
+  function defaultDB() {
+    return {
+      firstLoginDone: false,
+      users: [
+        { name: 'المدير العام', user: 'admin', pass: '1234', mustChangePass: true, perms: ALL_PERMS.slice() },
+        { name: 'سعيد (كاشير)', user: 'saeed', pass: '1234', mustChangePass: false, perms: ['ops_sale', 'ops_ret'] }
+      ],
+      items: [
+        { code: '6281001', name: 'أرز بسمتي', unit: 'كيس', qty: 50, avgCost: 4000, price: 4800, minQty: 20 },
+        { code: '6281002', name: 'زيت طبخ', unit: 'عبوة', qty: 100, avgCost: 1500, price: 1800, minQty: 25 }
+      ],
+      parties: [
+        { id: 'c1', type: 'customer', name: 'خالد', phone: '777111222', balance: 40000, lastDate: todayStr() },
+        { id: 's1', type: 'supplier', name: 'شركة التوريد', phone: '777333444', balance: 90000, lastDate: todayStr() }
+      ],
+      expenseTypes: ['كهرباء ومياه', 'إيجار المحل', 'رواتب وأجور'],
+      entries: [
+        {
+          id: 'OB-1',
+          date: todayStr(),
+          desc: 'قيد الأرصدة الافتتاحية',
+          lines: [
+            { account: 'cash', subId: '', debit: 300000, credit: 0 },
+            { account: 'inventory', subId: '', debit: 350000, credit: 0 },
+            { account: 'customers', subId: 'c1', debit: 40000, credit: 0 },
+            { account: 'suppliers', subId: 's1', debit: 0, credit: 90000 },
+            { account: 'capital', subId: '', debit: 0, credit: 600000 }
+          ]
+        }
+      ]
+    };
   }
-  renderScreen(screenId);
-}
 
-function renderScreen(screenId) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const el = document.getElementById('scr-' + screenId);
-  if (el) el.classList.add('active');
-  if (screenId === 'home') refreshHome();
-  if (screenId === 'opening') refreshOpening();
-  if (screenId === 'setup_items') renderItemsDef();
-  if (screenId === 'setup_parties') renderPartiesDef();
-  if (screenId === 'setup_exp') renderExpTypes();
-  if (screenId === 'ops_expense') renderExpenseScreen();
-  if (screenId === 'ops_voucher') renderVoucherParties();
-  if (screenId === 'set_users') renderUsersList();
-}
-
-function goBack() {
-  const current = navStack[navStack.length - 1];
-  if (current === 'home') {
-    document.getElementById('exit-modal').style.display = 'flex';
-    history.pushState({ screen: 'home' }, '');
-    return;
+  function loadDB() {
+    try {
+      const raw = localStorage.getItem(DB_KEY);
+      db = raw ? JSON.parse(raw) : defaultDB();
+      if (!db || !Array.isArray(db.users)) db = defaultDB();
+      if (!raw) saveDB();
+      document.getElementById('login-diag').textContent = 'النظام جاهز • عدد المستخدمين المسجلين: ' + db.users.length;
+    } catch (e) {
+      db = defaultDB();
+      document.getElementById('login-diag').textContent = 'تم تهيئة قاعدة البيانات الافتراضية';
+    }
+    const hint = document.getElementById('first-login-hint');
+    if (hint) hint.style.display = db.firstLoginDone ? 'none' : 'block';
+    document.getElementById('rep-from').value = '2020-01-01';
+    document.getElementById('rep-to').value = todayStr();
   }
-  if (current === 'login') return;
-  if (forcedPasswordChange && current === 'change-pass') {
-    return toast('يجب تغيير كلمة المرور أولاً قبل المتابعة');
+
+  function saveDB() {
+    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
   }
-  navStack.pop();
-  const prev = navStack[navStack.length - 1] || 'home';
-  renderScreen(prev);
-}
 
-window.addEventListener('popstate', () => {
-  goBack();
-});
-
-function closeExitModal() { document.getElementById('exit-modal').style.display = 'none'; }
-function exitAppNow() {
-  closeExitModal();
-  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
-    window.Capacitor.Plugins.App.exitApp();
-  } else {
-    logout();
-    toast('تم تسجيل الخروج وإغلاق الجلسة');
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3000);
   }
-}
 
-/* ====== 3. الدخول وتغيير كلمة المرور ====== */
-function doLogin() {
-  const u = document.getElementById('login-user').value.trim();
-  const p = document.getElementById('login-pass').value.trim();
-  const found = db.users.find(x => x.user === u && x.pass === p);
-  if (!found) return toast('اسم المستخدم أو كلمة المرور غير صحيحة');
-  currentUser = found;
-  db.firstLoginDone = true;
-  saveDB();
-  document.getElementById('first-login-hint').style.display = 'none';
-  document.getElementById('login-user').value = '';
-  document.getElementById('login-pass').value = '';
-  document.getElementById('hdr-user').textContent = found.name;
+  function fmt(n) {
+    return Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
 
-  if (found.mustChangePass) {
-    openPasswordChange(true);
-  } else {
+  function pushNav(screenId) {
+    if (navStack[navStack.length - 1] !== screenId) {
+      navStack.push(screenId);
+      try { history.pushState({ screen: screenId }, ''); } catch (e) {}
+    }
+    renderScreen(screenId);
+  }
+
+  function renderScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById('scr-' + screenId);
+    if (el) el.classList.add('active');
+    if (screenId === 'home') refreshHome();
+    if (screenId === 'opening') refreshOpening();
+    if (screenId === 'setup_items') renderItemsDef();
+    if (screenId === 'setup_parties') renderPartiesDef();
+    if (screenId === 'setup_exp') renderExpTypes();
+    if (screenId === 'ops_expense') renderExpenseScreen();
+    if (screenId === 'ops_voucher') renderVoucherParties();
+    if (screenId === 'set_users') renderUsersList();
+  }
+
+  function goBack() {
+    const current = navStack[navStack.length - 1];
+    if (current === 'home') {
+      document.getElementById('exit-modal').style.display = 'flex';
+      try { history.pushState({ screen: 'home' }, ''); } catch (e) {}
+      return;
+    }
+    if (current === 'login') return;
+    if (forcedPasswordChange && current === 'change-pass') {
+      toast('يجب تغيير كلمة المرور أولاً قبل المتابعة');
+      return;
+    }
+    navStack.pop();
+    const prev = navStack[navStack.length - 1] || 'home';
+    renderScreen(prev);
+  }
+
+  window.addEventListener('popstate', () => { goBack(); });
+
+  function doLogin() {
+    const uEl = document.getElementById('login-user');
+    const pEl = document.getElementById('login-pass');
+    const u = (uEl.value || '').trim().toLowerCase();
+    const p = (pEl.value || '').trim();
+    if (!u || !p) {
+      toast('يرجى إدخال اسم المستخدم وكلمة المرور');
+      return;
+    }
+    const found = db.users.find(x => String(x.user).toLowerCase() === u && String(x.pass) === p);
+    if (!found) {
+      toast('اسم المستخدم أو كلمة المرور غير صحيحة');
+      return;
+    }
+    currentUser = found;
+    db.firstLoginDone = true;
+    saveDB();
+    document.getElementById('first-login-hint').style.display = 'none';
+    uEl.value = '';
+    pEl.value = '';
+    document.getElementById('hdr-user').textContent = found.name;
+
+    if (found.mustChangePass) {
+      openPasswordChange(true);
+    } else {
+      navStack = ['home'];
+      try { history.pushState({ screen: 'home' }, ''); } catch (e) {}
+      renderScreen('home');
+    }
+  }
+
+  function openPasswordChange(isForced) {
+    forcedPasswordChange = isForced;
+    document.getElementById('cp-back-btn').style.display = isForced ? 'none' : 'inline-flex';
+    document.getElementById('cp-msg').textContent = isForced
+      ? 'حفاظاً على أمان حساب المدير، يرجى تعيين كلمة مرور جديدة عند الدخول الأول.'
+      : 'أدخل كلمة المرور الحالية ثم كلمة المرور الجديدة.';
+    document.getElementById('cp-old').value = '';
+    document.getElementById('cp-new').value = '';
+    document.getElementById('cp-confirm').value = '';
+    pushNav('change-pass');
+  }
+
+  function saveNewPassword() {
+    const oldP = document.getElementById('cp-old').value;
+    const newP = document.getElementById('cp-new').value;
+    const confP = document.getElementById('cp-confirm').value;
+    if (oldP !== currentUser.pass) return toast('كلمة المرور الحالية غير صحيحة');
+    if (!newP || newP.length < 4) return toast('كلمة المرور الجديدة يجب ألا تقل عن 4 خانات');
+    if (newP !== confP) return toast('تأكيد كلمة المرور غير متطابق');
+    currentUser.pass = newP;
+    currentUser.mustChangePass = false;
+    saveDB();
+    forcedPasswordChange = false;
+    toast('تم تحديث كلمة المرور بنجاح');
     navStack = ['home'];
-    history.pushState({ screen: 'home' }, '');
     renderScreen('home');
   }
-}
 
-function openPasswordChange(isForced) {
-  forcedPasswordChange = isForced;
-  document.getElementById('cp-back-btn').style.display = isForced ? 'none' : 'inline-flex';
-  document.getElementById('cp-msg').textContent = isForced
-    ? 'حفاظاً على أمان حساب المدير، يرجى تعيين كلمة مرور جديدة عند الدخول الأول.'
-    : 'أدخل كلمة المرور الحالية ثم كلمة المرور الجديدة.';
-  document.getElementById('cp-old').value = '';
-  document.getElementById('cp-new').value = '';
-  document.getElementById('cp-confirm').value = '';
-  pushNav('change-pass');
-}
-
-function saveNewPassword() {
-  const oldP = document.getElementById('cp-old').value;
-  const newP = document.getElementById('cp-new').value;
-  const confP = document.getElementById('cp-confirm').value;
-  if (oldP !== currentUser.pass) return toast('كلمة المرور الحالية غير صحيحة');
-  if (!newP || newP.length < 4) return toast('كلمة المرور الجديدة يجب ألا تقل عن 4 خانات');
-  if (newP !== confP) return toast('تأكيد كلمة المرور غير متطابق');
-  currentUser.pass = newP;
-  currentUser.mustChangePass = false;
-  saveDB();
-  forcedPasswordChange = false;
-  toast('تم تحديث كلمة المرور بنجاح');
-  navStack = ['home'];
-  history.pushState({ screen: 'home' }, '');
-  renderScreen('home');
-}
-
-function logout() {
-  currentUser = null;
-  navStack = ['login'];
-  renderScreen('login');
-}
-
-/* ====== 9. فحص الصلاحيات على مستوى الشاشات الرئيسية والفرعية ====== */
-function hasPerm(code) {
-  if (!currentUser) return false;
-  if (currentUser.user === 'admin') return true;
-  if (code === 'setup') return ['setup_coa','setup_items','setup_parties','setup_exp'].some(p => currentUser.perms.includes(p));
-  if (code === 'ops') return ['ops_sale','ops_buy','ops_ret','ops_expense','ops_draw','ops_voucher'].some(p => currentUser.perms.includes(p));
-  if (code === 'rep') return ['rep_tb','rep_is','rep_bs','rep_ledger','rep_aging'].some(p => currentUser.perms.includes(p));
-  if (code === 'set') return true; // يسمح بتغيير كلمة المرور الخاصة بالمستخدم
-  return currentUser.perms.includes(code);
-}
-
-function openSubScreen(target) {
-  if (!hasPerm(target)) {
-    return toast('⛔ غير مصرح لك بالدخول لهذه الشاشة حسب صلاحياتك');
+  function logout() {
+    currentUser = null;
+    navStack = ['login'];
+    renderScreen('login');
   }
-  if (target === 'rep_tb') return showTrialBalance();
-  if (target === 'rep_is') return showIncomeStatement();
-  if (target === 'rep_bs') return showBalanceSheet();
-  if (target === 'rep_ledger') return showLedger();
-  if (target === 'rep_aging') return showAging();
-  pushNav(target);
-}
 
-/* ====== 2. مسح الباركود بالكاميرا تلقائياً ====== */
-async function startScanner(targetInputId) {
-  const modal = document.getElementById('scanner-modal');
-  const video = document.getElementById('scanner-video');
-  const status = document.getElementById('scanner-status');
-  modal.style.display = 'flex';
-  status.textContent = 'جاري طلب إذن الكاميرا...';
-  try {
-    cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-    video.srcObject = cameraStream;
-    status.textContent = 'ضع الباركود داخل الإطار لقراءته تلقائياً...';
+  function hasPerm(code) {
+    if (!currentUser) return false;
+    if (currentUser.user === 'admin') return true;
+    if (code === 'setup') return ['setup_coa','setup_items','setup_parties','setup_exp'].some(p => currentUser.perms.includes(p));
+    if (code === 'ops') return ['ops_sale','ops_buy','ops_ret','ops_expense','ops_draw','ops_voucher'].some(p => currentUser.perms.includes(p));
+    if (code === 'rep') return ['rep_tb','rep_is','rep_bs','rep_ledger','rep_aging'].some(p => currentUser.perms.includes(p));
+    if (code === 'set') return true;
+    return currentUser.perms.includes(code);
+  }
 
-    if ('BarcodeDetector' in window) {
-      const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'code_128', 'code_39', 'qr_code', 'upc_a'] });
-      scanInterval = setInterval(async () => {
-        try {
-          const codes = await detector.detect(video);
-          if (codes.length > 0) {
-            const val = codes[0].rawValue;
-            document.getElementById(targetInputId).value = val;
-            stopScanner();
-            toast('✓ تم التقاط الباركود: ' + val);
-            if (targetInputId === 'inv-barcode') pickByBarcode();
-          }
-        } catch {}
-      }, 350);
-    } else {
-      status.textContent = 'متصفح WebView لا يدعم القراءة التلقائية المدمجة؛ يمكنك كتابة الرقم أو استخدام قارئ خارجي.';
+  function openSubScreen(target) {
+    if (!hasPerm(target)) {
+      toast('⛔ غير مصرح لك بالدخول لهذه الشاشة حسب صلاحياتك');
+      return;
     }
-  } catch (err) {
-    status.textContent = 'تعذر الوصول للكاميرا. تأكد من منح صلاحية الكاميرا للتطبيق.';
+    if (target === 'rep_tb') return showTrialBalance();
+    if (target === 'rep_is') return showIncomeStatement();
+    if (target === 'rep_bs') return showBalanceSheet();
+    if (target === 'rep_ledger') return showLedger();
+    if (target === 'rep_aging') return showAging();
+    pushNav(target);
   }
-}
 
-function stopScanner() {
-  clearInterval(scanInterval);
-  if (cameraStream) {
-    cameraStream.getTracks().forEach(t => t.stop());
-    cameraStream = null;
-  }
-  document.getElementById('scanner-modal').style.display = 'none';
-}
-
-/* ====== 7 & 8. المحرك المحاسبي بالقيد المزدوج والتحقق من الفروقات والربح اليومي ====== */
-function postJournalEntry(desc, lines, dateStr = todayStr()) {
-  let totalDebit = 0, totalCredit = 0;
-  lines.forEach(l => {
-    totalDebit += Number(l.debit || 0);
-    totalCredit += Number(l.credit || 0);
-  });
-  const diff = Math.abs(totalDebit - totalCredit);
-  db.entries.push({ id: 'JE-' + Date.now(), date: dateStr, desc, lines });
-  saveDB();
-  if (diff > 0.01) {
-    alert(`⚠️ تحذير محاسبي حرج!
-يوجد فارق في القيد المزدوج بقيمة (${fmt(diff)}) في العملية: "${desc}".
-إجمالي المدين (${fmt(totalDebit)}) لا يساوي إجمالي الدائن (${fmt(totalCredit)}).`);
-  }
-}
-
-function computeBalances(fromDate = '1900-01-01', toDate = '2999-12-31') {
-  const bal = {
-    cash: 0, customers: 0, inventory: 0,
-    suppliers: 0, accruedExpenses: 0,
-    capital: 0, drawings: 0,
-    sales: 0, salesReturns: 0, cogs: 0, expenses: 0,
-    totalDebit: 0, totalCredit: 0
-  };
-  db.entries.forEach(e => {
-    if (e.date < fromDate || e.date > toDate) return;
-    e.lines.forEach(l => {
-      const d = Number(l.debit || 0);
-      const c = Number(l.credit || 0);
-      bal.totalDebit += d;
-      bal.totalCredit += c;
-      if (['cash', 'customers', 'inventory', 'drawings', 'salesReturns', 'cogs', 'expenses'].includes(l.account)) {
-        bal[l.account] += (d - c);
+  async function startScanner(targetInputId) {
+    const modal = document.getElementById('scanner-modal');
+    const video = document.getElementById('scanner-video');
+    const status = document.getElementById('scanner-status');
+    modal.style.display = 'flex';
+    status.textContent = 'جاري طلب إذن الكاميرا...';
+    try {
+      cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      video.srcObject = cameraStream;
+      status.textContent = 'وجّه الكاميرا نحو الباركود...';
+      if ('BarcodeDetector' in window) {
+        const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'code_128', 'code_39', 'qr_code', 'upc_a'] });
+        scanInterval = setInterval(async () => {
+          try {
+            const codes = await detector.detect(video);
+            if (codes.length > 0) {
+              const val = codes[0].rawValue;
+              document.getElementById(targetInputId).value = val;
+              stopScanner();
+              toast('✓ تم التقاط الباركود: ' + val);
+              if (targetInputId === 'inv-barcode') pickByBarcode();
+            }
+          } catch (e) {}
+        }, 350);
       } else {
-        bal[l.account] += (c - d);
+        status.textContent = 'اكتب رقم الباركود يدوياً أو استخدم كاميرا الباركود.';
+      }
+    } catch (err) {
+      status.textContent = 'تعذر الوصول للكاميرا. تأكد من منح صلاحية الكاميرا للتطبيق.';
+    }
+  }
+
+  function stopScanner() {
+    clearInterval(scanInterval);
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(t => t.stop());
+      cameraStream = null;
+    }
+    document.getElementById('scanner-modal').style.display = 'none';
+  }
+
+  function postJournalEntry(desc, lines, dateStr) {
+    const dDate = dateStr || todayStr();
+    let totalDebit = 0, totalCredit = 0;
+    lines.forEach(l => {
+      totalDebit += Number(l.debit || 0);
+      totalCredit += Number(l.credit || 0);
+    });
+    const diff = Math.abs(totalDebit - totalCredit);
+    db.entries.push({ id: 'JE-' + Date.now(), date: dDate, desc: desc, lines: lines });
+    saveDB();
+    if (diff > 0.01) {
+      alert('⚠️ تحذير محاسبي!\nيوجد فارق في القيد المزدوج بقيمة (' + fmt(diff) + ') في العملية: "' + desc + '".');
+    }
+  }
+
+  function computeBalances(fromDate, toDate) {
+    const f = fromDate || '1900-01-01';
+    const t = toDate || '2999-12-31';
+    const bal = {
+      cash: 0, customers: 0, inventory: 0,
+      suppliers: 0, accruedExpenses: 0,
+      capital: 0, drawings: 0,
+      sales: 0, salesReturns: 0, cogs: 0, expenses: 0,
+      totalDebit: 0, totalCredit: 0
+    };
+    db.entries.forEach(e => {
+      if (e.date < f || e.date > t) return;
+      e.lines.forEach(l => {
+        const d = Number(l.debit || 0);
+        const c = Number(l.credit || 0);
+        bal.totalDebit += d;
+        bal.totalCredit += c;
+        if (['cash', 'customers', 'inventory', 'drawings', 'salesReturns', 'cogs', 'expenses'].indexOf(l.account) !== -1) {
+          bal[l.account] += (d - c);
+        } else {
+          bal[l.account] += (c - d);
+        }
+      });
+    });
+    return bal;
+  }
+
+  function refreshHome() {
+    const allBal = computeBalances();
+    const today = todayStr();
+    const todayBal = computeBalances(today, today);
+    const dailyProfit = (todayBal.sales - todayBal.salesReturns) - todayBal.cogs - todayBal.expenses;
+
+    document.getElementById('kpi-cash').textContent = fmt(allBal.cash);
+    document.getElementById('kpi-ar').textContent = fmt(allBal.customers);
+    document.getElementById('kpi-daily-profit').textContent = fmt(dailyProfit);
+
+    const diff = Math.abs(allBal.totalDebit - allBal.totalCredit);
+    const banner = document.getElementById('de-status-banner');
+    const statusText = document.getElementById('de-status-text');
+    if (diff < 0.01) {
+      banner.className = 'de-banner de-ok';
+      statusText.textContent = '✓ القيد المزدوج متوازن (' + fmt(allBal.totalDebit) + ')';
+    } else {
+      banner.className = 'de-banner de-err';
+      statusText.textContent = '⚠️ تنبيه: فارق في القيد المزدوج بقيمة ' + fmt(diff);
+    }
+
+    const low = db.items.filter(i => i.qty <= i.minQty);
+    const box = document.getElementById('alert-box');
+    if (low.length) {
+      box.style.display = 'block';
+      document.getElementById('alert-list').innerHTML = low.map(i => '• ' + i.name + ': المتبقي ' + i.qty + ' (حد الطلب ' + i.minQty + ')').join('<br>');
+    } else {
+      box.style.display = 'none';
+    }
+  }
+
+  function saveItemDef() {
+    const code = document.getElementById('it-code').value.trim();
+    const name = document.getElementById('it-name').value.trim();
+    const unit = document.getElementById('it-unit').value.trim() || 'حبة';
+    const price = parseFloat(document.getElementById('it-price').value) || 0;
+    const minQty = parseFloat(document.getElementById('it-min').value) || 0;
+    if (!code || !name) return toast('أدخل الباركود واسم الصنف');
+    const ex = db.items.find(i => i.code === code || i.name === name);
+    if (ex) { ex.name = name; ex.unit = unit; ex.price = price; ex.minQty = minQty; }
+    else { db.items.push({ code, name, unit, qty: 0, avgCost: 0, price, minQty }); }
+    saveDB(); renderItemsDef(); toast('تم حفظ بطاقة الصنف');
+  }
+
+  function renderItemsDef() {
+    document.getElementById('items-def-tbody').innerHTML = db.items.map(i =>
+      '<tr><td>' + i.code + '</td><td>' + i.name + '</td><td>' + i.unit + '</td><td class="num">' + fmt(i.price) + '</td><td class="num">' + i.minQty + '</td></tr>'
+    ).join('');
+  }
+
+  function savePartyDef() {
+    const type = document.getElementById('pt-type').value;
+    const name = document.getElementById('pt-name').value.trim();
+    const phone = document.getElementById('pt-phone').value.trim();
+    if (!name) return toast('أدخل اسم العميل أو المورد');
+    if (db.parties.some(p => p.name === name)) return toast('هذا الاسم معرّف مسبقاً');
+    db.parties.push({ id: 'p' + Date.now(), type, name, phone, balance: 0, lastDate: todayStr() });
+    saveDB(); renderPartiesDef(); toast('تم حفظ الحساب الفرعي');
+  }
+
+  function renderPartiesDef() {
+    document.getElementById('parties-def-tbody').innerHTML = db.parties.map(p =>
+      '<tr><td>' + (p.type === 'customer' ? 'عميل' : 'مورد') + '</td><td>' + p.name + '</td><td>' + p.phone + '</td></tr>'
+    ).join('');
+  }
+
+  function saveExpType() {
+    const n = document.getElementById('et-name').value.trim();
+    if (!n) return;
+    db.expenseTypes.push(n); saveDB(); renderExpTypes();
+    document.getElementById('et-name').value = '';
+  }
+
+  function renderExpTypes() {
+    document.getElementById('et-list').innerHTML = db.expenseTypes.map(e => '• ' + e).join('<br>');
+  }
+
+  function refreshOpening() {
+    const bal = computeBalances();
+    document.getElementById('open-cash').value = bal.cash;
+    document.getElementById('ob-item').innerHTML = db.items.map(i => '<option value="' + i.code + '">' + i.name + ' (' + i.code + ')</option>').join('');
+    document.getElementById('ob-party').innerHTML = db.parties.map(p => '<option value="' + p.id + '">' + p.name + ' (' + (p.type === 'customer' ? 'عميل' : 'مورد') + ')</option>').join('');
+    document.getElementById('ob-items-list').innerHTML = db.items.map(i => '• ' + i.name + ': ' + i.qty + ' × ' + fmt(i.avgCost) + ' = <b>' + fmt(i.qty * i.avgCost) + '</b>').join('<br>');
+    document.getElementById('ob-parties-list').innerHTML = db.parties.map(p => '• ' + p.name + ': <b>' + fmt(p.balance) + '</b>').join('<br>');
+    calcOpeningPreview();
+  }
+
+  function setItemOpening() {
+    const code = document.getElementById('ob-item').value;
+    const qty = parseFloat(document.getElementById('ob-qty').value) || 0;
+    const cost = parseFloat(document.getElementById('ob-cost').value) || 0;
+    const it = db.items.find(x => x.code === code);
+    if (!it || qty < 0 || cost < 0) return toast('أدخل كمية وتكلفة صحيحة');
+    it.qty = qty; it.avgCost = cost;
+    saveDB(); refreshOpening(); toast('تم تحديث الرصيد الافتتاحي للصنف');
+  }
+
+  function setPartyOpening() {
+    const id = document.getElementById('ob-party').value;
+    const b = parseFloat(document.getElementById('ob-pbal').value) || 0;
+    const p = db.parties.find(x => x.id === id);
+    if (!p || b < 0) return toast('أدخل رصيداً صحيحاً');
+    p.balance = b;
+    saveDB(); refreshOpening(); toast('تم تحديث الرصيد الافتتاحي للطرف');
+  }
+
+  function calcOpeningPreview() {
+    const c = parseFloat(document.getElementById('open-cash').value) || 0;
+    const invVal = db.items.reduce((s, i) => s + i.qty * i.avgCost, 0);
+    const arVal = db.parties.filter(p => p.type === 'customer').reduce((s, p) => s + p.balance, 0);
+    const apVal = db.parties.filter(p => p.type === 'supplier').reduce((s, p) => s + p.balance, 0);
+    const assets = c + invVal + arVal;
+    const cap = assets - apVal;
+    document.getElementById('open-summary').innerHTML =
+      'إجمالي الأصول: <b>' + fmt(assets) + '</b><br>' +
+      'إجمالي الالتزامات: <b>' + fmt(apVal) + '</b><br>' +
+      'رأس المال المحسوب تلقائياً: <b style="color:var(--primary)">' + fmt(cap) + '</b>';
+  }
+
+  function commitOpeningBalances() {
+    const c = parseFloat(document.getElementById('open-cash').value) || 0;
+    const invVal = db.items.reduce((s, i) => s + i.qty * i.avgCost, 0);
+    const arVal = db.parties.filter(p => p.type === 'customer').reduce((s, p) => s + p.balance, 0);
+    const apVal = db.parties.filter(p => p.type === 'supplier').reduce((s, p) => s + p.balance, 0);
+    const cap = (c + invVal + arVal) - apVal;
+    if (cap <= 0) return toast('تنبيه: الالتزامات أكبر من الأصول');
+
+    db.entries = db.entries.filter(e => e.id !== 'OB-1');
+    const lines = [
+      { account: 'cash', subId: '', debit: c, credit: 0 },
+      { account: 'inventory', subId: '', debit: invVal, credit: 0 }
+    ];
+    db.parties.filter(p => p.type === 'customer' && p.balance > 0).forEach(p => {
+      lines.push({ account: 'customers', subId: p.id, debit: p.balance, credit: 0 });
+    });
+    db.parties.filter(p => p.type === 'supplier' && p.balance > 0).forEach(p => {
+      lines.push({ account: 'suppliers', subId: p.id, debit: 0, credit: p.balance });
+    });
+    lines.push({ account: 'capital', subId: '', debit: 0, credit: cap });
+    db.entries.unshift({ id: 'OB-1', date: todayStr(), desc: 'قيد الأرصدة الافتتاحية المعتمد', lines: lines });
+    saveDB();
+    toast('✓ تم اعتماد الأرصدة الافتتاحية');
+    goBack();
+  }
+
+  function openInvoice(mode) {
+    const permMap = { sale: 'ops_sale', buy: 'ops_buy', sale_ret: 'ops_ret', buy_ret: 'ops_ret' };
+    if (!hasPerm(permMap[mode])) return toast('⛔ غير مصرح لك بهذه العملية');
+    invMode = mode; invLines = []; payMode = 'cash';
+    const titles = { sale: 'فاتورة مبيعات', buy: 'فاتورة مشتريات', sale_ret: 'مردودات مبيعات', buy_ret: 'مردودات مشتريات' };
+    document.getElementById('inv-title').textContent = titles[mode];
+    document.getElementById('inv-item').innerHTML = db.items.map(i => '<option value="' + i.code + '">' + i.name + ' (' + i.code + ')</option>').join('');
+    setPayMode('cash');
+    fillItemDefaults();
+    renderInvLines();
+    pushNav('inv');
+  }
+
+  function pickByBarcode() {
+    const c = document.getElementById('inv-barcode').value.trim();
+    const found = db.items.find(i => i.code === c);
+    if (!found) return toast('باركود غير معرّف');
+    document.getElementById('inv-item').value = found.code;
+    fillItemDefaults();
+  }
+
+  function fillItemDefaults() {
+    const c = document.getElementById('inv-item').value;
+    const it = db.items.find(i => i.code === c);
+    if (!it) return;
+    const isSaleSide = (invMode === 'sale' || invMode === 'sale_ret');
+    document.getElementById('inv-price').value = isSaleSide ? it.price : it.avgCost;
+    document.getElementById('inv-cost-hint').textContent = 'المتوفر: ' + it.qty + ' ' + it.unit + ' | متوسط التكلفة: ' + fmt(it.avgCost);
+  }
+
+  function addInvLine() {
+    const c = document.getElementById('inv-item').value;
+    const it = db.items.find(i => i.code === c);
+    const qty = parseFloat(document.getElementById('inv-qty').value) || 0;
+    const price = parseFloat(document.getElementById('inv-price').value) || 0;
+    if (!it || qty <= 0 || price <= 0) return toast('تأكد من الكمية والسعر');
+    if ((invMode === 'sale' || invMode === 'buy_ret') && qty > it.qty) return toast('الكمية غير متوفرة بالمخزون');
+    invLines.push({ code: it.code, name: it.name, qty: qty, price: price, avgCost: it.avgCost });
+    renderInvLines();
+  }
+
+  function renderInvLines() {
+    let sum = 0;
+    document.getElementById('inv-lines').innerHTML = invLines.map((l, idx) => {
+      const sub = l.qty * l.price; sum += sub;
+      return '<tr><td>' + l.name + '</td><td>' + l.qty + '</td><td class="num">' + fmt(l.price) + '</td><td class="num">' + fmt(sub) + '</td><td data-del="' + idx + '" style="color:red;cursor:pointer;">✕</td></tr>';
+    }).join('');
+    document.getElementById('inv-total').textContent = fmt(sum);
+  }
+
+  function setPayMode(m) {
+    payMode = m;
+    document.getElementById('pay-cash').classList.toggle('on', m === 'cash');
+    document.getElementById('pay-credit').classList.toggle('on', m === 'credit');
+    const box = document.getElementById('inv-party-box');
+    if (m === 'credit') {
+      box.style.display = 'block';
+      const needType = (invMode === 'sale' || invMode === 'sale_ret') ? 'customer' : 'supplier';
+      document.getElementById('inv-party').innerHTML = db.parties.filter(p => p.type === needType).map(p => '<option value="' + p.id + '">' + p.name + '</option>').join('');
+    } else {
+      box.style.display = 'none';
+    }
+  }
+
+  function postInvoice() {
+    if (!invLines.length) return toast('أضف صنفاً واحداً على الأقل');
+    const total = invLines.reduce((s, l) => s + l.qty * l.price, 0);
+    const party = db.parties.find(p => p.id === document.getElementById('inv-party').value);
+    const allBal = computeBalances();
+    if (payMode === 'credit' && !party) return toast('اختر العميل أو المورد');
+    if ((invMode === 'buy' || invMode === 'sale_ret') && payMode === 'cash' && allBal.cash < total) return toast('رصيد الصندوق لا يكفي');
+
+    let totalCost = 0, invDiffAdj = 0;
+    invLines.forEach(l => {
+      const it = db.items.find(x => x.code === l.code);
+      if (invMode === 'sale') { totalCost += l.qty * it.avgCost; it.qty -= l.qty; }
+      else if (invMode === 'buy') {
+        const oldVal = it.qty * it.avgCost; const newVal = l.qty * l.price;
+        it.qty += l.qty; it.avgCost = (oldVal + newVal) / it.qty;
+      } else if (invMode === 'sale_ret') { totalCost += l.qty * it.avgCost; it.qty += l.qty; }
+      else if (invMode === 'buy_ret') {
+        const invRed = l.qty * it.avgCost; const retVal = l.qty * l.price;
+        totalCost += invRed; invDiffAdj += (retVal - invRed); it.qty -= l.qty;
       }
     });
-  });
-  return bal;
-}
 
-function refreshHome() {
-  const allBal = computeBalances();
-  const today = todayStr();
-  const todayBal = computeBalances(today, today);
-  const dailyProfit = (todayBal.sales - todayBal.salesReturns) - todayBal.cogs - todayBal.expenses;
-
-  document.getElementById('kpi-cash').textContent = fmt(allBal.cash);
-  document.getElementById('kpi-ar').textContent = fmt(allBal.customers);
-  document.getElementById('kpi-daily-profit').textContent = fmt(dailyProfit);
-
-  // Double-entry balance check
-  const diff = Math.abs(allBal.totalDebit - allBal.totalCredit);
-  const banner = document.getElementById('de-status-banner');
-  const statusText = document.getElementById('de-status-text');
-  if (diff < 0.01) {
-    banner.className = 'de-banner de-ok';
-    statusText.textContent = `✓ القيد المزدوج متوازن (${fmt(allBal.totalDebit)})`;
-  } else {
-    banner.className = 'de-banner de-err';
-    statusText.textContent = `⚠️ تنبيه: فارق في القيد المزدوج بقيمة ${fmt(diff)}!`;
-  }
-
-  // Reorder alert
-  const low = db.items.filter(i => i.qty <= i.minQty);
-  const box = document.getElementById('alert-box');
-  if (low.length) {
-    box.style.display = 'block';
-    document.getElementById('alert-list').innerHTML = low.map(i => `• ${i.name}: المتبقي ${i.qty} (حد الطلب ${i.minQty})`).join('<br>');
-  } else {
-    box.style.display = 'none';
-  }
-}
-
-function simulateUnbalancedEntry() {
-  if (!confirm('سيتم تمرير قيد تجريبي غير متوازن لاختبار تنبيه اكتشاف الفروقات. هل تريد المتابعة؟')) return;
-  postJournalEntry('قيد تجريبي بفارق متعمد', [{ account: 'cash', subId: '', debit: 500, credit: 0 }]);
-  refreshHome();
-}
-
-/* ====== 4. تهيئة الحسابات (تعريف فقط) vs الأرصدة الافتتاحية (مستقلة) ====== */
-function saveItemDef() {
-  const code = document.getElementById('it-code').value.trim();
-  const name = document.getElementById('it-name').value.trim();
-  const unit = document.getElementById('it-unit').value.trim() || 'حبة';
-  const price = parseFloat(document.getElementById('it-price').value) || 0;
-  const minQty = parseFloat(document.getElementById('it-min').value) || 0;
-  if (!code || !name) return toast('أدخل الباركود واسم الصنف');
-  const ex = db.items.find(i => i.code === code || i.name === name);
-  if (ex) {
-    ex.name = name; ex.unit = unit; ex.price = price; ex.minQty = minQty;
-  } else {
-    db.items.push({ code, name, unit, qty: 0, avgCost: 0, price, minQty });
-  }
-  saveDB(); renderItemsDef(); toast('تم حفظ بطاقة الصنف');
-}
-
-function renderItemsDef() {
-  document.getElementById('items-def-tbody').innerHTML = db.items.map(i => `
-    <tr><td>${i.code}</td><td>${i.name}</td><td>${i.unit}</td><td class="num">${fmt(i.price)}</td><td class="num">${i.minQty}</td></tr>
-  `).join('');
-}
-
-function savePartyDef() {
-  const type = document.getElementById('pt-type').value;
-  const name = document.getElementById('pt-name').value.trim();
-  const phone = document.getElementById('pt-phone').value.trim();
-  if (!name) return toast('أدخل اسم العميل أو المورد');
-  if (db.parties.some(p => p.name === name)) return toast('هذا الاسم معرّف مسبقاً');
-  db.parties.push({ id: 'p' + Date.now(), type, name, phone, balance: 0, lastDate: todayStr() });
-  saveDB(); renderPartiesDef(); toast('تم حفظ الحساب الفرعي');
-}
-
-function renderPartiesDef() {
-  document.getElementById('parties-def-tbody').innerHTML = db.parties.map(p => `
-    <tr><td>${p.type === 'customer' ? 'عميل' : 'مورد'}</td><td>${p.name}</td><td>${p.phone}</td></tr>
-  `).join('');
-}
-
-function saveExpType() {
-  const n = document.getElementById('et-name').value.trim();
-  if (!n) return;
-  db.expenseTypes.push(n); saveDB(); renderExpTypes();
-  document.getElementById('et-name').value = '';
-}
-function renderExpTypes() {
-  document.getElementById('et-list').innerHTML = db.expenseTypes.map(e => `• ${e}`).join('<br>');
-}
-
-/* الأرصدة الافتتاحية المستقلة */
-function refreshOpening() {
-  const bal = computeBalances();
-  document.getElementById('open-cash').value = bal.cash;
-  document.getElementById('ob-item').innerHTML = db.items.map(i => `<option value="${i.code}">${i.name} (${i.code})</option>`).join('');
-  document.getElementById('ob-party').innerHTML = db.parties.map(p => `<option value="${p.id}">${p.name} (${p.type === 'customer' ? 'عميل' : 'مورد'})</option>`).join('');
-  document.getElementById('ob-items-list').innerHTML = db.items.map(i => `• ${i.name}: ${i.qty} × ${fmt(i.avgCost)} = <b>${fmt(i.qty * i.avgCost)}</b>`).join('<br>');
-  document.getElementById('ob-parties-list').innerHTML = db.parties.map(p => `• ${p.name}: <b>${fmt(p.balance)}</b>`).join('<br>');
-  calcOpeningPreview();
-}
-
-function setItemOpening() {
-  const code = document.getElementById('ob-item').value;
-  const qty = parseFloat(document.getElementById('ob-qty').value) || 0;
-  const cost = parseFloat(document.getElementById('ob-cost').value) || 0;
-  const it = db.items.find(x => x.code === code);
-  if (!it || qty < 0 || cost < 0) return toast('أدخل كمية وتكلفة صحيحة');
-  it.qty = qty; it.avgCost = cost;
-  saveDB(); refreshOpening(); toast('تم تحديث الرصيد الافتتاحي للصنف');
-}
-
-function setPartyOpening() {
-  const id = document.getElementById('ob-party').value;
-  const b = parseFloat(document.getElementById('ob-pbal').value) || 0;
-  const p = db.parties.find(x => x.id === id);
-  if (!p || b < 0) return toast('أدخل رصيداً صحيحاً');
-  p.balance = b;
-  saveDB(); refreshOpening(); toast('تم تحديث الرصيد الافتتاحي للطرف');
-}
-
-function calcOpeningPreview() {
-  const c = parseFloat(document.getElementById('open-cash').value) || 0;
-  const invVal = db.items.reduce((s, i) => s + i.qty * i.avgCost, 0);
-  const arVal = db.parties.filter(p => p.type === 'customer').reduce((s, p) => s + p.balance, 0);
-  const apVal = db.parties.filter(p => p.type === 'supplier').reduce((s, p) => s + p.balance, 0);
-  const assets = c + invVal + arVal;
-  const cap = assets - apVal;
-  document.getElementById('open-summary').innerHTML = `
-    إجمالي الأصول: <b>${fmt(assets)}</b> (نقدية ${fmt(c)} + مخزون ${fmt(invVal)} + عملاء ${fmt(arVal)})<br>
-    إجمالي الالتزامات (الموردون): <b>${fmt(apVal)}</b><br>
-    رأس المال المحسوب تلقائياً: <b style="color:var(--primary); font-size:15px;">${fmt(cap)}</b>
-  `;
-}
-
-function commitOpeningBalances() {
-  const c = parseFloat(document.getElementById('open-cash').value) || 0;
-  const invVal = db.items.reduce((s, i) => s + i.qty * i.avgCost, 0);
-  const arVal = db.parties.filter(p => p.type === 'customer').reduce((s, p) => s + p.balance, 0);
-  const apVal = db.parties.filter(p => p.type === 'supplier').reduce((s, p) => s + p.balance, 0);
-  const cap = (c + invVal + arVal) - apVal;
-  if (cap <= 0) return toast('تنبيه: الالتزامات أكبر من الأصول!');
-
-  // Replace opening entry OB-1
-  db.entries = db.entries.filter(e => e.id !== 'OB-1');
-  const lines = [
-    { account: 'cash', subId: '', debit: c, credit: 0 },
-    { account: 'inventory', subId: '', debit: invVal, credit: 0 }
-  ];
-  db.parties.filter(p => p.type === 'customer' && p.balance > 0).forEach(p => {
-    lines.push({ account: 'customers', subId: p.id, debit: p.balance, credit: 0 });
-  });
-  db.parties.filter(p => p.type === 'supplier' && p.balance > 0).forEach(p => {
-    lines.push({ account: 'suppliers', subId: p.id, debit: 0, credit: p.balance });
-  });
-  lines.push({ account: 'capital', subId: '', debit: 0, credit: cap });
-
-  db.entries.unshift({ id: 'OB-1', date: todayStr(), desc: 'قيد الأرصدة الافتتاحية المعتمد', lines });
-  saveDB();
-  toast('✓ تم اعتماد الأرصدة الافتتاحية وترحيل القيد المتوازن');
-  goBack();
-}
-
-/* ====== الفواتير والعمليات بالقيد المزدوج ====== */
-function openInvoice(mode) {
-  const permMap = { sale: 'ops_sale', buy: 'ops_buy', sale_ret: 'ops_ret', buy_ret: 'ops_ret' };
-  if (!hasPerm(permMap[mode])) return toast('⛔ غير مصرح لك بهذه العملية');
-  invMode = mode; invLines = []; payMode = 'cash';
-  const titles = { sale: 'فاتورة مبيعات', buy: 'فاتورة مشتريات', sale_ret: 'مردودات مبيعات', buy_ret: 'مردودات مشتريات' };
-  document.getElementById('inv-title').textContent = titles[mode];
-  document.getElementById('inv-item').innerHTML = db.items.map(i => `<option value="${i.code}">${i.name} (${i.code})</option>`).join('');
-  setPayMode('cash');
-  fillItemDefaults();
-  renderInvLines();
-  pushNav('inv');
-}
-
-function pickByBarcode() {
-  const c = document.getElementById('inv-barcode').value.trim();
-  const found = db.items.find(i => i.code === c);
-  if (!found) return toast('باركود غير معرّف في دليل الأصناف');
-  document.getElementById('inv-item').value = found.code;
-  fillItemDefaults();
-}
-
-function fillItemDefaults() {
-  const c = document.getElementById('inv-item').value;
-  const it = db.items.find(i => i.code === c);
-  if (!it) return;
-  const isSaleSide = (invMode === 'sale' || invMode === 'sale_ret');
-  document.getElementById('inv-price').value = isSaleSide ? it.price : it.avgCost;
-  document.getElementById('inv-cost-hint').textContent = `المتوفر بالمخزن: ${it.qty} ${it.unit} | متوسط التكلفة المرجح: ${fmt(it.avgCost)}`;
-}
-
-function addInvLine() {
-  const c = document.getElementById('inv-item').value;
-  const it = db.items.find(i => i.code === c);
-  const qty = parseFloat(document.getElementById('inv-qty').value) || 0;
-  const price = parseFloat(document.getElementById('inv-price').value) || 0;
-  if (!it || qty <= 0 || price <= 0) return toast('تأكد من الكمية والسعر');
-  if ((invMode === 'sale' || invMode === 'buy_ret') && qty > it.qty) {
-    return toast('الكمية المطلوبة تتجاوز الرصيد المتوفر بالمخزون');
-  }
-  invLines.push({ code: it.code, name: it.name, qty, price, avgCost: it.avgCost });
-  renderInvLines();
-}
-
-function renderInvLines() {
-  let sum = 0;
-  document.getElementById('inv-lines').innerHTML = invLines.map((l, idx) => {
-    const sub = l.qty * l.price; sum += sub;
-    return `<tr><td>${l.name}</td><td>${l.qty}</td><td class="num">${fmt(l.price)}</td><td class="num">${fmt(sub)}</td><td onclick="invLines.splice(${idx},1);renderInvLines()" style="color:red;cursor:pointer;">✕</td></tr>`;
-  }).join('');
-  document.getElementById('inv-total').textContent = fmt(sum);
-}
-
-function setPayMode(m) {
-  payMode = m;
-  document.getElementById('pay-cash').classList.toggle('on', m === 'cash');
-  document.getElementById('pay-credit').classList.toggle('on', m === 'credit');
-  const box = document.getElementById('inv-party-box');
-  if (m === 'credit') {
-    box.style.display = 'block';
-    const needType = (invMode === 'sale' || invMode === 'sale_ret') ? 'customer' : 'supplier';
-    document.getElementById('inv-party').innerHTML = db.parties.filter(p => p.type === needType).map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-  } else {
-    box.style.display = 'none';
-  }
-}
-
-function postInvoice() {
-  if (!invLines.length) return toast('أضف صنفاً واحداً على الأقل');
-  const total = invLines.reduce((s, l) => s + l.qty * l.price, 0);
-  const partyId = document.getElementById('inv-party').value;
-  const party = db.parties.find(p => p.id === partyId);
-  const allBal = computeBalances();
-
-  if (payMode === 'credit' && !party) return toast('اختر العميل أو المورد');
-  if ((invMode === 'buy' || invMode === 'sale_ret') && payMode === 'cash' && allBal.cash < total) {
-    return toast('رصيد الصندوق لا يكفي لإتمام الدفع النقدي');
-  }
-
-  let totalCost = 0;
-  let invDiffAdj = 0;
-
-  invLines.forEach(l => {
-    const it = db.items.find(x => x.code === l.code);
+    const jeLines = [];
     if (invMode === 'sale') {
-      totalCost += l.qty * it.avgCost;
-      it.qty -= l.qty;
+      jeLines.push({ account: payMode === 'cash' ? 'cash' : 'customers', subId: payMode === 'credit' ? party.id : '', debit: total, credit: 0 });
+      jeLines.push({ account: 'sales', subId: '', debit: 0, credit: total });
+      jeLines.push({ account: 'cogs', subId: '', debit: totalCost, credit: 0 });
+      jeLines.push({ account: 'inventory', subId: '', debit: 0, credit: totalCost });
+      if (payMode === 'credit') { party.balance += total; party.lastDate = todayStr(); }
+      postJournalEntry('فاتورة مبيعات', jeLines);
     } else if (invMode === 'buy') {
-      const oldVal = it.qty * it.avgCost;
-      const newVal = l.qty * l.price;
-      it.qty += l.qty;
-      it.avgCost = (oldVal + newVal) / it.qty;
+      jeLines.push({ account: 'inventory', subId: '', debit: total, credit: 0 });
+      jeLines.push({ account: payMode === 'cash' ? 'cash' : 'suppliers', subId: payMode === 'credit' ? party.id : '', debit: 0, credit: total });
+      if (payMode === 'credit') { party.balance += total; party.lastDate = todayStr(); }
+      postJournalEntry('فاتورة مشتريات', jeLines);
     } else if (invMode === 'sale_ret') {
-      totalCost += l.qty * it.avgCost;
-      it.qty += l.qty;
+      jeLines.push({ account: 'salesReturns', subId: '', debit: total, credit: 0 });
+      jeLines.push({ account: payMode === 'cash' ? 'cash' : 'customers', subId: payMode === 'credit' ? party.id : '', debit: 0, credit: total });
+      jeLines.push({ account: 'inventory', subId: '', debit: totalCost, credit: 0 });
+      jeLines.push({ account: 'cogs', subId: '', debit: 0, credit: totalCost });
+      if (payMode === 'credit') party.balance -= total;
+      postJournalEntry('مردودات مبيعات', jeLines);
     } else if (invMode === 'buy_ret') {
-      const invRed = l.qty * it.avgCost;
-      const retVal = l.qty * l.price;
-      totalCost += invRed;
-      invDiffAdj += (retVal - invRed);
-      it.qty -= l.qty;
+      jeLines.push({ account: payMode === 'cash' ? 'cash' : 'suppliers', subId: payMode === 'credit' ? party.id : '', debit: total, credit: 0 });
+      jeLines.push({ account: 'inventory', subId: '', debit: 0, credit: totalCost });
+      if (Math.abs(invDiffAdj) > 0.001) {
+        jeLines.push({ account: 'cogs', subId: '', debit: invDiffAdj < 0 ? Math.abs(invDiffAdj) : 0, credit: invDiffAdj > 0 ? invDiffAdj : 0 });
+      }
+      if (payMode === 'credit') party.balance -= total;
+      postJournalEntry('مردودات مشتريات', jeLines);
     }
-  });
-
-  const jeLines = [];
-  if (invMode === 'sale') {
-    jeLines.push({ account: payMode === 'cash' ? 'cash' : 'customers', subId: payMode === 'credit' ? party.id : '', debit: total, credit: 0 });
-    jeLines.push({ account: 'sales', subId: '', debit: 0, credit: total });
-    jeLines.push({ account: 'cogs', subId: '', debit: totalCost, credit: 0 });
-    jeLines.push({ account: 'inventory', subId: '', debit: 0, credit: totalCost });
-    if (payMode === 'credit') { party.balance += total; party.lastDate = todayStr(); }
-    postJournalEntry(`فاتورة مبيعات (${payMode === 'cash' ? 'نقدي' : party.name})`, jeLines);
-  } else if (invMode === 'buy') {
-    jeLines.push({ account: 'inventory', subId: '', debit: total, credit: 0 });
-    jeLines.push({ account: payMode === 'cash' ? 'cash' : 'suppliers', subId: payMode === 'credit' ? party.id : '', debit: 0, credit: total });
-    if (payMode === 'credit') { party.balance += total; party.lastDate = todayStr(); }
-    postJournalEntry(`فاتورة مشتريات (${payMode === 'cash' ? 'نقدي' : party.name})`, jeLines);
-  } else if (invMode === 'sale_ret') {
-    jeLines.push({ account: 'salesReturns', subId: '', debit: total, credit: 0 });
-    jeLines.push({ account: payMode === 'cash' ? 'cash' : 'customers', subId: payMode === 'credit' ? party.id : '', debit: 0, credit: total });
-    jeLines.push({ account: 'inventory', subId: '', debit: totalCost, credit: 0 });
-    jeLines.push({ account: 'cogs', subId: '', debit: 0, credit: totalCost });
-    if (payMode === 'credit') party.balance -= total;
-    postJournalEntry(`مردودات مبيعات`, jeLines);
-  } else if (invMode === 'buy_ret') {
-    jeLines.push({ account: payMode === 'cash' ? 'cash' : 'suppliers', subId: payMode === 'credit' ? party.id : '', debit: total, credit: 0 });
-    jeLines.push({ account: 'inventory', subId: '', debit: 0, credit: totalCost });
-    if (Math.abs(invDiffAdj) > 0.001) {
-      jeLines.push({ account: 'cogs', subId: '', debit: invDiffAdj < 0 ? Math.abs(invDiffAdj) : 0, credit: invDiffAdj > 0 ? invDiffAdj : 0 });
-    }
-    if (payMode === 'credit') party.balance -= total;
-    postJournalEntry(`مردودات مشتريات`, jeLines);
+    toast('✓ تم ترحيل الفاتورة'); goBack();
   }
 
-  toast('✓ تم ترحيل الفاتورة والقيد المزدوج بنجاح');
-  goBack();
-}
+  function renderExpenseScreen() {
+    document.getElementById('exp-type').innerHTML = db.expenseTypes.map(e => '<option value="' + e + '">' + e + '</option>').join('');
+  }
 
-function renderExpenseScreen() {
-  document.getElementById('exp-type').innerHTML = db.expenseTypes.map(e => `<option value="${e}">${e}</option>`).join('');
-}
-function postExpense() {
-  const type = document.getElementById('exp-type').value;
-  const amt = parseFloat(document.getElementById('exp-amt').value) || 0;
-  const note = document.getElementById('exp-note').value;
-  const pay = document.getElementById('exp-pay').value;
-  if (amt <= 0) return toast('أدخل مبلغاً صحيحاً');
-  if (pay === 'cash' && computeBalances().cash < amt) return toast('رصيد الصندوق لا يكفي');
-  postJournalEntry(`مصروف: ${type} (${note})`, [
-    { account: 'expenses', subId: type, debit: amt, credit: 0 },
-    { account: pay === 'cash' ? 'cash' : 'accruedExpenses', subId: '', debit: 0, credit: amt }
-  ]);
-  toast('✓ تم ترحيل قيد المصروف'); goBack();
-}
-
-function postDraw() {
-  const amt = parseFloat(document.getElementById('drw-amt').value) || 0;
-  const note = document.getElementById('drw-note').value || 'مسحوبات شخصية';
-  if (amt <= 0 || computeBalances().cash < amt) return toast('تحقق من المبلغ ورصيد الصندوق');
-  postJournalEntry(note, [
-    { account: 'drawings', subId: '', debit: amt, credit: 0 },
-    { account: 'cash', subId: '', debit: 0, credit: amt }
-  ]);
-  toast('✓ تم ترحيل قيد المسحوبات'); goBack();
-}
-
-function renderVoucherParties() {
-  const t = document.getElementById('vch-type').value === 'receipt' ? 'customer' : 'supplier';
-  document.getElementById('vch-party').innerHTML = db.parties.filter(p => p.type === t).map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-  showPartyBalance();
-}
-function showPartyBalance() {
-  const p = db.parties.find(x => x.id === document.getElementById('vch-party').value);
-  document.getElementById('vch-bal-hint').textContent = p ? `الرصيد الحالي: ${fmt(p.balance)}` : '';
-}
-function postVoucher() {
-  const type = document.getElementById('vch-type').value;
-  const p = db.parties.find(x => x.id === document.getElementById('vch-party').value);
-  const amt = parseFloat(document.getElementById('vch-amt').value) || 0;
-  if (!p || amt <= 0 || amt > p.balance) return toast('المبلغ غير صحيح أو يتجاوز رصيد الطرف');
-  if (type === 'receipt') {
-    p.balance -= amt;
-    postJournalEntry(`سند قبض من العميل: ${p.name}`, [
-      { account: 'cash', subId: '', debit: amt, credit: 0 },
-      { account: 'customers', subId: p.id, debit: 0, credit: amt }
+  function postExpense() {
+    const type = document.getElementById('exp-type').value;
+    const amt = parseFloat(document.getElementById('exp-amt').value) || 0;
+    const note = document.getElementById('exp-note').value;
+    const pay = document.getElementById('exp-pay').value;
+    if (amt <= 0) return toast('أدخل مبلغاً صحيحاً');
+    if (pay === 'cash' && computeBalances().cash < amt) return toast('رصيد الصندوق لا يكفي');
+    postJournalEntry('مصروف: ' + type + ' (' + note + ')', [
+      { account: 'expenses', subId: type, debit: amt, credit: 0 },
+      { account: pay === 'cash' ? 'cash' : 'accruedExpenses', subId: '', debit: 0, credit: amt }
     ]);
-  } else {
-    if (computeBalances().cash < amt) return toast('رصيد الصندوق لا يكفي للسداد');
-    p.balance -= amt;
-    postJournalEntry(`سند صرف للمورد: ${p.name}`, [
-      { account: 'suppliers', subId: p.id, debit: amt, credit: 0 },
+    toast('✓ تم ترحيل المصروف'); goBack();
+  }
+
+  function postDraw() {
+    const amt = parseFloat(document.getElementById('drw-amt').value) || 0;
+    const note = document.getElementById('drw-note').value || 'مسحوبات شخصية';
+    if (amt <= 0 || computeBalances().cash < amt) return toast('تحقق من المبلغ ورصيد الصندوق');
+    postJournalEntry(note, [
+      { account: 'drawings', subId: '', debit: amt, credit: 0 },
       { account: 'cash', subId: '', debit: 0, credit: amt }
     ]);
+    toast('✓ تم ترحيل المسحوبات'); goBack();
   }
-  toast('✓ تم ترحيل السند'); goBack();
-}
 
-/* ====== 5. التقارير مع الفترة والمستوى (إجمالي / فرعي) والتنزيل ====== */
-function getReportFilters() {
-  return {
-    from: document.getElementById('rep-from').value || '1900-01-01',
-    to: document.getElementById('rep-to').value || '2999-12-31',
-    level: document.getElementById('rep-level').value
-  };
-}
+  function renderVoucherParties() {
+    const t = document.getElementById('vch-type').value === 'receipt' ? 'customer' : 'supplier';
+    document.getElementById('vch-party').innerHTML = db.parties.filter(p => p.type === t).map(p => '<option value="' + p.id + '">' + p.name + '</option>').join('');
+    showPartyBalance();
+  }
 
-function showTrialBalance() {
-  const f = getReportFilters();
-  const b = computeBalances(f.from, f.to);
-  let rows = [
-    ['النقدية (الصندوق)', b.cash, 0],
-    ['العملاء (إجمالي)', b.customers, 0],
-    ['المخزون السلعي', b.inventory, 0],
-    ['الموردون (إجمالي)', 0, b.suppliers],
-    ['مصاريف مستحقة', 0, b.accruedExpenses],
-    ['رأس المال', 0, b.capital],
-    ['المسحوبات الشخصية', b.drawings, 0],
-    ['المبيعات', 0, b.sales],
-    ['مردودات المبيعات', b.salesReturns, 0],
-    ['تكلفة البضاعة المباعة', b.cogs, 0],
-    ['المصروفات التشغيلية', b.expenses, 0]
-  ];
+  function showPartyBalance() {
+    const p = db.parties.find(x => x.id === document.getElementById('vch-party').value);
+    document.getElementById('vch-bal-hint').textContent = p ? ('الرصيد الحالي: ' + fmt(p.balance)) : '';
+  }
 
-  let subHtml = '';
-  if (f.level === 'sub') {
-    subHtml += `<h4>تفصيل الحسابات الفرعية (العملاء والموردون والأصناف)</h4><table><thead><tr><th>الحساب الفرعي</th><th>النوع</th><th>الرصيد / القيمة</th></tr></thead><tbody>`;
-    db.parties.forEach(p => {
-      subHtml += `<tr><td>${p.name}</td><td>${p.type === 'customer' ? 'عميل' : 'مورد'}</td><td class="num">${fmt(p.balance)}</td></tr>`;
+  function postVoucher() {
+    const type = document.getElementById('vch-type').value;
+    const p = db.parties.find(x => x.id === document.getElementById('vch-party').value);
+    const amt = parseFloat(document.getElementById('vch-amt').value) || 0;
+    if (!p || amt <= 0 || amt > p.balance) return toast('المبلغ غير صحيح أو يتجاوز الرصيد');
+    if (type === 'receipt') {
+      p.balance -= amt;
+      postJournalEntry('سند قبض من العميل: ' + p.name, [
+        { account: 'cash', subId: '', debit: amt, credit: 0 },
+        { account: 'customers', subId: p.id, debit: 0, credit: amt }
+      ]);
+    } else {
+      if (computeBalances().cash < amt) return toast('رصيد الصندوق لا يكفي');
+      p.balance -= amt;
+      postJournalEntry('سند صرف للمورد: ' + p.name, [
+        { account: 'suppliers', subId: p.id, debit: amt, credit: 0 },
+        { account: 'cash', subId: '', debit: 0, credit: amt }
+      ]);
+    }
+    toast('✓ تم ترحيل السند'); goBack();
+  }
+
+  function getReportFilters() {
+    return {
+      from: document.getElementById('rep-from').value || '1900-01-01',
+      to: document.getElementById('rep-to').value || '2999-12-31',
+      level: document.getElementById('rep-level').value
+    };
+  }
+
+  function showTrialBalance() {
+    const f = getReportFilters();
+    const b = computeBalances(f.from, f.to);
+    const rows = [
+      ['النقدية (الصندوق)', b.cash, 0],
+      ['العملاء', b.customers, 0],
+      ['المخزون السلعي', b.inventory, 0],
+      ['الموردون', 0, b.suppliers],
+      ['مصاريف مستحقة', 0, b.accruedExpenses],
+      ['رأس المال', 0, b.capital],
+      ['المسحوبات الشخصية', b.drawings, 0],
+      ['المبيعات', 0, b.sales],
+      ['مردودات المبيعات', b.salesReturns, 0],
+      ['تكلفة البضاعة المباعة', b.cogs, 0],
+      ['المصروفات التشغيلية', b.expenses, 0]
+    ];
+    let totD = 0, totC = 0;
+    const html = rows.map(r => {
+      totD += r[1]; totC += r[2];
+      return '<tr><td>' + r[0] + '</td><td class="num">' + (r[1] ? fmt(r[1]) : '') + '</td><td class="num">' + (r[2] ? fmt(r[2]) : '') + '</td></tr>';
+    }).join('');
+    let subHtml = '';
+    if (f.level === 'sub') {
+      subHtml = '<h4>الحسابات الفرعية</h4><table><thead><tr><th>الاسم</th><th>النوع</th><th>الرصيد</th></tr></thead><tbody>' +
+        db.parties.map(p => '<tr><td>' + p.name + '</td><td>' + (p.type === 'customer' ? 'عميل' : 'مورد') + '</td><td class="num">' + fmt(p.balance) + '</td></tr>').join('') +
+        db.items.map(i => '<tr><td>' + i.name + ' (' + i.qty + ')</td><td>مخزون</td><td class="num">' + fmt(i.qty * i.avgCost) + '</td></tr>').join('') +
+        '</tbody></table>';
+    }
+    const diff = Math.abs(totD - totC);
+    document.getElementById('rep-title').textContent = 'ميزان المراجعة';
+    document.getElementById('rep-body').innerHTML =
+      '<div style="font-size:11.5px;color:var(--muted);">الفترة: ' + f.from + ' إلى ' + f.to + '</div>' +
+      '<table><thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th></tr></thead><tbody>' + html +
+      '<tr class="tot"><td>الإجمالي</td><td class="num">' + fmt(totD) + '</td><td class="num">' + fmt(totC) + '</td></tr></tbody></table>' +
+      '<div class="de-banner ' + (diff < 0.01 ? 'de-ok' : 'de-err') + '" style="margin-top:10px;">' +
+      (diff < 0.01 ? '✓ الميزان متوازن تماماً' : '⚠️ يوجد فارق في القيد المزدوج بقيمة ' + fmt(diff)) + '</div>' + subHtml;
+    currentReportText = 'ميزان المراجعة (' + f.from + ' - ' + f.to + ')\nمدين: ' + totD + ' | دائن: ' + totC;
+    pushNav('report-view');
+  }
+
+  function showIncomeStatement() {
+    const f = getReportFilters();
+    const b = computeBalances(f.from, f.to);
+    const netSales = b.sales - b.salesReturns;
+    const gross = netSales - b.cogs;
+    const netProfit = gross - b.expenses;
+    document.getElementById('rep-title').textContent = 'قائمة الدخل';
+    document.getElementById('rep-body').innerHTML =
+      '<table><tr><td>إجمالي المبيعات</td><td class="num">' + fmt(b.sales) + '</td></tr>' +
+      '<tr><td>(-) مردودات المبيعات</td><td class="num">' + fmt(b.salesReturns) + '</td></tr>' +
+      '<tr class="tot"><td>صافي المبيعات</td><td class="num">' + fmt(netSales) + '</td></tr>' +
+      '<tr><td>(-) تكلفة البضاعة المباعة</td><td class="num">' + fmt(b.cogs) + '</td></tr>' +
+      '<tr class="tot"><td>مجمل الربح</td><td class="num">' + fmt(gross) + '</td></tr>' +
+      '<tr><td>(-) المصروفات التشغيلية</td><td class="num">' + fmt(b.expenses) + '</td></tr>' +
+      '<tr class="tot"><td>صافي الربح</td><td class="num">' + fmt(netProfit) + '</td></tr></table>';
+    currentReportText = 'قائمة الدخل\nصافي الربح: ' + netProfit;
+    pushNav('report-view');
+  }
+
+  function showBalanceSheet() {
+    const f = getReportFilters();
+    const b = computeBalances('1900-01-01', f.to);
+    const netProfit = (b.sales - b.salesReturns - b.cogs) - b.expenses;
+    const totalAssets = b.cash + b.customers + b.inventory;
+    const totalLiabEq = b.suppliers + b.accruedExpenses + (b.capital + netProfit - b.drawings);
+    document.getElementById('rep-title').textContent = 'المركز المالي';
+    document.getElementById('rep-body').innerHTML =
+      '<table><tr><td>النقدية</td><td class="num">' + fmt(b.cash) + '</td></tr>' +
+      '<tr><td>العملاء</td><td class="num">' + fmt(b.customers) + '</td></tr>' +
+      '<tr><td>المخزون</td><td class="num">' + fmt(b.inventory) + '</td></tr>' +
+      '<tr class="tot"><td>إجمالي الأصول</td><td class="num">' + fmt(totalAssets) + '</td></tr>' +
+      '<tr class="tot"><td>إجمالي الالتزامات وحقوق الملكية</td><td class="num">' + fmt(totalLiabEq) + '</td></tr></table>';
+    currentReportText = 'المركز المالي\nالأصول: ' + totalAssets + ' | الالتزامات وحقوق الملكية: ' + totalLiabEq;
+    pushNav('report-view');
+  }
+
+  function showLedger() {
+    const f = getReportFilters();
+    const filtered = db.entries.filter(e => e.date >= f.from && e.date <= f.to);
+    document.getElementById('rep-title').textContent = 'سجل القيود المزدوجة';
+    document.getElementById('rep-body').innerHTML = filtered.length
+      ? filtered.map(e => '<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;"><b>' + e.date + '</b> — ' + e.desc + '</div>').join('')
+      : '<p>لا توجد قيود.</p>';
+    currentReportText = filtered.map(e => e.date + ' - ' + e.desc).join('\n');
+    pushNav('report-view');
+  }
+
+  function showAging() {
+    const today = new Date();
+    const rows = db.parties.filter(p => p.balance > 0).map(p => {
+      const days = Math.floor((today - new Date(p.lastDate)) / 86400000);
+      const bucket = days <= 30 ? '0-30 يوم' : (days <= 90 ? '31-90 يوم' : '+90 يوم');
+      return '<tr><td>' + p.name + '</td><td>' + bucket + '</td><td class="num">' + fmt(p.balance) + '</td></tr>';
+    }).join('');
+    document.getElementById('rep-title').textContent = 'أعمار الديون';
+    document.getElementById('rep-body').innerHTML = rows ? '<table><thead><tr><th>الطرف</th><th>الفترة</th><th>الرصيد</th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p>لا توجد ديون مفتوحة.</p>';
+    currentReportText = document.getElementById('rep-body').innerText;
+    pushNav('report-view');
+  }
+
+  function downloadCurrentReport() {
+    const title = document.getElementById('rep-title').textContent;
+    const blob = new Blob(['\uFEFF' + currentReportText], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = title + '-' + todayStr() + '.txt';
+    a.click();
+    toast('✓ تم تنزيل التقرير');
+  }
+
+  function addUser() {
+    const name = document.getElementById('u-name').value.trim();
+    const user = document.getElementById('u-user').value.trim().toLowerCase();
+    const pass = document.getElementById('u-pass').value.trim();
+    const perms = Array.from(document.querySelectorAll('.perm-chk:checked')).map(c => c.value);
+    if (!name || !user || !pass || !perms.length) return toast('أكمل البيانات واختر صلاحية واحدة على الأقل');
+    const ex = db.users.find(u => u.user === user);
+    if (ex) { ex.name = name; ex.pass = pass; ex.perms = perms; }
+    else { db.users.push({ name: name, user: user, pass: pass, mustChangePass: false, perms: perms }); }
+    saveDB(); renderUsersList(); toast('✓ تم حفظ المستخدم');
+  }
+
+  function renderUsersList() {
+    document.getElementById('users-list').innerHTML = db.users.map(u =>
+      '<div style="padding:6px 0;border-bottom:1px solid var(--border);"><b>' + u.name + '</b> (' + u.user + ')</div>'
+    ).join('');
+  }
+
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'daftari-backup-' + todayStr() + '.json';
+    a.click();
+    toast('✓ تم تنزيل النسخة الاحتياطية');
+  }
+
+  function importBackup(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!confirm('سيتم استبدال كافة البيانات الحالية. هل تريد المتابعة؟')) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed.entries || !parsed.users) throw new Error();
+        db = parsed; saveDB(); toast('✓ تم استرداد البيانات');
+        navStack = ['home']; renderScreen('home');
+      } catch (err) { toast('ملف غير صالح'); }
+    };
+    reader.readAsText(file);
+  }
+
+  function bindEvents() {
+    document.getElementById('btn-do-login').addEventListener('click', doLogin);
+    document.getElementById('btn-fill-admin').addEventListener('click', () => {
+      document.getElementById('login-user').value = 'admin';
+      document.getElementById('login-pass').value = '1234';
+      doLogin();
     });
-    db.items.forEach(i => {
-      subHtml += `<tr><td>${i.name} (${i.qty} ${i.unit})</td><td>مخزون</td><td class="num">${fmt(i.qty * i.avgCost)}</td></tr>`;
+    document.getElementById('cp-back-btn').addEventListener('click', goBack);
+    document.getElementById('btn-save-pass').addEventListener('click', saveNewPassword);
+    document.getElementById('btn-logout').addEventListener('click', logout);
+    document.getElementById('de-status-banner').addEventListener('click', () => openSubScreen('rep_tb'));
+
+    document.getElementById('btn-stay-app').addEventListener('click', closeExitModal);
+    document.getElementById('btn-exit-app').addEventListener('click', () => {
+      closeExitModal();
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+        window.Capacitor.Plugins.App.exitApp();
+      } else { logout(); }
     });
-    subHtml += `</tbody></table>`;
-  }
 
-  let totD = 0, totC = 0;
-  const html = rows.map(r => {
-    totD += r[1]; totC += r[2];
-    return `<tr><td>${r[0]}</td><td class="num">${r[1] ? fmt(r[1]) : ''}</td><td class="num">${r[2] ? fmt(r[2]) : ''}</td></tr>`;
-  }).join('');
+    document.querySelectorAll('.btn-back').forEach(b => b.addEventListener('click', goBack));
+    document.querySelectorAll('[data-target]').forEach(el => {
+      el.addEventListener('click', () => openSubScreen(el.getAttribute('data-target')));
+    });
+    document.querySelectorAll('.btn-inv').forEach(el => {
+      el.addEventListener('click', () => openInvoice(el.getAttribute('data-mode')));
+    });
+    document.querySelectorAll('.btn-scan').forEach(el => {
+      el.addEventListener('click', () => startScanner(el.getAttribute('data-inp')));
+    });
+    document.getElementById('btn-close-scanner').addEventListener('click', stopScanner);
 
-  const diff = Math.abs(totD - totC);
-  document.getElementById('rep-title').textContent = 'ميزان المراجعة';
-  document.getElementById('rep-body').innerHTML = `
-    <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">الفترة: ${f.from} إلى ${f.to}</div>
-    <table><thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th></tr></thead>
-    <tbody>${html}<tr class="tot"><td>الإجمالي</td><td class="num">${fmt(totD)}</td><td class="num">${fmt(totC)}</td></tr></tbody></table>
-    <div class="de-banner ${diff < 0.01 ? 'de-ok' : 'de-err'}" style="margin-top:10px;">
-      ${diff < 0.01 ? '✓ الميزان متوازن تماماً (لا توجد فروقات)' : `⚠️ تنبيه: يوجد فارق في القيد المزدوج بقيمة ${fmt(diff)}`}
-    </div>
-    ${subHtml}
-  `;
-  currentReportText = `ميزان المراجعة (${f.from} - ${f.to})
-` + rows.map(r => `${r[0]}: مدين ${r[1]} | دائن ${r[2]}`).join('
-') + `
-الإجمالي: مدين ${totD} | دائن ${totC}`;
-  pushNav('report-view');
-}
+    document.getElementById('btn-save-item').addEventListener('click', saveItemDef);
+    document.getElementById('btn-save-party').addEventListener('click', savePartyDef);
+    document.getElementById('btn-save-exp-type').addEventListener('click', saveExpType);
+    document.getElementById('open-cash').addEventListener('input', calcOpeningPreview);
+    document.getElementById('btn-set-item-ob').addEventListener('click', setItemOpening);
+    document.getElementById('btn-set-party-ob').addEventListener('click', setPartyOpening);
+    document.getElementById('btn-commit-ob').addEventListener('click', commitOpeningBalances);
 
-function showIncomeStatement() {
-  const f = getReportFilters();
-  const b = computeBalances(f.from, f.to);
-  const netSales = b.sales - b.salesReturns;
-  const gross = netSales - b.cogs;
-  const netProfit = gross - b.expenses;
-  document.getElementById('rep-title').textContent = 'قائمة الدخل';
-  document.getElementById('rep-body').innerHTML = `
-    <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">الفترة: ${f.from} إلى ${f.to}</div>
-    <table>
-      <tr><td>إجمالي المبيعات</td><td class="num">${fmt(b.sales)}</td></tr>
-      <tr><td>(-) مردودات المبيعات</td><td class="num">${fmt(b.salesReturns)}</td></tr>
-      <tr class="tot"><td>صافي المبيعات</td><td class="num">${fmt(netSales)}</td></tr>
-      <tr><td>(-) تكلفة البضاعة المباعة</td><td class="num">${fmt(b.cogs)}</td></tr>
-      <tr class="tot"><td>مجمل الربح</td><td class="num">${fmt(gross)}</td></tr>
-      <tr><td>(-) المصروفات التشغيلية</td><td class="num">${fmt(b.expenses)}</td></tr>
-      <tr class="tot"><td>صافي الربح المحقق</td><td class="num" style="color:var(--success)">${fmt(netProfit)}</td></tr>
-    </table>
-  `;
-  currentReportText = `قائمة الدخل (${f.from} - ${f.to})
-صافي المبيعات: ${netSales}
-مجمل الربح: ${gross}
-صافي الربح: ${netProfit}`;
-  pushNav('report-view');
-}
+    document.getElementById('inv-barcode').addEventListener('change', pickByBarcode);
+    document.getElementById('inv-item').addEventListener('change', fillItemDefaults);
+    document.getElementById('btn-add-inv-line').addEventListener('click', addInvLine);
+    document.getElementById('inv-lines').addEventListener('click', e => {
+      const idx = e.target.getAttribute('data-del');
+      if (idx !== null) { invLines.splice(Number(idx), 1); renderInvLines(); }
+    });
+    document.getElementById('pay-cash').addEventListener('click', () => setPayMode('cash'));
+    document.getElementById('pay-credit').addEventListener('click', () => setPayMode('credit'));
+    document.getElementById('btn-post-inv').addEventListener('click', postInvoice);
 
-function showBalanceSheet() {
-  const f = getReportFilters();
-  const b = computeBalances('1900-01-01', f.to);
-  const netProfit = (b.sales - b.salesReturns - b.cogs) - b.expenses;
-  const totalAssets = b.cash + b.customers + b.inventory;
-  const totalEquity = b.capital + netProfit - b.drawings;
-  const totalLiabEq = b.suppliers + b.accruedExpenses + totalEquity;
-  document.getElementById('rep-title').textContent = 'المركز المالي';
-  document.getElementById('rep-body').innerHTML = `
-    <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">كما في تاريخ: ${f.to}</div>
-    <h4>الأصول</h4>
-    <table>
-      <tr><td>النقدية</td><td class="num">${fmt(b.cash)}</td></tr>
-      <tr><td>العملاء</td><td class="num">${fmt(b.customers)}</td></tr>
-      <tr><td>المخزون</td><td class="num">${fmt(b.inventory)}</td></tr>
-      <tr class="tot"><td>إجمالي الأصول</td><td class="num">${fmt(totalAssets)}</td></tr>
-    </table>
-    <h4>الالتزامات وحقوق الملكية</h4>
-    <table>
-      <tr><td>الموردون ومصاريف مستحقة</td><td class="num">${fmt(b.suppliers + b.accruedExpenses)}</td></tr>
-      <tr><td>رأس المال</td><td class="num">${fmt(b.capital)}</td></tr>
-      <tr><td>(+) صافي الربح</td><td class="num">${fmt(netProfit)}</td></tr>
-      <tr><td>(-) المسحوبات</td><td class="num">${fmt(b.drawings)}</td></tr>
-      <tr class="tot"><td>إجمالي الالتزامات وحقوق الملكية</td><td class="num">${fmt(totalLiabEq)}</td></tr>
-    </table>
-  `;
-  currentReportText = `المركز المالي حتى ${f.to}
-إجمالي الأصول: ${totalAssets}
-إجمالي الالتزامات وحقوق الملكية: ${totalLiabEq}`;
-  pushNav('report-view');
-}
+    document.getElementById('btn-post-exp').addEventListener('click', postExpense);
+    document.getElementById('btn-post-draw').addEventListener('click', postDraw);
+    document.getElementById('vch-type').addEventListener('change', renderVoucherParties);
+    document.getElementById('vch-party').addEventListener('change', showPartyBalance);
+    document.getElementById('btn-post-vch').addEventListener('click', postVoucher);
 
-function showLedger() {
-  const f = getReportFilters();
-  const filtered = db.entries.filter(e => e.date >= f.from && e.date <= f.to);
-  document.getElementById('rep-title').textContent = 'سجل القيود المزدوجة';
-  document.getElementById('rep-body').innerHTML = filtered.length
-    ? filtered.map(e => {
-        const dSum = e.lines.reduce((s, l) => s + l.debit, 0);
-        const cSum = e.lines.reduce((s, l) => s + l.credit, 0);
-        const ok = Math.abs(dSum - cSum) < 0.01;
-        return `<div style="border-bottom:1px solid var(--border); padding:8px 0; font-size:12px;">
-          <b>${e.date}</b> — ${e.desc} <span style="float:left; color:${ok ? 'var(--success)' : 'var(--danger)'}">${ok ? '✓ متوازن' : '⚠️ فارق!'}</span><br>
-          <small style="color:var(--muted);">مدين: ${fmt(dSum)} | دائن: ${fmt(cSum)}</small>
-        </div>`;
-      }).join('')
-    : '<p>لا توجد قيود في الفترة المحددة.</p>';
-  currentReportText = filtered.map(e => `${e.date} | ${e.desc}`).join('
-');
-  pushNav('report-view');
-}
+    document.getElementById('btn-dl-rep').addEventListener('click', downloadCurrentReport);
+    document.getElementById('btn-open-cp').addEventListener('click', () => openPasswordChange(false));
+    document.getElementById('btn-add-user').addEventListener('click', addUser);
+    document.getElementById('btn-export-bk').addEventListener('click', exportBackup);
+    document.getElementById('bk-file').addEventListener('change', importBackup);
 
-function showAging() {
-  const today = new Date();
-  const rows = db.parties.filter(p => p.balance > 0).map(p => {
-    const days = Math.floor((today - new Date(p.lastDate)) / (1000*60*60*24));
-    const bucket = days <= 30 ? '0-30 يوم' : (days <= 90 ? '31-90 يوم' : '+90 يوم');
-    return `<tr><td>${p.name} (${p.type === 'customer' ? 'عميل' : 'مورد'})</td><td>${bucket}</td><td class="num">${fmt(p.balance)}</td></tr>`;
-  }).join('');
-  document.getElementById('rep-title').textContent = 'أعمار الديون';
-  document.getElementById('rep-body').innerHTML = rows
-    ? `<table><thead><tr><th>الطرف</th><th>الفترة</th><th>الرصيد</th></tr></thead><tbody>${rows}</tbody></table>`
-    : '<p>لا توجد ديون مفتوحة.</p>';
-  currentReportText = document.getElementById('rep-body').innerText;
-  pushNav('report-view');
-}
+    document.getElementById('btn-test-diff').addEventListener('click', () => {
+      if (!confirm('تمرير قيد تجريبي بفارق لاختبار التنبيه؟')) return;
+      postJournalEntry('قيد تجريبي بفارق', [{ account: 'cash', subId: '', debit: 500, credit: 0 }]);
+      refreshHome();
+    });
 
-function downloadCurrentReport() {
-  const title = document.getElementById('rep-title').textContent;
-  const bom = '﻿';
-  const blob = new Blob([bom + currentReportText], { type: 'text/plain;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `${title}-${todayStr()}.txt`;
-  a.click();
-  toast('✓ تم تنزيل التقرير إلى الجهاز');
-}
-
-/* ====== إدارة المستخدمين والصلاحيات التفصيلية ====== */
-function addUser() {
-  const name = document.getElementById('u-name').value.trim();
-  const user = document.getElementById('u-user').value.trim();
-  const pass = document.getElementById('u-pass').value.trim();
-  const perms = Array.from(document.querySelectorAll('.perm-chk:checked')).map(c => c.value);
-  if (!name || !user || !pass || !perms.length) return toast('أكمل البيانات واختر صلاحية واحدة على الأقل');
-  const ex = db.users.find(u => u.user === user);
-  if (ex) {
-    ex.name = name; ex.pass = pass; ex.perms = perms;
-  } else {
-    db.users.push({ name, user, pass, mustChangePass: false, perms });
-  }
-  saveDB(); renderUsersList(); toast('✓ تم حفظ المستخدم وصلاحياته التفصيلية');
-}
-
-function renderUsersList() {
-  document.getElementById('users-list').innerHTML = db.users.map(u => `
-    <div style="padding:6px 0; border-bottom:1px solid var(--border);">
-      <b>${u.name}</b> (<code>${u.user}</code>) — عدد الشاشات المصرحة: <b>${u.user === 'admin' ? 'كافة الشاشات' : u.perms.length}</b>
-    </div>
-  `).join('');
-}
-
-function exportBackup() {
-  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `daftari-backup-${todayStr()}.json`;
-  a.click();
-  toast('✓ تم تنزيل النسخة الاحتياطية');
-}
-
-function importBackup(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  if (!confirm('هل أنت متأكد؟ سيتم استبدال كافة البيانات الحالية بالنسخة المستردة.')) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    try {
-      const parsed = JSON.parse(ev.target.result);
-      if (!parsed.entries || !parsed.items) throw new Error();
-      db = parsed; saveDB(); toast('✓ تم استرداد البيانات بنجاح');
+    document.getElementById('btn-reset-db').addEventListener('click', () => {
+      if (!confirm('إعادة ضبط البيانات إلى الوضع الافتراضي؟')) return;
+      db = defaultDB(); saveDB(); toast('تمت إعادة الضبط');
       navStack = ['home']; renderScreen('home');
-    } catch { toast('ملف النسخة الاحتياطية غير صالح'); }
-  };
-  reader.readAsText(file);
-}
+    });
+  }
 
-function resetDemoData() {
-  if (!confirm('إعادة ضبط البيانات إلى الوضع الافتراضي؟')) return;
-  db = defaultDB(); saveDB(); toast('تمت إعادة الضبط');
-  navStack = ['home']; renderScreen('home');
-}
-
-loadDB();
+  loadDB();
+  bindEvents();
+})();
 </script>
 </body>
 </html>
