@@ -168,7 +168,7 @@
 
 <!-- 1. شاشة تسجيل الدخول -->
 <div id="scr-login" class="screen active">
-  <header><h1>📒 دفتري المحاسبي</h1><span style="font-size:12px;">v2.1</span></header>
+  <header><h1>📒 دفتري المحاسبي</h1><span style="font-size:12px;">v2.2</span></header>
   <div class="container">
     <div class="card" style="text-align:center; padding:22px 16px;">
       <div style="width:60px; height:60px; border-radius:18px; background:var(--primary-light); color:var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size:30px; margin-bottom:8px;">📒</div>
@@ -575,7 +575,7 @@
 
 <script>
 (function() {
-  const DB_KEY = 'daftari_accounting_v21';
+  const DB_KEY = 'daftari_accounting_v22';
   const ALL_PERMS = [
     'setup_coa','setup_items','setup_parties','setup_exp','opening',
     'ops_sale','ops_buy','ops_ret','ops_expense','ops_draw','ops_voucher',
@@ -681,6 +681,10 @@
     if (screenId === 'ops_expense') renderExpenseScreen();
     if (screenId === 'ops_voucher') renderVoucherParties();
     if (screenId === 'set_users') renderUsersList();
+  }
+
+  function closeExitModal() {
+    document.getElementById('exit-modal').style.display = 'none';
   }
 
   function goBack() {
