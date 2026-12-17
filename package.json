@@ -1,7 +1,7 @@
 {
   "name": "daftari-accounting",
-  "version": "2.4.0",
-  "description": "دفتري المحاسبي - v2.4",
+  "version": "2.7.0",
+  "description": "دفتري المحاسبي - v2.7",
   "dependencies": {
     "@capacitor/android": "^6.1.2",
     "@capacitor/app": "^6.0.1",
