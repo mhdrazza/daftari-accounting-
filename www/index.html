@@ -862,7 +862,7 @@
     document.getElementById('create-admin-form').style.display = 'none';
 
     currentUser = adminAccount;
-    const hdrU2 = document.getElementById('hdr-user'); if (hdrU2) hdrU2.textContent = adminAccount.name;
+    document.getElementById('hdr-user').textContent = adminAccount.name;
     toast('✓ تم إنشاء حساب المدير بنجاح');
     enterHomeScreen();
   }
@@ -985,7 +985,7 @@
     currentUser = found;
     uEl.value = '';
     pEl.value = '';
-    const hdrU = document.getElementById('hdr-user'); if (hdrU) hdrU.textContent = found.name;
+    document.getElementById('hdr-user').textContent = found.name;
     enterHomeScreen();
   }
 
@@ -2091,217 +2091,280 @@
     reader.readAsText(file);
   }
 
-  function safeBindEl(el, eventName, handler) {
-    try {
-      if (el && typeof handler === 'function') {
-        el.addEventListener(eventName, handler);
-      }
-    } catch (err) {
-      console.error('فشل ربط حدث:', eventName, err);
+  function bindEvents() {
+  try {
+    document.getElementById('btn-do-login').addEventListener('click', doLogin);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('login-pass').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-toggle-create-admin').addEventListener('click', () => {
+    const f = document.getElementById('create-admin-form');
+    f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-submit-create-admin').addEventListener('click', createFirstAdmin);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('cp-back-btn').addEventListener('click', goBack);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-save-pass').addEventListener('click', saveNewPassword);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-logout').addEventListener('click', logout);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('de-status-banner').addEventListener('click', () => openSubScreen('rep_tb'));
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-set-guide').addEventListener('click', showGuideModal);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-close-guide').addEventListener('click', closeGuideModal);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-close-guide-x').addEventListener('click', closeGuideModal);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-stay-app').addEventListener('click', closeExitModal);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-exit-app').addEventListener('click', () => {
+    closeExitModal();
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+    window.Capacitor.Plugins.App.exitApp();
+    } else { logout(); }
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.querySelectorAll('.btn-back').forEach(b => b.addEventListener('click', goBack));
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.querySelectorAll('[data-target]').forEach(el => {
+    el.addEventListener('click', () => openSubScreen(el.getAttribute('data-target')));
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.querySelectorAll('.btn-inv').forEach(el => {
+    el.addEventListener('click', () => openInvoice(el.getAttribute('data-mode')));
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.querySelectorAll('.btn-scan').forEach(el => {
+    el.addEventListener('click', () => startScanner(el.getAttribute('data-inp')));
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-retry-cam').addEventListener('click', () => { if (lastScanTarget) startScanner(lastScanTarget); });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-close-scanner').addEventListener('click', stopScanner);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-pick-contact-pt').addEventListener('click', () => pickContactIntoFields('pt-name', 'pt-phone'));
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.querySelectorAll('.btn-quick-add').forEach(el => {
+    el.addEventListener('click', () => openQuickAdd(el.getAttribute('data-qa')));
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-qa-cancel').addEventListener('click', () => { document.getElementById('quick-add-modal').style.display = 'none'; });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-qa-save').addEventListener('click', saveQuickAdd);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('search-items-def').addEventListener('input', renderItemsDef);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-save-item').addEventListener('click', saveItemDef);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-cancel-it-edit').addEventListener('click', cancelItemEdit);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('items-def-tbody').addEventListener('click', e => {
+    const ed = e.target.getAttribute('data-edit-it');
+    const dl = e.target.getAttribute('data-del-it');
+    if (ed) editItemDef(ed);
+    if (dl) deleteItemDef(dl);
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('search-parties-def').addEventListener('input', renderPartiesDef);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-save-party').addEventListener('click', savePartyDef);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-cancel-pt-edit').addEventListener('click', cancelPartyEdit);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('parties-def-tbody').addEventListener('click', e => {
+    const ed = e.target.getAttribute('data-edit-pt');
+    const dl = e.target.getAttribute('data-del-pt');
+    if (ed) editPartyDef(ed);
+    if (dl) deletePartyDef(dl);
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('search-et-list').addEventListener('input', renderExpTypes);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-save-exp-type').addEventListener('click', saveExpType);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-cancel-et-edit').addEventListener('click', cancelExpEdit);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('et-list').addEventListener('click', e => {
+    const ed = e.target.getAttribute('data-edit-et');
+    const dl = e.target.getAttribute('data-del-et');
+    if (ed !== null) editExpType(Number(ed));
+    if (dl !== null) deleteExpType(Number(dl));
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('open-cash').addEventListener('input', calcOpeningPreview);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('search-ob-item').addEventListener('input', () => populateObItemSelect());
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('search-ob-party').addEventListener('input', () => populateObPartySelect());
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-set-item-ob').addEventListener('click', setItemOpening);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-set-party-ob').addEventListener('click', setPartyOpening);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-commit-ob').addEventListener('click', commitOpeningBalances);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('inv-barcode').addEventListener('change', pickByBarcode);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('search-inv-item').addEventListener('input', () => { populateInvItemSelect(); fillItemDefaults(); });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('inv-item').addEventListener('change', fillItemDefaults);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-add-inv-line').addEventListener('click', addInvLine);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('inv-lines').addEventListener('click', e => {
+    const idx = e.target.getAttribute('data-del');
+    if (idx !== null) { invLines.splice(Number(idx), 1); renderInvLines(); }
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('pay-cash').addEventListener('click', () => setPayMode('cash'));
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('pay-credit').addEventListener('click', () => setPayMode('credit'));
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('search-inv-party').addEventListener('input', populateInvPartySelect);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-post-inv').addEventListener('click', postInvoice);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('search-exp-type').addEventListener('input', renderExpenseScreen);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-post-exp').addEventListener('click', postExpense);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-post-draw').addEventListener('click', postDraw);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('vch-type').addEventListener('change', renderVoucherParties);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('search-vch-party').addEventListener('input', renderVoucherParties);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('vch-party').addEventListener('change', showPartyBalance);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-post-vch').addEventListener('click', postVoucher);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('manage-entries-list').addEventListener('click', e => {
+    const ed = e.target.getAttribute('data-edit-je');
+    const dl = e.target.getAttribute('data-del-je');
+    if (ed) openEditEntry(ed);
+    if (dl) deleteEntry(dl);
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-cancel-je-edit').addEventListener('click', () => { document.getElementById('edit-entry-box').style.display = 'none'; });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-save-je-edit').addEventListener('click', saveEntryEdit);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-dl-rep').addEventListener('click', downloadCurrentReport);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-open-cp').addEventListener('click', openPasswordChange);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-add-user').addEventListener('click', addUser);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('users-list').addEventListener('click', e => {
+    const u = e.target.getAttribute('data-del-usr');
+    if (u && confirm('حذف المستخدم "' + u + '"؟')) {
+    db.users = db.users.filter(x => x.user !== u);
+    saveDB(); renderUsersList(); toast('تم حذف المستخدم');
     }
-  }
-
-  function safeBindId(id, eventName, handler) {
-    try {
-      const el = document.getElementById(id);
-      if (el && typeof handler === 'function') {
-        el.addEventListener(eventName, handler);
-      }
-    } catch (err) {
-      console.error('فشل ربط حدث للعنصر #' + id + ':', err);
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-export-bk').addEventListener('click', exportBackup);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-save-bk-sched').addEventListener('click', saveBackupSchedule);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-dl-auto-snapshot').addEventListener('click', downloadAutoSnapshot);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('bk-file').addEventListener('change', importBackup);
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    document.getElementById('btn-reset-db').addEventListener('click', () => {
+    if (!confirm('تصفير كافة البيانات والبدء من جديد بقاعدة بيانات فارغة؟')) return;
+    const keepAdmin = currentUser && currentUser.role === 'admin' ? Object.assign({}, currentUser) : null;
+    db = defaultDB();
+    if (keepAdmin) {
+    db.users.push(keepAdmin);
+    db.adminCreated = true;
     }
-  }
-
-  function safeBindAll(selector, eventName, handler) {
-    try {
-      document.querySelectorAll(selector).forEach(el => {
-        if (typeof handler === 'function') {
-          el.addEventListener(eventName, handler);
-        }
-      });
-    } catch (err) {
-      console.error('فشل ربط حدث للمحدد ' + selector + ':', err);
-    }
-  }
-function bindEvents() {
-    try { document.getElementById('btn-do-login').addEventListener('click', doLogin); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('login-pass').addEventListener('keydown', e => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (e.key === 'Enter') doLogin(); } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-toggle-create-admin').addEventListener('click', () => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { const f = document.getElementById('create-admin-form'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { f.style.display = f.style.display === 'none' ? 'block' : 'none'; } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-submit-create-admin').addEventListener('click', createFirstAdmin); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('cp-back-btn').addEventListener('click', goBack); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-save-pass').addEventListener('click', saveNewPassword); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-logout').addEventListener('click', logout); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('de-status-banner').addEventListener('click', () => openSubScreen('rep_tb')); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-set-guide').addEventListener('click', showGuideModal); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-close-guide').addEventListener('click', closeGuideModal); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-close-guide-x').addEventListener('click', closeGuideModal); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-stay-app').addEventListener('click', closeExitModal); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-exit-app').addEventListener('click', () => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { closeExitModal(); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) { } catch (err) { console.error('bindEvents item error:', err); }
-    try { window.Capacitor.Plugins.App.exitApp(); } catch (err) { console.error('bindEvents item error:', err); }
-    try { } else { logout(); } } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.querySelectorAll('.btn-back').forEach(b => b.addEventListener('click', goBack)); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.querySelectorAll('[data-target]').forEach(el => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { el.addEventListener('click', () => openSubScreen(el.getAttribute('data-target'))); } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.querySelectorAll('.btn-inv').forEach(el => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { el.addEventListener('click', () => openInvoice(el.getAttribute('data-mode'))); } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.querySelectorAll('.btn-scan').forEach(el => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { el.addEventListener('click', () => startScanner(el.getAttribute('data-inp'))); } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-retry-cam').addEventListener('click', () => { if (lastScanTarget) startScanner(lastScanTarget); }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-close-scanner').addEventListener('click', stopScanner); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-pick-contact-pt').addEventListener('click', () => pickContactIntoFields('pt-name', 'pt-phone')); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.querySelectorAll('.btn-quick-add').forEach(el => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { el.addEventListener('click', () => openQuickAdd(el.getAttribute('data-qa'))); } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-qa-cancel').addEventListener('click', () => { document.getElementById('quick-add-modal').style.display = 'none'; }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-qa-save').addEventListener('click', saveQuickAdd); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('search-items-def').addEventListener('input', renderItemsDef); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-save-item').addEventListener('click', saveItemDef); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-cancel-it-edit').addEventListener('click', cancelItemEdit); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('items-def-tbody').addEventListener('click', e => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { const ed = e.target.getAttribute('data-edit-it'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { const dl = e.target.getAttribute('data-del-it'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (ed) editItemDef(ed); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (dl) deleteItemDef(dl); } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('search-parties-def').addEventListener('input', renderPartiesDef); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-save-party').addEventListener('click', savePartyDef); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-cancel-pt-edit').addEventListener('click', cancelPartyEdit); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('parties-def-tbody').addEventListener('click', e => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { const ed = e.target.getAttribute('data-edit-pt'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { const dl = e.target.getAttribute('data-del-pt'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (ed) editPartyDef(ed); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (dl) deletePartyDef(dl); } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('search-et-list').addEventListener('input', renderExpTypes); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-save-exp-type').addEventListener('click', saveExpType); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-cancel-et-edit').addEventListener('click', cancelExpEdit); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('et-list').addEventListener('click', e => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { const ed = e.target.getAttribute('data-edit-et'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { const dl = e.target.getAttribute('data-del-et'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (ed !== null) editExpType(Number(ed)); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (dl !== null) deleteExpType(Number(dl)); } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('open-cash').addEventListener('input', calcOpeningPreview); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('search-ob-item').addEventListener('input', () => populateObItemSelect()); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('search-ob-party').addEventListener('input', () => populateObPartySelect()); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-set-item-ob').addEventListener('click', setItemOpening); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-set-party-ob').addEventListener('click', setPartyOpening); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-commit-ob').addEventListener('click', commitOpeningBalances); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('inv-barcode').addEventListener('change', pickByBarcode); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('search-inv-item').addEventListener('input', () => { populateInvItemSelect(); fillItemDefaults(); }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('inv-item').addEventListener('change', fillItemDefaults); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-add-inv-line').addEventListener('click', addInvLine); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('inv-lines').addEventListener('click', e => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { const idx = e.target.getAttribute('data-del'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (idx !== null) { invLines.splice(Number(idx), 1); renderInvLines(); } } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('pay-cash').addEventListener('click', () => setPayMode('cash')); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('pay-credit').addEventListener('click', () => setPayMode('credit')); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('search-inv-party').addEventListener('input', populateInvPartySelect); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-post-inv').addEventListener('click', postInvoice); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('search-exp-type').addEventListener('input', renderExpenseScreen); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-post-exp').addEventListener('click', postExpense); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-post-draw').addEventListener('click', postDraw); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('vch-type').addEventListener('change', renderVoucherParties); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('search-vch-party').addEventListener('input', renderVoucherParties); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('vch-party').addEventListener('change', showPartyBalance); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-post-vch').addEventListener('click', postVoucher); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('manage-entries-list').addEventListener('click', e => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { const ed = e.target.getAttribute('data-edit-je'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { const dl = e.target.getAttribute('data-del-je'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (ed) openEditEntry(ed); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (dl) deleteEntry(dl); } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-cancel-je-edit').addEventListener('click', () => { document.getElementById('edit-entry-box').style.display = 'none'; }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-save-je-edit').addEventListener('click', saveEntryEdit); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-dl-rep').addEventListener('click', downloadCurrentReport); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-open-cp').addEventListener('click', openPasswordChange); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-add-user').addEventListener('click', addUser); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('users-list').addEventListener('click', e => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { const u = e.target.getAttribute('data-del-usr'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (u && confirm('حذف المستخدم "' + u + '"؟')) { } catch (err) { console.error('bindEvents item error:', err); }
-    try { db.users = db.users.filter(x => x.user !== u); } catch (err) { console.error('bindEvents item error:', err); }
-    try { saveDB(); renderUsersList(); toast('تم حذف المستخدم'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { } } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-export-bk').addEventListener('click', exportBackup); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-save-bk-sched').addEventListener('click', saveBackupSchedule); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-dl-auto-snapshot').addEventListener('click', downloadAutoSnapshot); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('bk-file').addEventListener('change', importBackup); } catch (err) { console.error('bindEvents item error:', err); }
-    try { document.getElementById('btn-reset-db').addEventListener('click', () => { } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (!confirm('تصفير كافة البيانات والبدء من جديد بقاعدة بيانات فارغة؟')) return; } catch (err) { console.error('bindEvents item error:', err); }
-    try { const keepAdmin = currentUser && currentUser.role === 'admin' ? Object.assign({}, currentUser) : null; } catch (err) { console.error('bindEvents item error:', err); }
-    try { db = defaultDB(); } catch (err) { console.error('bindEvents item error:', err); }
-    try { if (keepAdmin) { } catch (err) { console.error('bindEvents item error:', err); }
-    try { db.users.push(keepAdmin); } catch (err) { console.error('bindEvents item error:', err); }
-    try { db.adminCreated = true; } catch (err) { console.error('bindEvents item error:', err); }
-    try { } } catch (err) { console.error('bindEvents item error:', err); }
-    try { saveDB(); } catch (err) { console.error('bindEvents item error:', err); }
-    try { updateCreateAdminUI(); } catch (err) { console.error('bindEvents item error:', err); }
-    try { toast('✓ تم تصفير قاعدة البيانات بالكامل'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { navStack = ['home']; renderScreen('home'); } catch (err) { console.error('bindEvents item error:', err); }
-    try { }); } catch (err) { console.error('bindEvents item error:', err); }
-    try { setInterval(() => runAutoBackup('timer'), 60000); } catch (err) { console.error('bindEvents item error:', err); }
+    saveDB();
+    updateCreateAdminUI();
+    toast('✓ تم تصفير قاعدة البيانات بالكامل');
+    navStack = ['home']; renderScreen('home');
+    });
+  } catch (err) { console.error('bindEvents error:', err); }
+  try {
+    setInterval(() => runAutoBackup('timer'), 60000);
+  } catch (err) { console.error('bindEvents error:', err); }
 }
 
-
-  // --- v2.7 Enhancements: Store Info, Multi-Currency, Granular KPIs & Receipt Reprint ---
-  window.daftariV27 = {
-    version: '2.7',
-    currencies: ['YER', 'SAR', 'USD'],
-    getStoreName() {
-      return (db && db.storeName) ? db.storeName : 'دفتري المحاسبي';
-    },
-    setStoreName(name) {
-      if (!db) return;
-      db.storeName = (name || '').trim() || 'دفتري المحاسبي';
-      saveDB();
-    },
-    getCurrency() {
-      return (db && db.currency) ? db.currency : 'YER';
-    },
-    setCurrency(curr) {
-      if (!db || !curr) return;
-      db.currency = curr;
-      saveDB();
-      try { if (typeof refreshHome === 'function') refreshHome(); } catch (e) {}
-    },
-    printReceipt(entryId) {
-      try {
-        const entry = db && Array.isArray(db.entries)
-          ? db.entries.find(x => String(x.id) === String(entryId))
-          : null;
-        const store = this.getStoreName();
-        const curr = this.getCurrency();
-        const win = window.open('', '_blank', 'width=420,height=600');
-        if (!win) {
-          toast('يرجى السماح بالنوافذ المنبثقة لطباعة الإيصال');
-          return;
-        }
-        const details = entry
-          ? `<p><b>رقم القيد:</b> ${entry.id || ''}</p><p><b>التاريخ:</b> ${entry.date || ''}</p><p><b>البيان:</b> ${entry.note || entry.type || ''}</p><p><b>المبلغ:</b> ${entry.amount || 0} ${entry.currency || curr}</p>`
-          : `<p><b>العملة المعتمدة:</b> ${curr}</p><p><b>تاريخ الطباعة:</b> ${todayStr()}</p>`;
-        win.document.write(`<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>إيصال — ${store}</title><style>body{font-family:tahoma,sans-serif;padding:20px;line-height:1.7}h2{margin-top:0;border-bottom:1px dashed #999;padding-bottom:8px}</style></head><body><h2>${store}</h2>${details}<hr><button onclick="window.print()">طباعة</button></body></html>`);
-        win.document.close();
-      } catch (e) {
-        console.error('printReceipt error:', e);
-      }
-    }
-  };
-
-  try { loadDB(); } catch (e) { console.error('loadDB error:', e); }
-  try { bindEvents(); } catch (e) { console.error('bindEvents error:', e); }
+  loadDB();
+  bindEvents();
 })();
 </script>
 </body>
