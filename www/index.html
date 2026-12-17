@@ -2517,7 +2517,10 @@
     }
     if (t.id === 'btn-toggle-create-admin' || (t.closest && t.closest('#btn-toggle-create-admin'))) {
       const f = document.getElementById('create-admin-form');
-      if (f) f.style.display = f.style.display === 'none' ? 'block' : 'none';
+      if (f) {
+        const isHidden = window.getComputedStyle(f).display === 'none' || f.style.display === 'none';
+        f.style.display = isHidden ? 'block' : 'none';
+      }
       return;
     }
     if (t.id === 'btn-submit-create-admin' || (t.closest && t.closest('#btn-submit-create-admin'))) {
@@ -2542,6 +2545,29 @@
       return;
     }
   });
+
+
+  (function attachAdminToggleFallback() {
+    let lastToggleAt = 0;
+    function toggleAdminForm(ev) {
+      const now = Date.now();
+      if (now - lastToggleAt < 350) return;
+      lastToggleAt = now;
+      const f = document.getElementById('create-admin-form');
+      if (!f) return;
+      const hidden = window.getComputedStyle(f).display === 'none' || f.style.display === 'none';
+      f.style.display = hidden ? 'block' : 'none';
+      if (ev && ev.cancelable) {
+        try { ev.preventDefault(); } catch (e) {}
+      }
+    }
+    document.addEventListener('touchend', function(ev) {
+      const t = ev.target;
+      if (t && (t.id === 'btn-toggle-create-admin' || (t.closest && t.closest('#btn-toggle-create-admin')))) {
+        toggleAdminForm(ev);
+      }
+    }, { passive: false });
+  })();
 
 })();
 </script>
