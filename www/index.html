@@ -311,6 +311,12 @@
       <div class="kpi profit"><span class="ico">📈</span><small>الربح اليومي</small><b id="kpi-daily-profit">0</b></div>
     </div>
 
+        <div class="kpi-grid-3" id="kpi-grid-extra">
+      <div class="kpi"><span class="ico">🚚</span><small>الموردون</small><b id="kpi-ap">0</b></div>
+      <div class="kpi"><span class="ico">📦</span><small>المخزون</small><b id="kpi-inv-val">0</b></div>
+      <div class="kpi profit"><span class="ico">💎</span><small>صافي الربح</small><b id="kpi-net-profit">0</b></div>
+    </div>
+
     <div id="de-status-banner" class="de-banner de-ok">
       <span id="de-status-text">✓ القيد المزدوج متوازن (0)</span>
       <span style="font-size:11px; text-decoration:underline;">الميزان</span>
@@ -657,6 +663,8 @@
     <button type="button" class="menu-btn" data-target="rep_is"><span class="m-left">📈 قائمة الدخل (الأرباح والخسائر)</span><span>‹</span></button>
     <button type="button" class="menu-btn" data-target="rep_bs"><span class="m-left">🏛️ قائمة المركز المالي</span><span>‹</span></button>
     <button type="button" class="menu-btn" data-target="rep_ledger"><span class="m-left">📑 سجل القيود المزدوجة والحركات</span><span>‹</span></button>
+        <button type="button" class="menu-btn" data-target="rep_item_stmt"><span class="m-left">📦 كشف حركة صنف تفصيلي</span><span>‹</span></button>
+    <button type="button" class="menu-btn" data-target="rep_party_stmt"><span class="m-left">🤝 كشف حساب عميل / مورد</span><span>‹</span></button>
     <button type="button" class="menu-btn" data-target="rep_aging"><span class="m-left">⏳ أعمار الديون</span><span>‹</span></button>
   </div>
 </div>
@@ -665,7 +673,7 @@
   <header>
     <button type="button" class="hdr-btn btn-back">‹ رجوع</button>
     <h1 id="rep-title">تقرير</h1>
-    <button id="btn-dl-rep" type="button" class="hdr-btn">⬇ تنزيل</button>
+    <div style="display:flex;gap:4px;"><button id="btn-print-rep" type="button" class="hdr-btn">🖨️ طباعة</button><button id="btn-dl-rep" type="button" class="hdr-btn">⬇ تنزيل</button></div>
   </header>
   <div class="container"><div class="card" id="rep-body"></div></div>
 </div>
@@ -674,6 +682,19 @@
 <div id="scr-set" class="screen">
   <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>الإعدادات والصلاحيات</h1><span></span></header>
   <div class="container">
+    <div class="card">
+      <div class="card-title">🏪 بيانات المنشأة والعملة (v2.7)</div>
+      <label>اسم المتجر / المنشأة</label>
+      <input id="set-store-name" placeholder="مثال: مؤسسة دفتري التجارية" />
+      <label>العملة المعتمدة</label>
+      <select id="set-currency">
+        <option value="YER">ريال يمني (YER)</option>
+        <option value="SAR">ريال سعودي (SAR)</option>
+        <option value="USD">دولار أمريكي (USD)</option>
+      </select>
+      <button id="btn-save-store-cfg" type="button" class="btn secondary">حفظ بيانات المنشأة والعملة</button>
+    </div>
+
     <button id="btn-open-cp" type="button" class="menu-btn"><span class="m-left">🔑 تغيير كلمة المرور / الرمز</span><span>‹</span></button>
     <button type="button" class="menu-btn" data-target="set_users"><span class="m-left">👥 المستخدمون والصلاحيات التفصيلية</span><span>‹</span></button>
     <button type="button" class="menu-btn" data-target="set_backup"><span class="m-left">💾 النسخ الاحتياطي التلقائي واليدوي</span><span>‹</span></button>
@@ -2363,8 +2384,165 @@
   } catch (err) { console.error('bindEvents error:', err); }
 }
 
-  loadDB();
-  bindEvents();
+
+  function getStoreTitle() {
+    return (db && db.storeName && String(db.storeName).trim()) ? String(db.storeName).trim() : 'دفتري المحاسبي';
+  }
+  function getCurrCode() {
+    return (db && db.currency) ? db.currency : 'YER';
+  }
+
+  const origRefreshHome = refreshHome;
+  refreshHome = function() {
+    origRefreshHome();
+    const allBal = computeBalances();
+    const netProfit = (allBal.sales - allBal.salesReturns) - allBal.cogs - allBal.expenses;
+    const apEl = document.getElementById('kpi-ap');
+    const invEl = document.getElementById('kpi-inv-val');
+    const npEl = document.getElementById('kpi-net-profit');
+    if (apEl) apEl.textContent = fmt(allBal.suppliers);
+    if (invEl) invEl.textContent = fmt(allBal.inventory);
+    if (npEl) npEl.textContent = fmt(netProfit);
+    const stName = getStoreTitle();
+    document.querySelectorAll('#scr-home header h1, #scr-login header h1').forEach(h => {
+      h.textContent = '📒 ' + stName;
+    });
+  };
+
+  function showItemStatement() {
+    const f = getReportFilters();
+    const itemsHtml = db.items.map(it => {
+      const moves = [];
+      db.entries.forEach(e => {
+        if (e.date < f.from || e.date > f.to) return;
+        if (e.meta && Array.isArray(e.meta.items)) {
+          e.meta.items.forEach(l => {
+            if (l.code === it.code) {
+              moves.push('<tr><td>' + e.date + '</td><td>' + e.desc + '</td><td>' + fmt(l.qty) + '</td><td class="num">' + fmt(l.price) + '</td></tr>');
+            }
+          });
+        }
+      });
+      return '<div style="margin-bottom:14px;"><b>📦 ' + it.name + ' (' + it.code + ')</b> — الرصيد الحالي: <b>' + fmt(it.qty) + ' ' + it.unit + '</b> | متوسط التكلفة: <b>' + fmt(it.avgCost) + ' ' + getCurrCode() + '</b>' +
+        (moves.length
+          ? '<table><thead><tr><th>التاريخ</th><th>العملية</th><th>الكمية</th><th>السعر</th></tr></thead><tbody>' + moves.join('') + '</tbody></table>'
+          : '<div style="font-size:12px;color:var(--muted);margin-top:4px;">لا توجد حركات مسجلة في الفترة المحددة</div>') +
+        '</div>';
+    }).join('');
+    document.getElementById('rep-title').textContent = 'كشف حركة الأصناف';
+    document.getElementById('rep-body').innerHTML = itemsHtml || '<p>لا توجد أصناف معرّفة.</p>';
+    currentReportText = document.getElementById('rep-body').innerText;
+    pushNav('report-view');
+  }
+
+  function showPartyStatement() {
+    const f = getReportFilters();
+    const partyHtml = db.parties.map(pt => {
+      const txRows = [];
+      db.entries.forEach(e => {
+        if (e.date < f.from || e.date > f.to) return;
+        const related = (e.meta && e.meta.partyId === pt.id) || e.lines.some(l => l.subId === pt.id);
+        if (related) {
+          const amt = e.lines.reduce((s, l) => Math.max(s, Number(l.debit || 0), Number(l.credit || 0)), 0);
+          txRows.push('<tr><td>' + e.date + '</td><td>' + e.desc + '</td><td class="num">' + fmt(amt) + '</td></tr>');
+        }
+      });
+      return '<div style="margin-bottom:14px;"><b>🤝 ' + pt.name + '</b> (' + (pt.type === 'customer' ? 'عميل' : 'مورد') + ') — الرصيد: <b>' + fmt(pt.balance) + ' ' + getCurrCode() + '</b>' +
+        (txRows.length
+          ? '<table><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th></tr></thead><tbody>' + txRows.join('') + '</tbody></table>'
+          : '<div style="font-size:12px;color:var(--muted);margin-top:4px;">لا توجد قيود في الفترة المحددة</div>') +
+        '</div>';
+    }).join('');
+    document.getElementById('rep-title').textContent = 'كشف حساب العملاء والموردين';
+    document.getElementById('rep-body').innerHTML = partyHtml || '<p>لا يوجد عملاء أو موردون مسجلون.</p>';
+    currentReportText = document.getElementById('rep-body').innerText;
+    pushNav('report-view');
+  }
+
+  const origOpenSubScreen = openSubScreen;
+  openSubScreen = function(target) {
+    if (target === 'rep_item_stmt') {
+      if (!hasPerm('rep_ledger')) return toast('⛔ غير مصرح لك بعرض التقارير');
+      return showItemStatement();
+    }
+    if (target === 'rep_party_stmt') {
+      if (!hasPerm('rep_ledger')) return toast('⛔ غير مصرح لك بعرض التقارير');
+      return showPartyStatement();
+    }
+    return origOpenSubScreen(target);
+  };
+
+  function printCurrentReport() {
+    const title = document.getElementById('rep-title').textContent || 'تقرير';
+    const bodyHtml = document.getElementById('rep-body').innerHTML || '';
+    const win = window.open('', '_blank', 'width=480,height=640');
+    if (!win) return toast('يرجى السماح بالنوافذ المنبثقة للطباعة');
+    win.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>' + title + '</title><style>body{font-family:tahoma,sans-serif;padding:18px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #ccc;padding:6px;text-align:right}</style></head><body><h3>' + getStoreTitle() + ' — ' + title + '</h3>' + bodyHtml + '<br><button onclick="window.print()">طباعة</button></body></html>');
+    win.document.close();
+  }
+
+  function bindV27Controls() {
+    const stInp = document.getElementById('set-store-name');
+    const crSel = document.getElementById('set-currency');
+    if (stInp && db) stInp.value = getStoreTitle();
+    if (crSel && db) crSel.value = getCurrCode();
+
+    const saveCfgBtn = document.getElementById('btn-save-store-cfg');
+    if (saveCfgBtn) {
+      saveCfgBtn.addEventListener('click', () => {
+        if (!db) return;
+        db.storeName = (document.getElementById('set-store-name').value || '').trim() || 'دفتري المحاسبي';
+        db.currency = document.getElementById('set-currency').value || 'YER';
+        saveDB();
+        refreshHome();
+        toast('✓ تم حفظ بيانات المنشأة والعملة');
+      });
+    }
+    const prBtn = document.getElementById('btn-print-rep');
+    if (prBtn) {
+      prBtn.addEventListener('click', printCurrentReport);
+    }
+  }
+
+  try { loadDB(); } catch (e) { console.error('loadDB error:', e); }
+  try { bindEvents(); } catch (e) { console.error('bindEvents error:', e); }
+  try { bindV27Controls(); } catch (e) { console.error('bindV27Controls error:', e); }
+
+  document.addEventListener('click', function(ev) {
+    const t = ev.target;
+    if (!t) return;
+    if (t.id === 'btn-do-login' || (t.closest && t.closest('#btn-do-login'))) {
+      if (typeof doLogin === 'function') doLogin();
+      return;
+    }
+    if (t.id === 'btn-toggle-create-admin' || (t.closest && t.closest('#btn-toggle-create-admin'))) {
+      const f = document.getElementById('create-admin-form');
+      if (f) f.style.display = f.style.display === 'none' ? 'block' : 'none';
+      return;
+    }
+    if (t.id === 'btn-submit-create-admin' || (t.closest && t.closest('#btn-submit-create-admin'))) {
+      if (typeof createFirstAdmin === 'function') createFirstAdmin();
+      return;
+    }
+    const tile = t.closest ? t.closest('#scr-home .tile[data-target]') : null;
+    if (tile) {
+      const target = tile.getAttribute('data-target');
+      if (target && typeof openSubScreen === 'function') openSubScreen(target);
+      return;
+    }
+    const backBtn = t.closest ? t.closest('.btn-back') : null;
+    if (backBtn && typeof goBack === 'function') {
+      goBack();
+      return;
+    }
+    const menuBtn = t.closest ? t.closest('.menu-btn[data-target]') : null;
+    if (menuBtn) {
+      const target = menuBtn.getAttribute('data-target');
+      if (target && typeof openSubScreen === 'function') openSubScreen(target);
+      return;
+    }
+  });
+
 })();
 </script>
 </body>
