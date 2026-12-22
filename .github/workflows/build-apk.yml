@@ -16,15 +16,19 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - name: Prepare webDir
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
       - name: Install Capacitor & Generate Android Project
         run: |
           npm install
           npx cap add android
-          npx cap copy android
+          npx cap sync android
       - name: Add Permissions to AndroidManifest
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-permission android:name="android.permission.READ_CONTACTS" \/>\n    <application/' "$MANIFEST"
+          sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-permission android:name="android.permission.READ_CONTACTS" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" \/>\n    <application/' "$MANIFEST"
       - name: Build Debug APK
         run: |
           cd android
@@ -33,5 +37,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Daftari-Accounting-APK-v2.6
+          name: Daftari-Accounting-APK-v3.0-Pro
           path: android/app/build/outputs/apk/debug/app-debug.apk
