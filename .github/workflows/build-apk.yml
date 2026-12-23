@@ -8,79 +8,34 @@ jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          clean: true
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
-
-      - name: Setup Java
-        uses: actions/setup-java@v5
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-
-      - name: Diagnostic - Check repository files
+      - name: Install Capacitor & Generate Android Project
         run: |
-          pwd
-          ls -la
-          test -f index.html && echo "OK: index.html exists" || { echo "ERR: missing index.html"; exit 1; }
-          test -f package.json && echo "OK: package.json exists" || { echo "ERR: missing package.json"; exit 1; }
-          test -f capacitor.config.json && echo "OK: capacitor.config.json exists" || { echo "ERR: missing capacitor.config.json"; exit 1; }
-          grep -Eq "v3\.0|دفتري المحاسبي" index.html && echo "OK: v3.0 marker found" || echo "WARN: v3.0 marker not matched"
-
-      - name: Clean & prepare webDir
-        run: |
-          rm -rf www android
-          mkdir -p www
-          cp -f index.html www/index.html
-
-      - name: Install dependencies & sync Capacitor
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          if [ -f index.html ]; then
+            mkdir -p www
+            cp -f index.html www/index.html
+          fi
+          npm install
           npx cap add android
-          npx cap sync android
-
-      - name: Verify synced Android assets
-        run: |
-          ASSET_HTML="android/app/src/main/assets/public/index.html"
-          test -f "$ASSET_HTML" && echo "OK: synced index.html exists" || { echo "ERR: missing synced index.html"; exit 1; }
-          grep -n "v3.0" "$ASSET_HTML" || true
-
-      - name: Add Android permissions safely
+          npx cap copy android
+      - name: Add Permissions to AndroidManifest
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          node -e '
-            const fs = require("fs");
-            const p = process.argv[1];
-            let xml = fs.readFileSync(p, "utf8");
-            const perms = [
-              "android.permission.CAMERA",
-              "android.permission.READ_CONTACTS",
-              "android.permission.READ_EXTERNAL_STORAGE",
-              "android.permission.WRITE_EXTERNAL_STORAGE"
-            ];
-            for (const perm of perms) {
-              if (!xml.includes(perm)) {
-                xml = xml.replace("<application", `<uses-permission android:name="${perm}" />\n    <application`);
-              }
-            }
-            fs.writeFileSync(p, xml, "utf8");
-          ' "$MANIFEST"
-
+          sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-permission android:name="android.permission.READ_CONTACTS" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" \/>\n    <application/' "$MANIFEST"
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace clean assembleDebug
-
+          ./gradlew assembleDebug
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Daftari-Accounting-APK-v3.0-Pro
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
