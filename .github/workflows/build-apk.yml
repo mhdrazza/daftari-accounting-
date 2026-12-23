@@ -16,15 +16,26 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Install Capacitor & Generate Android Project
+      - name: Prepare Web Assets & Install Dependencies
         run: |
+          rm -rf www android
+          if [ -f index.html ]; then
+            mkdir -p www
+            cp -f index.html www/index.html
+          fi
           npm install
+      - name: Sync Capacitor Android Project
+        run: |
           npx cap add android
-          npx cap copy android
+          npx cap sync android
+          echo "=== Verifying synced index.html ==="
+          grep -oE "v3\.0|create-admin-section|CapacitorSQLite" android/app/src/main/assets/public/index.html | head -n 8 || true
       - name: Add Permissions to AndroidManifest
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-permission android:name="android.permission.READ_CONTACTS" \/>\n    <application/' "$MANIFEST"
+          if [ -f "$MANIFEST" ]; then
+            sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-permission android:name="android.permission.READ_CONTACTS" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" \/>\n    <application/' "$MANIFEST"
+          fi
       - name: Build Debug APK
         run: |
           cd android
@@ -33,5 +44,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Daftari-Accounting-APK-v2.6
+          name: Daftari-Accounting-APK-v3.0-Pro
           path: android/app/build/outputs/apk/debug/app-debug.apk
