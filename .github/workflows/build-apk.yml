@@ -1,4 +1,4 @@
-name: Build Android APK (v3.0 Pro)
+name: Build Android APK
 on:
   push:
     branches: [ main, master ]
@@ -12,84 +12,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-
-      - name: Diagnostic File & Version Check
+      - name: Install Capacitor & Generate Android Project
         run: |
-          echo "=== Repository root files ==="
-          ls -la
-          MISSING=0
-          for f in index.html package.json capacitor.config.json; do
-            if [ -f "$f" ]; then
-              echo "[OK] $f ($(wc -c < "$f") bytes)"
-            else
-              echo "[MISSING] $f"
-              MISSING=1
-            fi
-          done
-          if [ "$MISSING" -ne 0 ]; then
-            echo "ERROR: One or more required files are missing from repository root."
-            exit 1
-          fi
-          echo "=== Checking v3.0 markers in index.html ==="
-          grep -nE "v3\.0|create-admin-section|CapacitorSQLite" index.html | head -n 10 || echo "[WARN] No v3.0/SQLite markers found in index.html"
-
-      - name: Prepare www & Install Dependencies
-        run: |
-          rm -rf www android
-          mkdir -p www
-          cp -f index.html www/index.html
-          echo "[OK] Copied index.html -> www/index.html ($(wc -c < www/index.html) bytes)"
-          npm install --no-audit --no-fund
-
-      - name: Sync Capacitor Android Project
-        run: |
+          npm install
           npx cap add android
-          npx cap sync android
-          TARGET_HTML="android/app/src/main/assets/public/index.html"
-          if [ -f "$TARGET_HTML" ]; then
-            echo "[OK] Synced $TARGET_HTML ($(wc -c < "$TARGET_HTML") bytes)"
-            grep -nE "v3\.0|create-admin-section|CapacitorSQLite" "$TARGET_HTML" | head -n 10 || echo "[WARN] Markers missing in synced assets"
-          else
-            echo "[ERROR] Missing synced $TARGET_HTML"
-            exit 1
-          fi
-
-      - name: Add Permissions to AndroidManifest safely
+          npx cap copy android
+      - name: Add Permissions to AndroidManifest
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          manifest = Path("android/app/src/main/AndroidManifest.xml")
-          if not manifest.exists():
-              raise SystemExit("[ERROR] AndroidManifest.xml not found")
-          text = manifest.read_text(encoding="utf-8")
-          perms = [
-              "android.permission.CAMERA",
-              "android.permission.READ_CONTACTS",
-              "android.permission.READ_EXTERNAL_STORAGE",
-              "android.permission.WRITE_EXTERNAL_STORAGE",
-          ]
-          missing = [f'    <uses-permission android:name="{p}" />' for p in perms if p not in text]
-          if missing and "<application" in text:
-              block = "\n".join(missing) + "\n"
-              text = text.replace("<application", block + "<application", 1)
-              manifest.write_text(text, encoding="utf-8")
-              print("[OK] Added missing permissions:", ", ".join(missing))
-          else:
-              print("[OK] Permissions already present or <application tag not matched")
-          PY
-
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-permission android:name="android.permission.READ_CONTACTS" \/>\n    <application/' "$MANIFEST"
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon clean assembleDebug
-
+          ./gradlew assembleDebug
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Daftari-Accounting-APK-v3.0-Pro
+          name: Daftari-Accounting-APK-v2.6
           path: android/app/build/outputs/apk/debug/app-debug.apk
