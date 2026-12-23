@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APK (v3.0 Pro)
 on:
   push:
     branches: [ main, master ]
@@ -16,31 +16,46 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Prepare Web Assets & Install Dependencies
+      - name: Verify source files & prepare www
         run: |
+          test -f index.html
+          test -f package.json
+          test -f capacitor.config.json
           rm -rf www android
-          if [ -f index.html ]; then
-            mkdir -p www
-            cp -f index.html www/index.html
-          fi
-          npm install
-      - name: Sync Capacitor Android Project
+          mkdir -p www
+          cp -f index.html www/index.html
+          grep -q "v3.0 Pro" www/index.html
+      - name: Install dependencies & sync Capacitor Android
         run: |
+          npm install --no-audit --no-fund
           npx cap add android
           npx cap sync android
-          echo "=== Verifying synced index.html ==="
-          grep -oE "v3\.0|create-admin-section|CapacitorSQLite" android/app/src/main/assets/public/index.html | head -n 8 || true
-      - name: Add Permissions to AndroidManifest
+          TARGET_HTML="android/app/src/main/assets/public/index.html"
+          test -f "$TARGET_HTML"
+          grep -nE "v3\.0 Pro|create-admin-section|CapacitorSQLite" "$TARGET_HTML"
+      - name: Add Permissions to AndroidManifest safely
         run: |
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          if [ -f "$MANIFEST" ]; then
-            sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-permission android:name="android.permission.READ_CONTACTS" \/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" \/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" \/>\n    <application/' "$MANIFEST"
-          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          text = manifest.read_text(encoding="utf-8")
+          perms = [
+              "android.permission.CAMERA",
+              "android.permission.READ_CONTACTS",
+              "android.permission.READ_EXTERNAL_STORAGE",
+              "android.permission.WRITE_EXTERNAL_STORAGE",
+          ]
+          missing = [f'    <uses-permission android:name="{p}" />' for p in perms if p not in text]
+          if missing and "<application" in text:
+              block = "\n".join(missing) + "\n"
+              text = text.replace("<application", block + "<application", 1)
+              manifest.write_text(text, encoding="utf-8")
+          PY
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --no-daemon clean assembleDebug
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
