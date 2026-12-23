@@ -65,24 +65,6 @@
     .chk-row input { width:16px; height:16px; margin:0; }
     .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#0f172a; color:#fff; padding:10px 18px; border-radius:24px; font-size:13px; font-weight:600; z-index:1000; display:none; max-width:90%; text-align:center; }
     .receipt-box { border:1.5px dashed var(--primary); border-radius:12px; padding:12px; background:#f8fafc; font-size:12.5px; line-height:1.8; }
-    .num, .kpi b, td.num, th.num, input[type="number"] { font-variant-numeric: tabular-nums; }
-    .kpi .delta { display:block; font-size:10px; color:var(--muted); margin-top:2px; }
-    .audit-chip { display:inline-block; font-size:10px; padding:1px 6px; border-radius:6px; background:var(--primary-light); color:var(--primary); font-weight:700; }
-    .lock-banner { background:#fef3c7; color:#92400e; border:1px solid #f59e0b; border-radius:12px; padding:9px 12px; font-size:12px; font-weight:700; margin-bottom:10px; display:none; }
-    html[data-theme="dark"] {
-      --bg:#0b1412; --surface:#12201d; --ink:#e6f1ee; --muted:#9ab0aa;
-      --primary:#1fb69a; --primary-dark:#0b5d4e; --primary-light:#17332d;
-      --accent:#f59e0b; --danger:#f87171; --danger-light:#2a1416;
-      --success:#34d399; --success-light:#102b23; --border:#233b35;
-      --shadow:0 4px 16px rgba(0,0,0,0.35);
-    }
-    html[data-theme="dark"] input, html[data-theme="dark"] select { background:#0f1b18; color:var(--ink); border-color:var(--border); }
-    html[data-theme="dark"] .search-inp { background:#132420; }
-    html[data-theme="dark"] .modal-card { background:var(--surface); color:var(--ink); border:1px solid var(--border); }
-    html[data-theme="dark"] .guide-step, html[data-theme="dark"] .perm-group, html[data-theme="dark"] .receipt-box, html[data-theme="dark"] #je-edit-details { background:#0f1b18; }
-    html[data-theme="dark"] .seg button { background:#0f1b18; color:var(--primary); }
-    html[data-theme="dark"] .seg button.on { background:var(--primary); color:#07241e; }
-    html[data-theme="dark"] tr.tot td { background:#17332d; }
     @media print { body * { visibility:hidden; } #receipt-modal, #receipt-modal * { visibility:visible; } #receipt-modal { position:static; background:#fff; } .no-print { display:none !important; } }
   </style>
 </head>
@@ -98,13 +80,12 @@
 <div id="exit-modal" class="modal-backdrop"><div class="modal-card" style="text-align:center;"><div style="font-size:36px;margin-bottom:8px;">🚪</div><h3 style="margin:0 0 6px;">الخروج من التطبيق</h3><p style="font-size:13px;color:var(--muted);margin:0 0 16px;">هل تريد الاستمرار في العمل أم الخروج من «دفتري المحاسبي»؟</p><div class="row2"><button id="btn-stay-app" type="button" class="btn secondary" style="margin:0;">الاستمرار</button><button id="btn-exit-app" type="button" class="btn danger" style="margin:0;">خروج من التطبيق</button></div></div></div>
 <div id="guide-modal" class="modal-backdrop"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="margin:0;color:var(--primary);font-size:16px;">📖 دليل البدء السريع في دفتري المحاسبي</h3><button id="btn-close-guide-x" type="button" class="hdr-btn" style="background:var(--primary-light);color:var(--primary);">✕</button></div><p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;">اتبع التسلسل التالي عند بدء استخدام التطبيق:</p><div class="guide-step"><div class="guide-num">1</div><div style="font-size:12.5px;"><b>تهيئة الحسابات:</b> عرّف الأصناف والعملاء والموردين وبنود المصروفات.</div></div><div class="guide-step"><div class="guide-num">2</div><div style="font-size:12.5px;"><b>الأرصدة الافتتاحية:</b> حدّث الصندوق والمخزون والأطراف ثم اعتمد القيد.</div></div><div class="guide-step"><div class="guide-num">3</div><div style="font-size:12.5px;"><b>العمليات المحاسبية:</b> فواتير، مصروفات، مسحوبات، سندات، وإشعارات.</div></div><div class="guide-step"><div class="guide-num">4</div><div style="font-size:12.5px;"><b>التقارير:</b> كشوفات الحسابات، قائمة الأصناف، وتعديل/إلغاء القيود.</div></div><label class="chk-row" style="margin-top:10px;"><input type="checkbox" id="chk-hide-guide" /> عدم إظهار هذا الدليل تلقائياً عند الدخول</label><button id="btn-close-guide" type="button" class="btn">فهمت، ابدأ العمل الآن</button></div></div>
 <div id="quick-add-modal" class="modal-backdrop"><div class="modal-card"><h3 id="qa-title" style="margin:0 0 10px;color:var(--primary);font-size:15px;">إضافة سريعة</h3><div id="qa-body"></div><div class="row2" style="margin-top:12px;"><button id="btn-qa-cancel" type="button" class="btn secondary" style="margin:0;">إلغاء</button><button id="btn-qa-save" type="button" class="btn" style="margin:0;">حفظ واختيار</button></div></div></div>
-<div id="contacts-modal" class="modal-backdrop"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="margin:0;color:var(--primary);font-size:15px;">📇 استيراد من سجل الأسماء</h3><button id="btn-close-contacts" type="button" class="hdr-btn" style="background:var(--primary-light);color:var(--primary);">✕</button></div><input id="contacts-search" class="search-inp" placeholder="🔍 ابحث بالاسم أو الرقم..." /><div id="contacts-list" style="max-height:240px;overflow-y:auto;font-size:12.5px;"></div><div style="border-top:1px dashed var(--border);margin-top:10px;padding-top:10px;"><b style="font-size:12px;color:var(--primary);">أو أضف جهة اتصال محلية للاستخدام السريع:</b><div class="row2"><div><label>الاسم</label><input id="new-ct-name" /></div><div><label>الهاتف</label><input id="new-ct-phone" type="tel" /></div></div><button id="btn-save-local-contact" type="button" class="btn sm secondary" style="margin-top:8px;width:100%;">+ حفظ في دفتر الأسماء</button></div></div></div>
 <div id="receipt-modal" class="modal-backdrop"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="margin:0;color:var(--primary);font-size:15px;">🧾 إشعار / فاتورة العملية</h3><button id="btn-close-receipt" type="button" class="hdr-btn no-print" style="background:var(--primary-light);color:var(--primary);">✕</button></div><div id="receipt-content" class="receipt-box"></div><div class="no-print" style="margin-top:12px;"><button id="btn-save-receipt-pdf" type="button" class="btn" style="margin:0;">📄 حفظ بصيغة PDF</button><div id="receipt-path-hint" style="font-size:11px;color:var(--muted);text-align:center;margin-top:6px;"></div></div></div></div>
 
 <div id="scr-login" class="screen active">
   <header><h1>📒 دفتري المحاسبي</h1><span></span></header>
   <div class="container">
-    <div class="card" style="text-align:center;padding:20px 16px;"><div style="width:60px;height:60px;border-radius:18px;background:var(--primary-light);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:8px;">📒</div><h2 style="margin:0 0 4px;color:var(--primary);font-size:20px;">دفتري المحاسبي (v3.0)</h2><p style="margin:0;font-size:12.5px;color:var(--muted);">نظام محاسبي متكامل بالقيد المزدوج والجرد المستمر</p></div>
+    <div class="card" style="text-align:center;padding:20px 16px;"><div style="width:60px;height:60px;border-radius:18px;background:var(--primary-light);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:8px;">📒</div><h2 style="margin:0 0 4px;color:var(--primary);font-size:20px;">دفتري المحاسبي (v2.9)</h2><p style="margin:0;font-size:12.5px;color:var(--muted);">نظام محاسبي متكامل بالقيد المزدوج والجرد المستمر</p></div>
     <div class="card">
       <label for="login-user">اسم المستخدم</label><input id="login-user" autocomplete="off" placeholder="أدخل اسم المستخدم" />
       <label for="login-pass">رمز الدخول / كلمة المرور</label><input id="login-pass" type="password" placeholder="أدخل الرمز أو كلمة المرور" />
@@ -132,10 +113,10 @@
   <header><div><h1>📒 دفتري المحاسبي</h1><div id="hdr-store-name" class="hdr-sub"></div></div><div style="display:flex;align-items:center;gap:6px;"><span id="hdr-user" style="font-size:11.5px;"></span><button id="btn-logout" type="button" class="hdr-btn">خروج</button></div></header>
   <div class="container">
     <div class="kpi-grid-4">
-      <div class="kpi" id="kpi-card-cash"><span class="ico">💵</span><small>الصندوق</small><b id="kpi-cash">0</b><span class="delta" id="kpi-cash-meta">نقد متاح</span></div>
-      <div class="kpi" id="kpi-card-ar"><span class="ico">👥</span><small>العملاء</small><b id="kpi-ar">0</b><span class="delta" id="kpi-ar-meta">ذمم مدينة</span></div>
-      <div class="kpi" id="kpi-card-ap"><span class="ico">🏭</span><small>الموردون</small><b id="kpi-ap">0</b><span class="delta" id="kpi-ap-meta">ذمم دائنة</span></div>
-      <div class="kpi profit" id="kpi-card-profit"><span class="ico">📈</span><small>الربح اليومي</small><b id="kpi-daily-profit">0</b><span class="delta" id="kpi-profit-meta">صافي اليوم</span></div>
+      <div class="kpi" id="kpi-card-cash"><span class="ico">💵</span><small>الصندوق</small><b id="kpi-cash">0</b></div>
+      <div class="kpi" id="kpi-card-ar"><span class="ico">👥</span><small>العملاء</small><b id="kpi-ar">0</b></div>
+      <div class="kpi" id="kpi-card-ap"><span class="ico">🏭</span><small>الموردون</small><b id="kpi-ap">0</b></div>
+      <div class="kpi profit" id="kpi-card-profit"><span class="ico">📈</span><small>الربح اليومي</small><b id="kpi-daily-profit">0</b></div>
     </div>
     <div id="de-status-banner" class="de-banner de-ok"><span id="de-status-text">✓ القيد المزدوج متوازن (0)</span><span style="font-size:11px;text-decoration:underline;">الميزان</span></div>
     <div id="onboarding-banner" class="card" style="display:none;background:#eff6ff;border-color:#93c5fd;padding:11px 12px;"><b style="color:#1e40af;font-size:12.5px;">👋 مرحباً بك! قاعدة البيانات فارغة وجاهزة لبياناتك</b></div>
@@ -320,7 +301,6 @@
 <div id="scr-set" class="screen">
   <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>الإعدادات والصلاحيات</h1><span></span></header>
   <div class="container">
-    <button id="btn-toggle-theme" type="button" class="menu-btn"><span class="m-left">🌓 الوضع الليلي / النهاري</span><span id="theme-status-lbl">فاتح</span></button>
     <button id="btn-open-cp" type="button" class="menu-btn"><span class="m-left">🔑 تغيير كلمة المرور</span><span>‹</span></button>
     <button type="button" class="menu-btn" data-target="set_currency"><span class="m-left">💱 إعدادات المتجر والعملة</span><span>‹</span></button>
     <button type="button" class="menu-btn" data-target="set_users"><span class="m-left">👥 المستخدمون والصلاحيات</span><span>‹</span></button>
@@ -378,106 +358,23 @@
 <div id="scr-set_backup" class="screen">
   <header><button type="button" class="hdr-btn btn-back">‹ رجوع</button><h1>النسخ الاحتياطي (SQLite)</h1><span></span></header>
   <div class="container">
-    <div class="card">
-      <div class="card-title"><span>حالة محرك التخزين والأمان</span><span id="bk-engine-badge" style="font-size:11px;padding:2px 8px;border-radius:8px;background:var(--primary-light);color:var(--primary);">جاري الفحص...</span></div>
-      <div style="font-size:11.5px;color:var(--muted);line-height:1.6;">على Android مع Capacitor يتم استخدام <b>SQLite</b> أصلية وحفظ النسخ المرقّمة (آخر 5 نسخ) في <b>Documents/DaftariAccounting</b>. في المتصفح يعمل المحرك تلقائياً بوضع الاحتياطي <b>localStorage</b>.</div>
-    </div>
-    <div class="card"><div class="card-title">1. النسخ الاحتياطي اليدوي (SQLite)</div><label>مسار التخزين المرجعي (مكان حفظ كافة الملفات)</label><div style="display:flex;gap:6px;"><input id="bk-sqlite-path" value="/storage/emulated/0/Download/DaftariAccounting/daftari.sqlite" /><button id="btn-pick-bk-path" type="button" class="btn sm secondary">📂 تحديد</button></div><input type="file" id="bk-path-picker" style="display:none;" webkitdirectory directory /><div class="row2"><button id="btn-export-bk" type="button" class="btn">⬇ حفظ نسخة مرقّمة</button><button id="btn-share-bk" type="button" class="btn secondary">📤 مشاركة آخر نسخة</button></div></div>
-    <div class="card"><div class="card-title">النسخ الاحتياطية المحفوظة (آخر 5)</div><div id="bk-rolling-list" style="font-size:12px;color:var(--muted);">لا توجد نسخ محفوظة بعد.</div></div>
+    <div class="card"><div class="card-title">1. النسخ الاحتياطي اليدوي (SQLite)</div><label>مسار التخزين المرجعي (مكان حفظ كافة الملفات)</label><div style="display:flex;gap:6px;"><input id="bk-sqlite-path" value="/storage/emulated/0/Download/DaftariAccounting/daftari.sqlite" /><button id="btn-pick-bk-path" type="button" class="btn sm secondary">📂 تحديد</button></div><input type="file" id="bk-path-picker" style="display:none;" webkitdirectory directory /><button id="btn-export-bk" type="button" class="btn">⬇ تنزيل نسخة SQLite</button></div>
     <div class="card"><div class="card-title">2. الجدولة التلقائية</div><label>التكرار</label><select id="bk-auto-freq"><option value="off">معطّل</option><option value="daily">يومياً</option><option value="weekly">أسبوعياً</option><option value="on_entry">بعد كل عملية</option></select><label>الوقت</label><input id="bk-auto-time" type="time" value="22:00" /><button id="btn-save-bk-sched" type="button" class="btn secondary">حفظ الجدولة</button><div id="bk-last-info" style="font-size:12px;color:var(--primary);margin-top:10px;"></div><button id="btn-dl-auto-snapshot" type="button" class="btn sm secondary" style="margin-top:8px;display:none;">⬇ تنزيل آخر نسخة تلقائية</button></div>
-    <div class="card"><div class="card-title">3. استرداد نسخة SQLite (مع لقطة أمان تلقائية)</div><input type="file" id="bk-file" accept=".sqlite,.db,.json" /><button id="btn-restore-safety" type="button" class="btn secondary" style="display:none;">↩ استعادة لقطة الأمان السابقة</button></div>
+    <div class="card"><div class="card-title">3. استرداد نسخة SQLite</div><input type="file" id="bk-file" accept=".sqlite,.db,.json" /></div>
   </div>
 </div>
 
 <script>
 (function(){
-  const DB_KEY='daftari_accounting_v30_pro', AUTO_BK_KEY='daftari_auto_backup_snapshot_v30', BK_ROLL_KEY='daftari_backup_rolling_v30', SAFETY_KEY='daftari_pre_restore_safety_v30', THEME_KEY='daftari_theme_v30', CONTACTS_KEY='daftari_local_contacts_v30', BACKUP_DIR='DaftariAccounting', MAX_ROLLING=5;
+  const DB_KEY='daftari_accounting_v29_clean', AUTO_BK_KEY='daftari_auto_backup_snapshot_v27';
   const CURRENCIES={YER:{code:'YER',symbol:'ر.ي',name:'ريال يمني'},SAR:{code:'SAR',symbol:'ر.س',name:'ريال سعودي'},USD:{code:'USD',symbol:'$',name:'دولار أمريكي'}};
   const ALL_PERMS=['kpi_cash','kpi_customers','kpi_suppliers','kpi_profit','setup_coa','setup_items','setup_parties','setup_exp','setup_edit','opening','ops_sale','ops_buy','ops_ret','ops_expense','ops_draw','ops_voucher','ops_edit','rep_tb','rep_is','rep_bs','rep_ledger','rep_aging','set_users','set_backup'];
-  let db=null,currentUser=null,navStack=['login'],invMode='sale',payMode='cash',invLines=[],cameraStream=null,scanInterval=null,lastScanTarget=null,currentReportText='',currentReportRows=[],activeReceipt=null,qaType='',itemSeq=1000,loginAttempts=0,lockUntil=0,contactTarget={nameId:null,phoneId:null};
+  let db=null,currentUser=null,navStack=['login'],invMode='sale',payMode='cash',invLines=[],cameraStream=null,scanInterval=null,lastScanTarget=null,currentReportText='',currentReportRows=[],activeReceipt=null,qaType='',itemSeq=1000;
   const todayStr=()=>new Date().toISOString().slice(0,10);
   const nowStamp=()=>new Date().toISOString().replace('T',' ').slice(0,19);
-  const fileStamp=()=>new Date().toISOString().replace(/[:T]/g,'-').slice(0,19);
-  const round2=n=>Math.round((Number(n||0)+Number.EPSILON)*100)/100;
-  function applyTheme(theme){
-    const t=(theme==='dark')?'dark':'light';
-    document.documentElement.setAttribute('data-theme',t);
-    try{localStorage.setItem(THEME_KEY,t);}catch(_){}
-    const lbl=document.getElementById('theme-status-lbl');
-    if(lbl)lbl.textContent=t==='dark'?'ليلي':'فاتح';
-  }
-  function initTheme(){
-    let saved=null;
-    try{saved=localStorage.getItem(THEME_KEY);}catch(_){}
-    if(!saved&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)saved='dark';
-    applyTheme(saved||'light');
-  }
-  const StorageEngine={
-    sqliteConn:null,
-    getPlugins(){return (window.Capacitor&&window.Capacitor.Plugins)?window.Capacitor.Plugins:{};},
-    async init(){
-      const p=this.getPlugins();
-      if(p.CapacitorSQLite){
-        try{
-          const SQLite=p.CapacitorSQLite;
-          await SQLite.createConnection({database:'daftari_db',encrypted:false,mode:'no-encryption',version:1,readonly:false});
-          await SQLite.open({database:'daftari_db',readonly:false});
-          await SQLite.execute({database:'daftari_db',statements:'PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; CREATE TABLE IF NOT EXISTS kv_store (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT);'});
-          this.sqliteConn=SQLite;
-          return true;
-        }catch(e){console.warn('SQLite fallback:',e);}
-      }
-      return false;
-    },
-    async load(){
-      if(this.sqliteConn){
-        try{const res=await this.sqliteConn.query({database:'daftari_db',statement:'SELECT value FROM kv_store WHERE key=?',values:[DB_KEY]});if(res&&res.values&&res.values[0]&&res.values[0].value)return JSON.parse(res.values[0].value);}catch(e){}
-      }
-      const r=localStorage.getItem(DB_KEY)||localStorage.getItem('daftari_accounting_v29_clean');
-      return r?JSON.parse(r):null;
-    },
-    async save(data){
-      const raw=JSON.stringify(data);
-      try{localStorage.setItem(DB_KEY,raw);}catch(e){}
-      if(this.sqliteConn){
-        try{await this.sqliteConn.run({database:'daftari_db',statement:'INSERT OR REPLACE INTO kv_store (key,value,updated_at) VALUES (?,?,?)',values:[DB_KEY,raw,nowStamp()]});}catch(e){}
-      }
-    },
-    async saveRollingBackup(data,sourceLabel){
-      const p=this.getPlugins(),isNative=!!p.Filesystem;
-      const ext=this.sqliteConn?'sqlite':'json';
-      const fileName='daftari-backup-'+fileStamp()+'.'+ext;
-      const payload=JSON.stringify({engine:this.sqliteConn?'SQLite-Capacitor-v3.0':'SQLite-Compatible-Daftari-v3.0',exportedAt:nowStamp(),source:sourceLabel||'manual',targetPath:data.sqlitePath||'',data},null,2);
-      if(isNative){
-        try{await p.Filesystem.writeFile({path:BACKUP_DIR+'/'+fileName,data:payload,directory:'DOCUMENTS',encoding:'utf8',recursive:true});}catch(e){}
-      }else{
-        const b=new Blob([payload],{type:'application/x-sqlite3'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fileName;a.click();
-      }
-      let list=[];try{list=JSON.parse(localStorage.getItem(BK_ROLL_KEY)||'[]');}catch(_){}
-      list.unshift({fileName,createdAt:nowStamp(),source:sourceLabel||'manual',location:isNative?('Documents/'+BACKUP_DIR+'/'+fileName):'تنزيلات المتصفح',payload});
-      if(list.length>MAX_ROLLING){
-        const removed=list.splice(MAX_ROLLING);
-        if(isNative){for(const r of removed){try{await p.Filesystem.deleteFile({path:BACKUP_DIR+'/'+r.fileName,directory:'DOCUMENTS'});}catch(_){}}}
-      }
-      try{localStorage.setItem(BK_ROLL_KEY,JSON.stringify(list));}catch(_){}
-      return {fileName,isNative};
-    },
-    getRollingBackups(){try{return JSON.parse(localStorage.getItem(BK_ROLL_KEY)||'[]');}catch(_){return [];}},
-    saveSafetySnapshot(d){try{localStorage.setItem(SAFETY_KEY,JSON.stringify({savedAt:nowStamp(),data:d}));}catch(_){}},
-    getSafetySnapshot(){try{const s=localStorage.getItem(SAFETY_KEY);return s?JSON.parse(s):null;}catch(_){return null;}}
-  };
   function defaultDB(){return{adminCreated:false,storeName:'',defaultCurrency:'YER',sqlitePath:'/storage/emulated/0/Download/DaftariAccounting/daftari.sqlite',hideGuide:false,backupSettings:{freq:'daily',time:'22:00',lastAutoDate:''},users:[],items:[],parties:[],expenseTypes:['كهرباء ومياه','إيجار المحل','رواتب وأجور'],entries:[],receipts:[],openingAudit:null};}
-  function normalizeDB(){if(!db||!Array.isArray(db.users))db=defaultDB();if(!db.backupSettings)db.backupSettings={freq:'daily',time:'22:00',lastAutoDate:''};if(!db.defaultCurrency)db.defaultCurrency='YER';if(!Array.isArray(db.receipts))db.receipts=[];}
-  async function loadDB(){
-    initTheme();
-    await StorageEngine.init();
-    try{const loaded=await StorageEngine.load();db=loaded||defaultDB();}catch(e){db=defaultDB();}
-    normalizeDB();saveDB();
-    updateCreateAdminUI();populateCurrencySelects();
-    document.getElementById('rep-from').value='2020-01-01';document.getElementById('rep-to').value=todayStr();
-    renderBackupScreen();
-  }
-  function saveDB(){StorageEngine.save(db).catch(()=>{});}
+  function loadDB(){try{const r=localStorage.getItem(DB_KEY);db=r?JSON.parse(r):defaultDB();if(!db||!Array.isArray(db.users))db=defaultDB();if(!db.backupSettings)db.backupSettings={freq:'daily',time:'22:00',lastAutoDate:''};if(!db.defaultCurrency)db.defaultCurrency='YER';if(!Array.isArray(db.receipts))db.receipts=[];if(!r)saveDB();}catch(e){db=defaultDB();}updateCreateAdminUI();populateCurrencySelects();document.getElementById('rep-from').value='2020-01-01';document.getElementById('rep-to').value=todayStr();}
+  function saveDB(){try{localStorage.setItem(DB_KEY,JSON.stringify(db));}catch(e){}}
   function currSymbol(c){const x=CURRENCIES[c||db.defaultCurrency||'YER'];return x?x.symbol:'ر.ي';}
   function populateCurrencySelects(){const o=Object.keys(CURRENCIES).map(k=>'<option value="'+k+'">'+CURRENCIES[k].name+' ('+CURRENCIES[k].symbol+')</option>').join('');['inv-currency','exp-currency','drw-currency','vch-currency'].forEach(id=>{const el=document.getElementById(id);if(el){el.innerHTML=o;el.value=db.defaultCurrency||'YER';}});}
   function genCode(){let c;do{itemSeq++;c='ITM-'+String(Date.now()).slice(-5)+'-'+itemSeq;}while(db.items.some(i=>i.code===c));return c;}
@@ -539,47 +436,20 @@
   window.addEventListener('popstate',goBack);
   function enterHomeScreen(){navStack=['home'];renderScreen('home');if(!db.hideGuide){document.getElementById('chk-hide-guide').checked=!!db.hideGuide;document.getElementById('guide-modal').style.display='flex';}}
   function doLogin(){
-    const now=Date.now();
-    if(lockUntil>now){const sec=Math.ceil((lockUntil-now)/1000);return toast('🔒 تم قفل الدخول مؤقتاً، حاول بعد '+sec+' ثانية');}
     const u=(document.getElementById('login-user').value||'').trim().toLowerCase(),p=(document.getElementById('login-pass').value||'').trim();
     const f=db.users.find(x=>String(x.user).toLowerCase()===u&&String(x.pass)===p);
-    if(!f){
-      loginAttempts++;
-      if(loginAttempts>=5){lockUntil=Date.now()+30000;loginAttempts=0;return toast('🔒 محاولات متكررة خاطئة؛ تم القفل 30 ثانية');}
-      return toast('اسم المستخدم أو الرمز غير صحيح ('+loginAttempts+'/5)');
-    }
-    loginAttempts=0;lockUntil=0;
+    if(!f)return toast('اسم المستخدم أو الرمز غير صحيح');
     currentUser=f;document.getElementById('login-user').value='';document.getElementById('login-pass').value='';
     document.getElementById('hdr-user').textContent=f.user;document.getElementById('hdr-store-name').textContent=db.storeName?('المتجر: '+db.storeName):'';
     enterHomeScreen();
   }
   function hasPerm(c){if(!currentUser)return false;if(currentUser.role==='admin')return true;if(['setup','ops','rep','set','set_currency','rep_stmt','rep_stock','rep_receipts'].includes(c))return true;return currentUser.perms.includes(c);}
   function openSubScreen(t){if(!hasPerm(t))return toast('⛔ غير مصرح لك');if(t==='rep_tb')return showTrialBalance();if(t==='rep_is')return showIncomeStatement();if(t==='rep_bs')return showBalanceSheet();if(t==='rep_ledger')return showLedger();if(t==='rep_stock')return showStockReport();if(t==='rep_aging')return showAging();if(t==='rep_receipts')return showReceiptsLog();pushNav(t);}
-  function getLocalContacts(){
-    let list=[];try{list=JSON.parse(localStorage.getItem(CONTACTS_KEY)||'[]');}catch(_){}
-    const fromParties=(db.parties||[]).filter(p=>p.name).map(p=>({name:p.name,phone:p.phone||'',src:'حساب'}));
-    return list.concat(fromParties);
-  }
-  function renderContactsModal(){
-    const q=(document.getElementById('contacts-search').value||'').trim().toLowerCase();
-    const all=getLocalContacts().filter(c=>!q||c.name.toLowerCase().includes(q)||(c.phone||'').toLowerCase().includes(q));
-    document.getElementById('contacts-list').innerHTML=all.length?all.map((c,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);"><div><b>'+c.name+'</b> <span class="audit-chip">'+(c.src||'محلي')+'</span><br><small style="color:var(--muted);">'+(c.phone||'بدون رقم')+'</small></div><button type="button" class="btn xs secondary" data-pick-ct="'+i+'">اختيار</button></div>').join(''):'<div style="color:var(--muted);padding:10px 0;">لا توجد أسماء مطابقة.</div>';
-    document.querySelectorAll('[data-pick-ct]').forEach(btn=>btn.addEventListener('click',()=>{
-      const c=all[Number(btn.getAttribute('data-pick-ct'))];if(!c)return;
-      if(contactTarget.nameId&&document.getElementById(contactTarget.nameId))document.getElementById(contactTarget.nameId).value=c.name;
-      if(contactTarget.phoneId&&document.getElementById(contactTarget.phoneId))document.getElementById(contactTarget.phoneId).value=c.phone||'';
-      document.getElementById('contacts-modal').style.display='none';
-      toast('✓ تم استيراد: '+c.name);
-    }));
-  }
   async function pickContact(nId,pId){
     if('contacts' in navigator && navigator.contacts && typeof navigator.contacts.select==='function'){
       try{const cs=await navigator.contacts.select(['name','tel'],{multiple:false});if(cs&&cs[0]){const c=cs[0];if(c.name&&c.name[0])document.getElementById(nId).value=c.name[0].trim();if(c.tel&&c.tel[0]&&document.getElementById(pId))document.getElementById(pId).value=c.tel[0].replace(/\s+/g,'');return toast('✓ تم جلب الاسم والرقم');}}catch(e){}
     }
-    contactTarget={nameId:nId,phoneId:pId};
-    document.getElementById('contacts-search').value='';
-    renderContactsModal();
-    document.getElementById('contacts-modal').style.display='flex';
+    if(confirm('السماح بالوصول إلى سجل الأسماء لاستيراد الاسم والرقم؟'))toast('يمكنك اختيار الاسم من سجل الأسماء أو إدخاله يدوياً');
   }
   async function startScanner(targetId){
     lastScanTarget=targetId;const m=document.getElementById('scanner-modal'),v=document.getElementById('scanner-video'),st=document.getElementById('scanner-status'),rb=document.getElementById('btn-retry-cam');
@@ -607,7 +477,7 @@
   }
   function postJournalEntry(desc,lines,meta,dateStr){
     let td=0,tc=0;lines.forEach(l=>{td+=Number(l.debit||0);tc+=Number(l.credit||0);});
-    td=round2(td);tc=round2(tc);if(Math.abs(td-tc)>0.005){alert('⚠️ القيد غير متوازن (الفرق: '+round2(td-tc)+')');return null;}
+    if(Math.abs(td-tc)>0.01){alert('⚠️ القيد غير متوازن');return null;}
     const e={id:'JE-'+Date.now(),date:dateStr||todayStr(),desc,status:'active',currency:(meta&&meta.currency)||db.defaultCurrency||'YER',meta:meta||{},lines,audit:{createdBy:currentUser?currentUser.user:'system',createdAt:nowStamp()}};
     db.entries.push(e);saveDB();runAutoBackup('entry');return e;
   }
@@ -810,20 +680,7 @@
   function showReceiptsLog(){document.getElementById('rep-body').innerHTML=db.receipts.map((r,i)=>'<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><div><b>'+r.typeLabel+'</b> ('+r.id+')<br><small>'+r.date+' • '+fmt(r.amount,r.currency)+'</small></div><button type="button" class="btn xs secondary" data-reprint="'+i+'">إعادة طباعة</button></div>').join('');document.querySelectorAll('[data-reprint]').forEach(b=>b.addEventListener('click',()=>openReceiptModal(db.receipts[Number(b.getAttribute('data-reprint'))])));setReportExport('سجل الفواتير',['الرقم','النوع','المبلغ'],db.receipts.map(r=>[r.id,r.typeLabel,r.amount]),'');}
   function renderCurrencyScreen(){document.getElementById('cfg-store-name').value=db.storeName||'';document.getElementById('cfg-default-curr').value=db.defaultCurrency||'YER';}
   function renderUsersList(){document.getElementById('users-list').innerHTML=db.users.map(u=>'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);"><span><b>'+u.name+'</b> ('+u.user+')</span>'+(u.role!=='admin'?'<button type="button" class="btn xs danger" data-del-usr="'+u.user+'">حذف</button>':'<small>المدير</small>')+'</div>').join('');}
-  function renderBackupScreen(){
-    const badge=document.getElementById('bk-engine-badge');
-    if(badge)badge.textContent=StorageEngine.sqliteConn?'✓ SQLite أصلية مفعّلة':'وضع المتصفح (localStorage)';
-    document.getElementById('bk-sqlite-path').value=db.sqlitePath;
-    document.getElementById('bk-auto-freq').value=db.backupSettings.freq||'daily';
-    document.getElementById('bk-auto-time').value=db.backupSettings.time||'22:00';
-    const snap=localStorage.getItem(AUTO_BK_KEY);
-    document.getElementById('bk-last-info').textContent=snap?('آخر نسخة تلقائية: '+JSON.parse(snap).savedAt):'لا توجد نسخة تلقائية بعد';
-    document.getElementById('btn-dl-auto-snapshot').style.display=snap?'inline-flex':'none';
-    const list=StorageEngine.getRollingBackups(),box=document.getElementById('bk-rolling-list');
-    if(box)box.innerHTML=list.length?list.map((b,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);"><div><b>'+b.fileName+'</b><br><small style="color:var(--muted);">'+b.createdAt+' • '+b.location+'</small></div><button type="button" class="btn xs secondary" data-roll-restore="'+i+'">استرداد</button></div>').join(''):'لا توجد نسخ محفوظة بعد.';
-    const safety=StorageEngine.getSafetySnapshot(),sb=document.getElementById('btn-restore-safety');
-    if(sb){sb.style.display=safety?'inline-flex':'none';if(safety)sb.textContent='↩ استعادة لقطة الأمان ('+safety.savedAt+')';}
-  }
+  function renderBackupScreen(){document.getElementById('bk-sqlite-path').value=db.sqlitePath;document.getElementById('bk-auto-freq').value=db.backupSettings.freq||'daily';document.getElementById('bk-auto-time').value=db.backupSettings.time||'22:00';const snap=localStorage.getItem(AUTO_BK_KEY);document.getElementById('bk-last-info').textContent=snap?('آخر نسخة تلقائية: '+JSON.parse(snap).savedAt):'لا توجد نسخة تلقائية بعد';document.getElementById('btn-dl-auto-snapshot').style.display=snap?'inline-flex':'none';}
 
   function bindEvents(){
     document.getElementById('btn-do-login').addEventListener('click',doLogin);
@@ -922,18 +779,11 @@
         saveDB();toast('✓ تم تحديد المسار المرجعي: '+rel);
       }
     });
-    document.getElementById('btn-export-bk').addEventListener('click',async()=>{db.sqlitePath=document.getElementById('bk-sqlite-path').value.trim()||db.sqlitePath;saveDB();const res=await StorageEngine.saveRollingBackup(db,'manual');renderBackupScreen();toast(res.isNative?('✓ حُفظت في Documents/'+BACKUP_DIR+'/'+res.fileName):('✓ تم تنزيل '+res.fileName));});
-    document.getElementById('btn-share-bk').addEventListener('click',async()=>{const list=StorageEngine.getRollingBackups();if(!list.length)return toast('أنشئ نسخة احتياطية أولاً');const latest=list[0],p=StorageEngine.getPlugins();if(p.Share){try{await p.Share.share({title:'نسخة احتياطية - دفتري المحاسبي',text:'نسخة احتياطية: '+latest.fileName,dialogTitle:'مشاركة النسخة الاحتياطية'});return;}catch(_){}}const b=new Blob([latest.payload],{type:'application/x-sqlite3'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=latest.fileName;a.click();});
-    document.getElementById('bk-rolling-list').addEventListener('click',e=>{const idx=e.target.getAttribute('data-roll-restore');if(idx===null)return;const list=StorageEngine.getRollingBackups(),item=list[Number(idx)];if(!item)return;try{const p=JSON.parse(item.payload),d=p.data||p;if(!Array.isArray(d.entries)||!Array.isArray(d.users))throw 0;StorageEngine.saveSafetySnapshot(db);db=d;normalizeDB();saveDB();populateCurrencySelects();renderBackupScreen();toast('✓ تم الاسترداد مع حفظ لقطة أمان');navStack=['home'];renderScreen('home');}catch(_){toast('تعذر استرداد هذه النسخة');}});
+    document.getElementById('btn-export-bk').addEventListener('click',()=>{db.sqlitePath=document.getElementById('bk-sqlite-path').value.trim()||db.sqlitePath;saveDB();const b=new Blob([JSON.stringify({engine:'SQLite-Compatible-Daftari-v2.6',exportedAt:nowStamp(),targetPath:db.sqlitePath,data:db},null,2)],{type:'application/x-sqlite3'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='daftari-backup-'+todayStr()+'.sqlite';a.click();});
     document.getElementById('btn-save-bk-sched').addEventListener('click',()=>{db.sqlitePath=document.getElementById('bk-sqlite-path').value.trim()||db.sqlitePath;db.backupSettings.freq=document.getElementById('bk-auto-freq').value;db.backupSettings.time=document.getElementById('bk-auto-time').value||'22:00';saveDB();renderBackupScreen();toast('✓ تم حفظ الجدولة');});
     document.getElementById('btn-dl-auto-snapshot').addEventListener('click',()=>{const s=localStorage.getItem(AUTO_BK_KEY);if(!s)return;const b=new Blob([JSON.stringify(JSON.parse(s).data,null,2)],{type:'application/x-sqlite3'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='daftari-auto-'+todayStr()+'.sqlite';a.click();});
-    document.getElementById('bk-file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result),d=p.data||p;if(!Array.isArray(d.entries)||!Array.isArray(d.users))throw 0;StorageEngine.saveSafetySnapshot(db);db=d;normalizeDB();saveDB();populateCurrencySelects();renderBackupScreen();toast('✓ تم الاسترداد مع حفظ لقطة أمان');navStack=['home'];renderScreen('home');}catch(_){toast('ملف غير صالح');}};r.readAsText(f);});
-    document.getElementById('btn-restore-safety').addEventListener('click',()=>{const snap=StorageEngine.getSafetySnapshot();if(!snap||!snap.data)return toast('لا توجد لقطة أمان');db=snap.data;normalizeDB();saveDB();populateCurrencySelects();renderBackupScreen();toast('✓ تم الرجوع إلى لقطة الأمان');navStack=['home'];renderScreen('home');});
-    document.getElementById('btn-reset-db').addEventListener('click',()=>{if(!confirm('تصفير كافة البيانات؟'))return;StorageEngine.saveSafetySnapshot(db);const ka=currentUser?.role==='admin'?Object.assign({},currentUser):null,ks=db.storeName;db=defaultDB();db.storeName=ks;if(ka){db.users.push(ka);db.adminCreated=true;}saveDB();updateCreateAdminUI();populateCurrencySelects();toast('✓ تم التصفير (مع لقطة أمان)');navStack=['home'];renderScreen('home');});
-    document.getElementById('btn-toggle-theme').addEventListener('click',()=>{const cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';applyTheme(cur==='dark'?'light':'dark');toast('✓ تم تبديل وضع العرض');});
-    document.getElementById('btn-close-contacts').addEventListener('click',()=>document.getElementById('contacts-modal').style.display='none');
-    document.getElementById('contacts-search').addEventListener('input',renderContactsModal);
-    document.getElementById('btn-save-local-contact').addEventListener('click',()=>{const name=document.getElementById('new-ct-name').value.trim(),phone=document.getElementById('new-ct-phone').value.trim();if(!name)return toast('أدخل الاسم');let list=[];try{list=JSON.parse(localStorage.getItem(CONTACTS_KEY)||'[]');}catch(_){}list.unshift({name,phone,src:'محلي'});try{localStorage.setItem(CONTACTS_KEY,JSON.stringify(list));}catch(_){}document.getElementById('new-ct-name').value='';document.getElementById('new-ct-phone').value='';renderContactsModal();toast('✓ تم الحفظ');});
+    document.getElementById('bk-file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result),d=p.data||p;if(!d.entries||!d.users)throw 0;db=d;saveDB();populateCurrencySelects();toast('✓ تم الاسترداد');navStack=['home'];renderScreen('home');}catch(_){toast('ملف غير صالح');}};r.readAsText(f);});
+    document.getElementById('btn-reset-db').addEventListener('click',()=>{if(!confirm('تصفير كافة البيانات؟'))return;const ka=currentUser?.role==='admin'?Object.assign({},currentUser):null,ks=db.storeName;db=defaultDB();db.storeName=ks;if(ka){db.users.push(ka);db.adminCreated=true;}saveDB();updateCreateAdminUI();populateCurrencySelects();toast('✓ تم التصفير');navStack=['home'];renderScreen('home');});
     setInterval(()=>runAutoBackup('timer'),60000);
   }
   loadDB();bindEvents();
