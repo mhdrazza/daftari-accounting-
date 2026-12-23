@@ -1,19 +1,14 @@
 {
   "name": "daftari-accounting",
   "version": "3.0.0",
-  "description": "دفتري المحاسبي - v3.0 Pro (كامل ميزات v2.9 + SQLite + نسخ احتياطي + وضع ليلي + أمان)",
-  "scripts": {
-    "prepare:web": "mkdir -p www && cp index.html www/index.html",
-    "cap:sync": "npm run prepare:web && npx cap sync android",
-    "cap:open": "npx cap open android"
-  },
+  "description": "دفتري المحاسبي - v3.0 Pro",
   "dependencies": {
+    "@capacitor-community/sqlite": "^6.0.2",
     "@capacitor/android": "^6.1.2",
     "@capacitor/app": "^6.0.1",
     "@capacitor/cli": "^6.1.2",
     "@capacitor/core": "^6.1.2",
-    "@capacitor/filesystem": "^6.0.1",
-    "@capacitor/share": "^6.0.2",
-    "@capacitor-community/sqlite": "^6.0.1"
+    "@capacitor/filesystem": "^6.0.3",
+    "@capacitor/share": "^6.0.2"
   }
 }
