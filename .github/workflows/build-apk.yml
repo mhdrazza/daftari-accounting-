@@ -16,70 +16,26 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Prepare Web Assets & Install Dependencies
+      - name: Prepare www Directory
         run: |
-          rm -rf www
           mkdir -p www
-          if [ -f index.html ]; then
-            cp -f index.html www/index.html
-          fi
-          for dir in css js assets img icons; do
-            if [ -d "$dir" ]; then
-              cp -r "$dir" "www/$dir"
-            fi
-          done
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
-      - name: Sync Capacitor Android Project
+          cp index.html www/index.html
+      - name: Install Capacitor & Generate Android Project
         run: |
-          if [ ! -d android ]; then
-            npx cap add android
-          fi
-          npx cap sync android
-          echo "=== Verifying synced index.html ==="
-          grep -oE "v3\.0|create-admin-section|CapacitorSQLite" android/app/src/main/assets/public/index.html | head -n 8 || true
-      - name: Add Camera & Storage Permissions Safely
+          npm install
+          npx cap add android
+          npx cap copy android
+      - name: Add Permissions to AndroidManifest
         run: |
-          python3 - <<'EOF'
-          from pathlib import Path
-          import re
-
-          manifest_path = Path("android/app/src/main/AndroidManifest.xml")
-          if not manifest_path.exists():
-              print("AndroidManifest.xml not found, skipping.")
-              raise SystemExit(0)
-
-          content = manifest_path.read_text(encoding="utf-8")
-          permissions = [
-              "android.permission.CAMERA",
-              "android.permission.READ_EXTERNAL_STORAGE",
-              "android.permission.WRITE_EXTERNAL_STORAGE",
-          ]
-
-          missing = [p for p in permissions if p not in content]
-          if not missing:
-              print("All requested permissions already present.")
-              raise SystemExit(0)
-
-          add_lines = "\n".join(f'    <uses-permission android:name="{p}" />' for p in missing) + "\n"
-          target = re.search(r"<application\b", content)
-          if not target:
-              raise RuntimeError("Could not find <application> tag in AndroidManifest.xml")
-
-          idx = target.start()
-          updated = content[:idx] + add_lines + content[idx:]
-          manifest_path.write_text(updated, encoding="utf-8")
-          print("Added permissions:", ", ".join(missing))
-          EOF
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's/<application/<uses-permission android:name="android.permission.CAMERA" \/>\n    <uses-permission android:name="android.permission.READ_CONTACTS" \/>\n    <application/' "$MANIFEST"
       - name: Build Debug APK
         run: |
-          chmod +x android/gradlew
-          ./android/gradlew -p android assembleDebug
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Daftari-Accounting-APK-v3.0-Pro-${{ github.run_number }}
+          name: Daftari-Accounting-APK-v3.0
           path: android/app/build/outputs/apk/debug/app-debug.apk
