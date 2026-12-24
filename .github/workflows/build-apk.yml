@@ -16,10 +16,12 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Prepare www Directory
+      - name: Prepare Web Dir (www)
         run: |
           mkdir -p www
-          cp index.html www/index.html
+          if [ -f index.html ] && [ ! -f www/index.html ]; then
+            cp index.html www/index.html
+          fi
       - name: Install Capacitor & Generate Android Project
         run: |
           npm install
@@ -37,5 +39,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Daftari-Accounting-APK-v3.0
+          name: Daftari-Accounting-APK-v2.9
           path: android/app/build/outputs/apk/debug/app-debug.apk
