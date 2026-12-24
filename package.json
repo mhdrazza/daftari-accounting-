@@ -1,14 +1,11 @@
 {
   "name": "daftari-accounting",
-  "version": "3.0.0",
-  "description": "دفتري المحاسبي - v3.0 Pro",
+  "version": "2.9.0",
+  "description": "دفتري المحاسبي - v2.9",
   "dependencies": {
-    "@capacitor-community/sqlite": "^6.0.2",
     "@capacitor/android": "^6.1.2",
     "@capacitor/app": "^6.0.1",
     "@capacitor/cli": "^6.1.2",
-    "@capacitor/core": "^6.1.2",
-    "@capacitor/filesystem": "^6.0.3",
-    "@capacitor/share": "^6.0.2"
+    "@capacitor/core": "^6.1.2"
   }
 }
